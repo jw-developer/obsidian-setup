@@ -1,0 +1,7 @@
+{
+  "name": "MacOS Native",
+  "version": "0.1.0",
+  "minAppVersion": "1.14.0",
+  "author": "Janis Wiederkehr",
+  "authorUrl": "https://github.com/jw-developer"
+}

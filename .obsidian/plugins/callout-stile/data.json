@@ -1,0 +1,140 @@
+{
+  "dark": "strong",
+  "styles": [
+    {
+      "id": "balken",
+      "name": "Balken",
+      "css": "/* Getönte Fläche mit Balken links */\nborder: none;\nborder-inline-start: 3px solid var(--callout-color);\nborder-radius: 2px 8px 8px 2px;\nbackground-color: color-mix(in srgb, var(--callout-color) var(--callout-tint), transparent);\n\n> .callout-title > .callout-title-inner {\n  color: var(--callout-color);\n}\n\n> .callout-title > .callout-icon {\n  display: none;\n}"
+    },
+    {
+      "id": "rahmen",
+      "name": "Rahmen",
+      "css": "/* Rahmen ringsum, keine Fläche */\nborder: 2px solid color-mix(in srgb, var(--callout-color) 45%, transparent);\nborder-radius: 8px;\nbackground-color: transparent;\n\n> .callout-title > .callout-title-inner {\n  color: var(--callout-color);\n}\n\n> .callout-title > .callout-icon {\n  display: none;\n}"
+    },
+    {
+      "id": "notiz",
+      "name": "Standard",
+      "css": "/* Ruhige graue Fläche, nur das Symbol ist farbig */\nborder: none;\nborder-radius: 8px;\nbackground-color: color-mix(in srgb, var(--callout-color) 10%, transparent);"
+    }
+  ],
+  "callouts": [
+    {
+      "names": [
+        "definition"
+      ],
+      "color": "gruen",
+      "style": "balken"
+    },
+    {
+      "names": [
+        "satz",
+        "theorem",
+        "lemma",
+        "korollar",
+        "corollary",
+        "axiom"
+      ],
+      "color": {
+        "light": "#d66800",
+        "dark": "#ea9b4f"
+      },
+      "style": "balken"
+    },
+    {
+      "names": [
+        "beweis",
+        "proof"
+      ],
+      "color": "rot",
+      "style": "rahmen"
+    },
+    {
+      "names": [
+        "beispiel",
+        "example",
+        "aufgabe",
+        "exercise",
+        "loesung",
+        "solution"
+      ],
+      "color": "schrift",
+      "style": "rahmen",
+      "showIcon": false
+    },
+    {
+      "names": [
+        "note"
+      ],
+      "color": "blau",
+      "style": "balken",
+      "showIcon": false
+    },
+    {
+      "names": [
+        "info",
+        "todo",
+        "abstract",
+        "summary",
+        "tldr"
+      ],
+      "color": "petrol",
+      "style": "notiz"
+    },
+    {
+      "names": [
+        "tip",
+        "hint",
+        "important"
+      ],
+      "color": "salbei",
+      "style": "notiz"
+    },
+    {
+      "names": [
+        "success",
+        "check",
+        "done"
+      ],
+      "color": "gruen",
+      "style": "notiz"
+    },
+    {
+      "names": [
+        "question",
+        "help",
+        "faq"
+      ],
+      "color": "violett",
+      "style": "notiz"
+    },
+    {
+      "names": [
+        "warning",
+        "caution",
+        "attention"
+      ],
+      "color": "ocker",
+      "style": "notiz"
+    },
+    {
+      "names": [
+        "danger",
+        "error",
+        "bug",
+        "failure",
+        "fail",
+        "missing"
+      ],
+      "color": "rot",
+      "style": "balken"
+    },
+    {
+      "names": [
+        "quote",
+        "cite"
+      ],
+      "color": "grau",
+      "style": "notiz"
+    }
+  ]
+}

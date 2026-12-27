@@ -1,0 +1,116 @@
+/*
+ * Bases: tables, cards, lists and boards from Obsidian's core plugin.
+ *
+ * Tables have the same three rules as Markdown tables (80-content.css) and 36 px rows
+ * instead of a grid; cards and board cards get more room between and inside them.
+ * Obsidian positions rows and cards in script but takes every measure from these
+ * properties: --bases-table-row-height and the gap and padding of its containers.
+ */
+
+/* ---- Tables ---- */
+
+body {
+  --bases-table-row-height: 36px;
+  --bases-table-column-border-width: 0px;
+  --bases-table-row-border-width: 0px;
+  --bases-table-container-border-width: 0px;
+  --bases-table-container-border-radius: 0px;
+  --bases-table-header-color: var(--text-normal);
+}
+
+.bases-thead {
+  box-shadow:
+    inset 0 1.5px 0 var(--lg-table-rule),
+    inset 0 -1px 0 var(--lg-table-rule);
+}
+
+/* A grouped table has one .bases-table per group; only the last one closes the table.
+   The rule lies inside the last row: an embedded base ends exactly there and scrolls, so
+   anything below it (a shadow, for one) is cut off. */
+.bases-table:last-child::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 1.5px;
+  background-color: var(--lg-table-rule);
+  pointer-events: none;
+}
+
+/* With a row of summaries at the end, the closing rule moves below that row */
+.bases-view:has(> .bases-table-footer) .bases-table::after {
+  display: none;
+}
+
+.bases-table-footer.bases-tr {
+  box-shadow:
+    inset 0 1px 0 var(--lg-table-rule),
+    inset 0 -1.5px 0 var(--lg-table-rule);
+}
+
+.bases-view[data-view-type='table'] {
+  --bases-embed-border-width: 0px;
+}
+
+/* The header labels line up with the cells */
+.bases-table-container {
+  --metadata-input-padding: var(--size-4-1) 12px;
+}
+
+.bases-table-header-label {
+  padding-inline: 12px;
+}
+
+.bases-table .bases-group-heading {
+  padding-inline-start: 12px;
+}
+
+.bases-table-summary-cell {
+  padding-inline-end: 12px;
+}
+
+/* The top rule replaces the line below the toolbar */
+.bases-header:has(~ .bases-view[data-view-type='table']) {
+  border-block-end: none;
+}
+
+/* ---- Cards ---- */
+
+.bases-cards-container {
+  gap: 12px; /* between groups */
+}
+
+.bases-cards-group {
+  gap: 16px;
+}
+
+.bases-cards-item {
+  --metadata-input-padding: var(--size-4-1) 12px;
+  padding: 12px 0 8px;
+}
+
+.bases-cards-label {
+  padding-inline: 12px;
+}
+
+/* ---- List ---- */
+
+.bases-list-item {
+  padding-block: 5px;
+}
+
+/* ---- Board ---- */
+
+.bases-kanban-container,
+.bases-kanban-column-inner {
+  gap: 12px;
+}
+
+.bases-kanban-card {
+  --metadata-input-padding: var(--size-4-1) 12px;
+  padding: 12px 0;
+}
+
+.bases-kanban-card-label {
+  padding-inline: 12px;
+}

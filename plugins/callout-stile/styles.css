@@ -1,0 +1,124 @@
+/* Callout-Stile: Einstellungen und Dialoge. Die Regeln für die Callouts schreibt main.js. */
+
+/* Obsidian schneidet Callouts in der Bearbeitungsansicht beim Hovern auf eigene Ecken zu */
+@media (hover: hover) {
+  .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+    border-radius: 0;
+    overflow: visible;
+  }
+}
+
+.cs-settings .cs-callout-row .setting-item-info {
+  flex: 1 1 0;
+  width: 100%; /* auf dem iPhone stehen Vorschau und Knöpfe untereinander */
+  margin-inline-end: var(--size-4-3);
+}
+
+.cs-settings .cs-callout-row .setting-item-control {
+  flex: 0 0 auto;
+}
+
+.cs-row-preview .callout,
+.cs-preview .callout {
+  margin: 0;
+}
+
+.cs-row-preview .callout-content p,
+.cs-preview .callout-content p {
+  margin: 0;
+}
+
+.cs-preview {
+  margin-block-end: var(--size-4-3);
+}
+
+.cs-label {
+  display: block;
+  margin-block: var(--size-4-3) var(--size-4-2);
+}
+
+.cs-modal textarea.cs-editor {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+.cs-problem {
+  min-height: 1.4em;
+  margin-block-start: var(--size-4-1);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+
+.cs-help {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.cs-help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin-block: var(--size-4-2) 0;
+}
+
+.cs-help dd {
+  margin: 0;
+}
+
+.cs-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-end: var(--size-4-4);
+}
+
+.cs-modal button.cs-color {
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+body.is-mobile .cs-modal button.cs-color {
+  width: 34px;
+  height: 34px;
+}
+
+.cs-modal button.cs-color,
+.cs-modal button.cs-color:hover {
+  background-color: var(--cs-swatch);
+}
+
+.cs-modal button.cs-color[aria-pressed='true'] {
+  outline: 2px solid var(--cs-swatch);
+  outline-offset: 2px;
+}
+
+.cs-modal .setting-item.is-selected .setting-item-name::after {
+  content: ' (gewählt)';
+  color: var(--text-muted);
+}
+
+.cs-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-modal .cs-buttons {
+  padding-block-end: 0;
+  border: none;
+}
+
+@media (max-width: 480px) {
+  .cs-help dl {
+    grid-template-columns: 1fr;
+  }
+}

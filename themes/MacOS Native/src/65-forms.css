@@ -1,0 +1,89 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Buttons and text fields, everywhere outside the toolbars.
+ *
+ * Push buttons are capsules in macOS 27. The default action of a view is filled with
+ * the accent color, a destructive one with red (buttons.md, alerts.md › Buttons); every
+ * other button uses the glass control fill, without blur, because it sits in content.
+ * Switches, pop-up buttons and sliders keep Obsidian's macOS styles, which already
+ * follow the system's.
+ */
+
+body {
+  --button-radius: 999px;
+  --input-radius: 7px;
+}
+
+button:not(.clickable-icon) {
+  min-height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
+}
+
+button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive) {
+  background-color: var(--lg-control-fill);
+  background-image: var(--lg-control-sheen);
+  box-shadow: var(--lg-control-shadow);
+  color: var(--lg-control-label);
+}
+
+@media (hover: hover) {
+  button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive):hover {
+    background-color: var(--lg-control-fill-hover);
+    box-shadow: var(--lg-control-shadow);
+    color: var(--lg-control-label);
+  }
+}
+
+button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive):active {
+  background-image: linear-gradient(var(--lg-control-selected), var(--lg-control-selected));
+}
+
+button.mod-cta {
+  background-color: var(--color-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 3px rgb(0 0 0 / 0.15);
+  color: var(--text-on-accent);
+}
+
+@media (hover: hover) {
+  button.mod-cta:hover {
+    background-color: var(--color-accent-1);
+    color: var(--text-on-accent);
+  }
+}
+
+button:is(.mod-warning, .mod-destructive) {
+  background-color: var(--color-red);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 3px rgb(0 0 0 / 0.15);
+  color: var(--text-on-accent);
+}
+
+@media (hover: hover) {
+  button:is(.mod-warning, .mod-destructive):hover {
+    background-color: color-mix(in srgb, var(--color-red) 88%, white);
+    color: var(--text-on-accent);
+  }
+}
+
+button:not(.clickable-icon):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+button:not(.clickable-icon):disabled,
+button:not(.clickable-icon)[aria-disabled="true"] {
+  opacity: 0.45;
+}
+
+/* Text fields: the keyboard focus ring is the accent color at half strength,
+   drawn outside the field the way macOS does */
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 50%, transparent);
+}

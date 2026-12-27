@@ -1,0 +1,97 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Status bar: a small glass capsule floating in the bottom-right corner of the editor.
+ *
+ * Pages shows its word count the same way. The capsule is anchored to the editor area,
+ * not to the window, via CSS anchor positioning, so it never lands on a sidebar. It
+ * floats on the Liquid Glass
+ * layer and the note scrolls beneath it; nothing critical lives there
+ * (layout.md › Desktop: avoid critical information at the bottom of a window).
+ */
+
+.workspace-split.mod-root {
+  anchor-name: --lg-editor;
+}
+
+body {
+  --status-bar-background: var(--lg-panel-fill);
+  --status-bar-border-width: 0px;
+  --status-bar-radius: 999px;
+  --status-bar-text-color: var(--lg-label-secondary);
+  --status-bar-font-size: var(--font-ui-smaller);
+  --lg-status-bar-height: 28px;
+  --lg-status-bar-offset: 12px; /* gap to the window's bottom edge */
+}
+
+.status-bar {
+  position-anchor: --lg-editor;
+  right: calc(anchor(right, 0px) + var(--lg-status-bar-offset));
+  bottom: calc(anchor(bottom, 0px) + var(--lg-status-bar-offset));
+  max-width: calc(anchor-size(width, 100vw) - 32px);
+  height: var(--lg-status-bar-height);
+  min-height: var(--lg-status-bar-height);
+  padding: 0 4px;
+  gap: 0;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+body:not(.is-fullscreen) .status-bar {
+  padding-inline-end: 4px;
+}
+
+/* Editing mode and the property count say nothing a glance at the note doesn't */
+body:not(.lg-show-all-status-items) .status-bar-item.plugin-editor-status,
+body:not(.lg-show-all-status-items) .status-bar-item.plugin-properties {
+  display: none;
+}
+
+/* Nothing to show: no empty capsule */
+body:not(.lg-show-all-status-items) .status-bar:not(:has(> .status-bar-item:not(:empty, .plugin-editor-status, .plugin-properties))),
+body.lg-show-all-status-items .status-bar:not(:has(> .status-bar-item:not(:empty))) {
+  display: none;
+}
+
+.status-bar-item,
+.status-bar-item.plugin-editor-status,
+.status-bar-item.plugin-sync {
+  height: calc(var(--lg-status-bar-height) - 6px);
+  padding: 0 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .status-bar-item.mod-clickable:hover,
+  .status-bar-item.plugin-editor-status:hover,
+  .status-bar-item.plugin-sync:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-label);
+  }
+}
+
+.status-bar-item-segment {
+  margin-inline-end: 6px;
+}
+
+/* The last lines of a note can scroll up past the capsule */
+.mod-root .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+  padding-bottom: calc(var(--file-margins-y) + var(--lg-status-bar-height) + var(--lg-status-bar-offset));
+}
+
+/* ---- Style Settings ---- */
+
+body.lg-status-center .status-bar {
+  right: auto;
+  left: anchor(center, 50%);
+  translate: -50% 0;
+}
+
+body.lg-hide-status-bar .status-bar {
+  display: none;
+}

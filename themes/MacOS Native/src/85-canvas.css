@@ -1,0 +1,73 @@
+/*
+ * Canvas cards.
+ *
+ * A card holds one thought, not a page, so its text and images sit in the middle of the
+ * card, across and down. Lists and tables move to the middle as a block and keep their
+ * left edge: centered list items lose the line their markers run along.
+ *
+ * A card that embeds a whole note stays left-aligned, because a long text reads badly
+ * centered. Those are the cards with a link to the note (.markdown-embed-link).
+ */
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .markdown-preview-view {
+  text-align: center;
+}
+
+/* Obsidian frames the text with two flexible spacers of at most 16 px and lets the text
+   take the rest. The text takes its own height instead and the spacers share what is
+   left; they keep their minimum, so a card that overflows still scrolls from the top. */
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view::before,
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view::after {
+  max-height: none;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .markdown-preview-sizer > div > :is(ul, ol) {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) table {
+  margin-inline: auto;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) pre {
+  text-align: start;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .callout-title {
+  justify-content: center;
+}
+
+/* An image file as a card */
+.canvas-node-content.image-embed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* While a card is being edited it runs in an iframe of its own, which doesn't say what
+   kind of card it belongs to. The text stays where it was, so it doesn't jump on a
+   double click. */
+.markdown-source-view.mod-inside-iframe .cm-line {
+  text-align: center;
+}
+
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::before,
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::after {
+  max-height: none;
+}
+
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller > .cm-sizer {
+  flex: 0 0 auto;
+}
+
+.markdown-source-view.mod-inside-iframe .cm-line:first-child.HyperMD-header {
+  padding-top: 0;
+}

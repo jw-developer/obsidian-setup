@@ -1,0 +1,211 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Settings window, modeled on System Settings in macOS 27.
+ *
+ * Obsidian 1.14 opens Settings in a window of its own (body.is-popout-modal). There the
+ * strip with the window title goes away: the sidebar runs to the top edge with the
+ * traffic lights inside it and the search field below them, and the name of the open
+ * pane sits at the top of the content, level with the traffic lights. Settings rows
+ * sit in rounded groups, 13 pt names over 11 pt descriptions.
+ *
+ * settings.md › Desktop: the window always shows the active pane. sidebars.md: icons
+ * in the accent color, the selected item filled.
+ */
+
+body {
+  --settings-background: var(--background-primary);
+  --setting-items-background: var(--lg-group-fill);
+  --setting-items-radius: 12px;
+  --setting-items-padding-x: 14px;
+  --setting-items-padding-y: 10px;
+  --setting-items-divider-color: var(--lg-separator);
+  --setting-items-border-width: 0px;
+  --setting-group-heading-size: var(--font-ui-small);
+  --setting-group-heading-weight: var(--font-bold);
+  --setting-group-heading-color: var(--lg-label);
+
+  --lg-settings-sidebar-width: 220px;
+  --lg-settings-top: var(--lg-toolbar-height); /* title row, as tall as the main window's toolbar */
+  --lg-settings-title-height: var(--lg-toolbar-height);
+}
+
+/* Obsidian pins the traffic lights of this window to a 32 px corner; give them the
+   main window's 52 pt toolbar line instead, so title and traffic lights share y 26 */
+body.is-popout-modal:has(.modal.mod-settings) {
+  --traffic-lights-offset-x: 52px;
+  --traffic-lights-offset-y: 54px;
+}
+
+/* ---- Window chrome ---- */
+
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen):has(.modal.mod-settings) {
+  padding-top: 0;
+}
+
+body.is-popout-modal:has(.modal.mod-settings) > .titlebar {
+  display: none;
+}
+
+/* The empty top of the sidebar and the pane title drag the window instead */
+body.is-popout-modal .modal.mod-settings .vertical-tab-header,
+body.is-popout-modal .modal.mod-settings > .modal-header {
+  -webkit-app-region: drag;
+}
+
+body.is-popout-modal .modal.mod-settings .vertical-tab-header > *,
+body.is-popout-modal .modal.mod-settings > .modal-header .modal-setting-back-button {
+  -webkit-app-region: no-drag;
+}
+
+/* ---- Sidebar ---- */
+
+.modal.mod-settings .vertical-tab-header {
+  flex: 0 0 var(--lg-settings-sidebar-width);
+  min-width: var(--lg-settings-sidebar-width);
+  max-width: var(--lg-settings-sidebar-width);
+  border-inline-end: 1px solid var(--lg-sidebar-edge);
+  background-color: var(--lg-sidebar-fill);
+}
+
+body.is-popout-modal .modal.mod-settings .vertical-tab-header {
+  padding-top: var(--lg-settings-top);
+}
+
+.modal.mod-settings .vertical-tab-header .setting-search-container {
+  padding: var(--size-4-2) 10px var(--size-4-1);
+}
+
+.modal.mod-settings .vertical-tab-header .vertical-tab-header-group-container,
+.modal.mod-settings .vertical-tab-header .setting-search-results {
+  padding-inline: 10px;
+}
+
+.vertical-tab-header-group-title {
+  padding: 14px 8px 4px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-bold);
+  color: var(--lg-label-tertiary);
+}
+
+.vertical-tab-nav-item {
+  min-height: var(--lg-row-height);
+  align-items: center;
+  padding: 0 8px;
+  border-radius: var(--lg-row-radius);
+  color: var(--lg-label);
+}
+
+.vertical-tab-nav-item-icon {
+  margin-inline-end: 8px;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  body:not(.is-phone) .vertical-tab-nav-item:not(.is-active):hover {
+    background-color: var(--lg-fill-hover);
+  }
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+.vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: var(--text-on-accent);
+}
+
+/* ---- Pane title, level with the traffic lights ---- */
+
+body.is-popout-modal .modal.mod-settings.mod-sidebar-layout > .modal-header {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline-start: var(--lg-settings-sidebar-width);
+  inset-inline-end: 0;
+  height: var(--lg-settings-title-height);
+  margin: 0;
+  padding: 0 24px;
+  align-items: center;
+}
+
+/* Back exists for the phone layout; on the desktop the sidebar is always there */
+body:not(.is-phone) .modal.mod-settings.mod-sidebar-layout > .modal-header .modal-setting-back-button {
+  display: none;
+}
+
+body.is-popout-modal .modal.mod-settings.mod-sidebar-layout > .modal-header .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+body.is-popout-modal .modal.mod-settings .vertical-tab-content-container {
+  padding-top: var(--lg-settings-top);
+}
+
+/* Sub-pages (CSS snippets, a plugin's options) bring their own title with a back button.
+   That title moves up into the title row and replaces the pane name, as in System
+   Settings, instead of repeating it below. */
+body.is-popout-modal .modal.mod-settings:has(.setting-page) > .modal-header {
+  display: none;
+}
+
+body.is-popout-modal .modal.mod-settings:has(.setting-page) .vertical-tab-content-container {
+  padding-top: 0;
+}
+
+body.is-popout-modal .modal.mod-settings .setting-page-titlebar {
+  height: var(--lg-settings-title-height);
+  padding-block: 0;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: drag;
+}
+
+body.is-popout-modal .modal.mod-settings .setting-page-titlebar .setting-page-back-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 999px;
+  -webkit-app-region: no-drag;
+}
+
+body.is-popout-modal .modal.mod-settings .setting-page-titlebar .setting-page-title {
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+/* ---- Content ---- */
+
+.modal.mod-settings .vertical-tab-content:not(.setting-page) {
+  padding-top: var(--size-4-3);
+}
+
+.modal.mod-settings .setting-item-name {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+.modal.mod-settings .setting-item-description {
+  padding-top: 2px;
+  font-size: var(--font-ui-smaller);
+  color: var(--lg-label-secondary);
+}
+
+.modal.mod-settings .setting-group + .setting-group {
+  margin-top: 22px;
+}
+
+.modal.mod-settings .setting-group .setting-item-heading {
+  padding: 0 var(--setting-items-padding-x);
+  margin-bottom: var(--size-4-2);
+}

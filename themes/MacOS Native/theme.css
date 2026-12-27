@@ -1,0 +1,3613 @@
+/*
+ * MacOS Native 0.1.0 for Obsidian
+ * by Janis Wiederkehr
+ * Generated from src/ by build.mjs — edit the sources, not this file.
+ */
+
+/* ---- 00-tokens.css ---- */
+/*
+ * Design tokens.
+ *
+ * Colors approximate the macOS 27 semantic colors (labelColor, secondaryLabelColor, …).
+ * Apple publishes no numbers for Liquid Glass itself. The control recipe is measured from
+ * a macOS 27 Finder toolbar in dark appearance: 36 pt controls, 8 pt apart, a fill of
+ * about 12 % white, a light rim at top and bottom and a dark hairline at the sides.
+ * Secondary labels are slightly darker than Apple's 50 % to reach 4.5:1.
+ */
+
+body {
+  /* Toolbar row. Obsidian reads --traffic-lights-offset-* and places the traffic
+     lights at (offset / 2 − 8) from the corner: x 20, y 19. The 14 pt buttons then
+     share the center line y 26 with the 36 pt controls. */
+  --header-height: 52px;
+  --lg-toolbar-height: 52px;
+  --traffic-lights-offset-x: 52px;
+  --traffic-lights-offset-y: 54px;
+
+  /* Controls: large in the window toolbar, regular in sidebar toolbars */
+  --lg-control-size: 36px;
+  --lg-control-size-regular: 32px;
+  --lg-control-gap: 8px;
+
+  /* Tab bar below the toolbar, as in the macOS 27 Finder: a 28 pt track across the
+     full width, the new-tab circle 4 pt beside it, 8 pt of air underneath */
+  --lg-tab-height: 28px;
+  --lg-tabbar-height: calc(var(--lg-tab-height) + var(--lg-control-gap));
+
+  /* File explorer actions moved into the toolbar: 5 buttons × 34 pt + 2 × 2 pt padding */
+  --lg-file-actions-width: 174px;
+
+  /* Lists */
+  --lg-row-height: 28px; /* macOS sidebar row, medium size */
+  --lg-row-radius: 8px;
+
+  /* Menus and popovers */
+  --lg-panel-radius: 12px;
+  --lg-panel-padding: 5px;
+  --lg-menu-row-radius: 7px; /* concentric: panel radius − padding */
+
+  /* macOS system blue as the default accent; an accent chosen in Obsidian's settings still wins */
+  --accent-h: 211;
+  --accent-s: 100%;
+  --accent-l: 50%;
+}
+
+.theme-light {
+  --lg-label: rgb(0 0 0 / 0.85);
+  --lg-label-secondary: rgb(0 0 0 / 0.56); /* 4.9:1 on the sidebar */
+  --lg-label-tertiary: rgb(0 0 0 / 0.42); /* 3:1, for non-text indicators such as chevrons */
+  --lg-fill-hover: rgb(0 0 0 / 0.045);
+  --lg-fill-pressed: rgb(0 0 0 / 0.09);
+  --lg-fill-selected: rgb(0 0 0 / 0.08);
+  --lg-separator: rgb(0 0 0 / 0.1);
+
+  /* Sidebar material, attached to the window edge */
+  --lg-sidebar-fill: rgb(0 0 0 / 0.05);
+  --lg-sidebar-edge: rgb(0 0 0 / 0.1);
+
+  /* Liquid Glass controls */
+  --lg-control-fill: rgb(255 255 255 / 0.78);
+  --lg-control-fill-hover: rgb(255 255 255 / 0.95);
+  --lg-control-sheen: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 10px);
+  --lg-control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 3px 12px rgb(0 0 0 / 0.07);
+  --lg-control-blur: blur(12px) saturate(1.6);
+  --lg-control-label: rgb(0 0 0 / 0.85);
+  --lg-control-hover: rgb(0 0 0 / 0.05);
+  --lg-control-selected: rgb(0 0 0 / 0.08);
+
+  /* Tab bar track: quieter than a control, the open tab is a raised white pill */
+  --lg-track-fill: rgb(0 0 0 / 0.06);
+  --lg-track-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  --lg-tab-selected: rgb(255 255 255);
+  --lg-tab-selected-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.12);
+
+  /* Grouped settings rows and the dimming behind dialogs */
+  --lg-group-fill: rgb(0 0 0 / 0.035);
+  --lg-code-fill: rgb(0 0 0 / 0.02);
+  --lg-dim: rgb(0 0 0 / 0.12);
+
+  /* Floating panels: menus, suggestions, command palette, popovers */
+  --lg-panel-fill: rgb(246 246 248 / 0.8);
+  --lg-panel-blur: blur(30px) saturate(1.8);
+  --lg-panel-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 0.5px rgb(0 0 0 / 0.14),
+    0 2px 6px rgb(0 0 0 / 0.06),
+    0 14px 36px rgb(0 0 0 / 0.16);
+}
+
+.theme-dark {
+  --accent-l: 52%; /* systemBlue in dark appearance, #0A84FF */
+
+  --lg-label: rgb(255 255 255 / 0.86);
+  --lg-label-secondary: rgb(255 255 255 / 0.56); /* 5.8:1 on the sidebar */
+  --lg-label-tertiary: rgb(255 255 255 / 0.36); /* 3:1 */
+  --lg-fill-hover: rgb(255 255 255 / 0.05);
+  --lg-fill-pressed: rgb(255 255 255 / 0.1);
+  --lg-fill-selected: rgb(255 255 255 / 0.1);
+  --lg-separator: rgb(255 255 255 / 0.1);
+
+  --lg-sidebar-fill: rgb(255 255 255 / 0.045);
+  --lg-sidebar-edge: rgb(0 0 0 / 0.6);
+
+  --lg-control-fill: rgb(255 255 255 / 0.12);
+  --lg-control-fill-hover: rgb(255 255 255 / 0.17);
+  --lg-control-sheen: linear-gradient(rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 8px);
+  --lg-control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 8px rgb(0 0 0 / 0.25);
+  --lg-control-blur: blur(12px) saturate(1.6);
+  --lg-control-label: rgb(255 255 255 / 0.92);
+  --lg-control-hover: rgb(255 255 255 / 0.08);
+  --lg-control-selected: rgb(255 255 255 / 0.14);
+
+  /* Measured: track 8 % white with a 10 % rim, the open tab a touch lighter */
+  --lg-track-fill: rgb(255 255 255 / 0.08);
+  --lg-track-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  --lg-tab-selected: rgb(255 255 255 / 0.07);
+  --lg-tab-selected-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --lg-group-fill: rgb(255 255 255 / 0.045);
+  --lg-code-fill: rgb(255 255 255 / 0.025);
+  --lg-dim: rgb(0 0 0 / 0.3);
+
+  --lg-panel-fill: rgb(40 40 42 / 0.78);
+  --lg-panel-blur: blur(30px) saturate(1.8);
+  --lg-panel-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.6),
+    0 14px 36px rgb(0 0 0 / 0.45);
+}
+
+/* ---- 01-style-settings.css ---- */
+/* @settings
+
+name: MacOS Native
+id: liquid-glass
+settings:
+    -
+        id: lg-heading-sidebars
+        title: Seitenleisten
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-tree-row-height
+        title: Zeilenhöhe im Dateibaum
+        description: Höhe der Zeilen in Dateibaum, Lesezeichen und Gliederung.
+        type: variable-number-slider
+        default: 30
+        min: 24
+        max: 40
+        step: 1
+        format: px
+    -
+        id: lg-hide-tree-icons
+        title: Icons im Dateibaum ausblenden
+        description: Ordner und Notizen ohne Symbole, nur mit Namen.
+        type: class-toggle
+    -
+        id: lg-gray-folders
+        title: Graue Ordner
+        description: Ordner in Grau statt in der Akzentfarbe.
+        type: class-toggle
+    -
+        id: lg-tinted-sidebar
+        title: Seitenleisten in der Akzentfarbe tönen
+        type: class-toggle
+    -
+        id: lg-file-actions-in-sidebar
+        title: Datei-Aktionen in der Seitenleiste lassen
+        description: Neue Notiz, Neuer Ordner, Sortieren usw. bleiben über dem Dateibaum statt in der Toolbar.
+        type: class-toggle
+    -
+        id: lg-right-buttons-below
+        title: Buttons der rechten Seitenleiste immer in zweiter Reihe
+        type: class-toggle
+    -
+        id: lg-heading-glass
+        title: Glas
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-solid-glass
+        title: Deckendes Glas
+        description: Toolbars, Menüs und Seitenleisten ohne Transparenz, wie mit «Transparenz reduzieren».
+        type: class-toggle
+    -
+        id: lg-heading-status
+        title: Statusleiste
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-status-position
+        title: Position
+        type: class-select
+        allowEmpty: false
+        default: lg-status-right
+        options:
+            -
+                label: Rechts im Editor
+                value: lg-status-right
+            -
+                label: Mitte unter dem Editor
+                value: lg-status-center
+    -
+        id: lg-show-all-status-items
+        title: Bearbeitungsmodus und Eigenschaften anzeigen
+        type: class-toggle
+    -
+        id: lg-hide-status-bar
+        title: Statusleiste ausblenden
+        type: class-toggle
+    -
+        id: lg-heading-content
+        title: Inhalte
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-callout-radius
+        title: Eckenradius der Callouts
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: lg-tables-left
+        title: Tabellen linksbündig
+        description: Sonst stehen Tabellen in der Mitte der Notiz.
+        type: class-toggle
+    -
+        id: lg-inline-title-size
+        title: Grösse des Dateinamens
+        description: Der Titel oben in der Notiz, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 2.125
+        min: 1.5
+        max: 3
+        step: 0.125
+        format: em
+    -
+        id: lg-line-height
+        title: Zeilenabstand
+        description: Abstand zwischen den Textzeilen, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 1.65
+        min: 1.3
+        max: 2
+        step: 0.05
+    -
+        id: lg-heading-mobile
+        title: Mobil
+        description: Gilt nur in der App für iPhone, iPad und Android. Die Textgrösse selbst stellst du unter Darstellung oder in den Systemeinstellungen (Textgrösse) ein.
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-mobile-row-height
+        title: Zeilenhöhe im Dateibaum
+        description: 44 px ist die Standardhöhe einer antippbaren Zeile auf dem iPhone.
+        type: variable-number-slider
+        default: 44
+        min: 32
+        max: 56
+        step: 1
+        format: px
+    -
+        id: lg-mobile-margin
+        title: Seitenrand der Notiz
+        description: Abstand des Textes zum Bildschirmrand auf dem iPhone.
+        type: variable-number-slider
+        default: 20
+        min: 8
+        max: 40
+        step: 2
+        format: px
+    -
+        id: lg-mobile-inline-title-size
+        title: Grösse des Dateinamens
+        description: Der Titel oben in der Notiz auf dem iPhone, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 1.75
+        min: 1.25
+        max: 2.5
+        step: 0.125
+        format: em
+*/
+
+/* ---- 10-window.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Window.
+ *
+ * The window behind the floating panels uses the content background, so the editor
+ * reads as one surface that continues beneath the sidebars instead of a separate
+ * titlebar strip (layout.md › Visual hierarchy: "Differentiate controls from content").
+ * The full toolbar and tab treatment for the editor area follows in a later phase.
+ */
+
+body:not(.is-mobile) {
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+}
+
+body:not(.is-mobile) .workspace {
+  background-color: var(--background-primary);
+}
+
+/* Ribbon is meant to stay hidden (Settings › Appearance › Show ribbon). If it is
+   turned on, let it sit directly on the window instead of drawing its own strip. */
+body:not(.is-mobile) .workspace-ribbon.mod-primary,
+body:not(.is-mobile) .workspace-ribbon.mod-primary.is-collapsed,
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* ---- 12-translucency.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Settings › Appearance › Translucent window (body.is-translucent).
+ *
+ * Obsidian then turns every split transparent with !important and lays a 60 % black
+ * (or white) wash over the native macOS window material, which left the sidebars
+ * nearly black. With this theme the wash goes away, so the sidebars show the real
+ * system material with the desktop behind it, tinted lightly so their labels stay
+ * legible. The tint goes into background-image, which Obsidian's !important on
+ * background-color leaves alone. The editor stays opaque: content is not glass.
+ */
+
+.is-translucent:not(.is-fullscreen):not(.is-mobile) {
+  --workspace-background-translucent: transparent;
+}
+
+.theme-light.is-translucent:not(.is-fullscreen):not(.is-mobile) {
+  --lg-sidebar-tint: rgb(242 242 244 / 0.5);
+}
+
+.theme-dark.is-translucent:not(.is-fullscreen):not(.is-mobile) {
+  --lg-sidebar-tint: rgb(36 36 38 / 0.55);
+}
+
+.is-translucent:not(.is-fullscreen):not(.is-mobile) .workspace-split.mod-sidedock {
+  background-image: linear-gradient(var(--lg-sidebar-tint), var(--lg-sidebar-tint));
+}
+
+/* Everything in the editor area keeps an opaque background */
+.is-translucent:not(.is-fullscreen):not(.is-mobile) .workspace-split.mod-root,
+.is-translucent:not(.is-fullscreen):not(.is-mobile) .mod-root .workspace-leaf-content {
+  background-image: linear-gradient(var(--background-primary), var(--background-primary));
+}
+
+/* Reduce Transparency: the system draws the material opaque; match it */
+@media (prefers-reduced-transparency: reduce) {
+  .is-translucent:not(.is-fullscreen):not(.is-mobile) .workspace-split.mod-sidedock {
+    background-image: linear-gradient(var(--lg-sidebar-fill), var(--lg-sidebar-fill)), linear-gradient(var(--background-primary), var(--background-primary));
+  }
+}
+
+/* ---- 15-controls.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Liquid Glass controls, shared by every toolbar.
+ *
+ * Single actions are circles, related actions share one capsule (toolbars.md: group
+ * related items), like the Finder toolbar in macOS 27. Items inside a capsule have no
+ * fill of their own; hover and selection draw an inner pill.
+ *
+ * liquid-glass.md › Color on glass: labels stay monochrome, no tinted controls.
+ */
+
+/* ---- Glass surface ---- */
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon,
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner,
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body:not(.is-mobile) .mod-root .view-header .view-actions {
+  border-radius: 999px;
+  background-color: var(--lg-control-fill);
+  background-image: var(--lg-control-sheen);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+  color: var(--lg-control-label);
+}
+
+/* ---- Circles: one action ---- */
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon,
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+  width: var(--lg-control-size);
+  height: var(--lg-control-size);
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 120ms ease;
+}
+
+/* The tab bar's circles match the 28 pt track */
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  width: var(--lg-tab-height);
+  height: var(--lg-tab-height);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:hover,
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon:hover {
+    background-color: var(--lg-control-fill-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:active,
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:active,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon:active {
+  background-image: linear-gradient(var(--lg-control-selected), var(--lg-control-selected));
+}
+
+/* ---- Capsules: groups of related actions ---- */
+
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body:not(.is-mobile) .mod-root .view-header .view-actions {
+  height: var(--lg-control-size-regular);
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container .clickable-icon,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon,
+body:not(.is-mobile) .mod-root .view-header .view-actions .clickable-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  width: calc(var(--lg-control-size-regular) + 2px);
+  height: calc(var(--lg-control-size-regular) - 4px);
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--lg-control-label);
+  opacity: 1;
+}
+
+/* Large capsules in the window toolbar: 36 pt, like Finder's */
+body:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body:not(.is-mobile) .mod-root .view-header .view-actions,
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container {
+  height: var(--lg-control-size);
+}
+
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon,
+body:not(.is-mobile) .mod-root .view-header .view-actions .clickable-icon,
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container .clickable-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+  width: calc(var(--lg-control-size) - 2px);
+  height: calc(var(--lg-control-size) - 4px);
+}
+
+/* Back | Forward share a capsule with a hairline between them */
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon {
+  position: relative;
+  width: var(--lg-control-size);
+}
+
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon + .clickable-icon::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background-color: var(--lg-separator);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .mod-sidedock .nav-buttons-container .clickable-icon:hover,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon:hover,
+body:not(.is-mobile) .mod-root .view-header .view-actions .clickable-icon:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container .clickable-icon:active,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon:active,
+body:not(.is-mobile) .mod-root .view-header .view-actions .clickable-icon:active,
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container .clickable-icon.is-active {
+  background-color: var(--lg-control-selected);
+  color: var(--lg-control-label);
+}
+
+/* Unavailable actions, such as Forward with no history */
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon[aria-disabled="true"],
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon.is-disabled,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons button:disabled {
+  background-color: transparent;
+  color: var(--lg-label-tertiary);
+}
+
+/* Keyboard focus on any glass control */
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:focus-visible,
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:focus-visible,
+body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon:focus-visible,
+body:not(.is-mobile) .mod-sidedock .nav-buttons-container .clickable-icon:focus-visible,
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon:focus-visible,
+body:not(.is-mobile) .mod-root .view-header .view-actions .clickable-icon:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* ---- 20-sidebars.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Sidebars, attached to the window edge.
+ *
+ * The sidebar reaches the top, bottom and outer edge of the window and the traffic
+ * lights sit inside it, so it reads as part of one window instead of a panel of its
+ * own. A material fill and one hairline set it apart from the editor
+ * (split-views.md › Desktop: prefer the thin divider style).
+ */
+
+body:not(.is-mobile) .workspace-split.mod-sidedock {
+  /* Everything inside the sidebar sits directly on its material */
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+  --background-secondary: transparent;
+  --divider-color: var(--lg-sidebar-edge);
+
+  /* Vibrant label colors on the material (materials.md › Standard materials) */
+  --text-normal: var(--lg-label);
+  --text-muted: var(--lg-label-secondary);
+  --text-faint: var(--lg-label-tertiary);
+  --icon-color: var(--lg-label-secondary);
+  --icon-color-hover: var(--lg-label);
+  --icon-color-focused: var(--lg-label);
+  --icon-color-active: var(--lg-label);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --background-modifier-hover: var(--lg-fill-hover);
+  --background-modifier-active-hover: var(--lg-fill-pressed);
+
+  background-color: var(--lg-sidebar-fill);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tabs,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-container,
+body:not(.is-mobile) .mod-sidedock .workspace-leaf,
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content,
+body:not(.is-mobile) .mod-sidedock .view-content,
+body:not(.is-mobile) .mod-sidedock .nav-header,
+body:not(.is-mobile) .mod-sidedock .view-header {
+  background-color: transparent;
+}
+
+/* ---- Toolbar row: tab switcher and sidebar toggle, centered on the traffic lights ---- */
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container {
+  height: var(--lg-toolbar-height);
+  padding-inline: var(--lg-control-gap);
+  gap: var(--lg-control-gap);
+  align-items: center;
+  border-bottom: none;
+}
+
+/* Right sidebar: keep clear of the toggle that macOS pins to the window corner */
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.mod-rtl):not(.is-mobile) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: calc(var(--frame-right-space) + var(--lg-control-size) + 2 * var(--lg-control-gap));
+}
+
+/* Tab switcher: one capsule, the selected view gets an inner pill. Specific enough
+   to beat Obsidian's sidebar margins (6 px above, 7 px below), which would push the
+   capsule off the toolbar's center line. */
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-container-inner {
+  flex: 0 1 auto;
+  height: var(--lg-control-size);
+  margin: 0;
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+  width: var(--lg-control-size);
+  height: calc(var(--lg-control-size) - 4px);
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lg-control-label);
+  transition: background-color 120ms ease;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header::before,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header::after,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+}
+
+/* Specific enough to beat Obsidian's .is-active / .has-active-menu icon colors,
+   so the icon always follows the tab's own color */
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  body.is-focused:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover {
+    color: var(--lg-control-label);
+    background-color: var(--lg-control-hover);
+  }
+
+  body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
+    background: transparent;
+  }
+}
+
+body.is-focused:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  color: var(--lg-control-label);
+  background-color: var(--lg-control-selected);
+  box-shadow: none;
+}
+
+/* ---- Stacked panes ----
+   A pane below the first one (for example File properties under the outline) is a
+   section of the same sidebar, not a second toolbar: a compact header, and when the
+   pane holds a single view, just its name in the style of the Finder sidebar's
+   section titles ("Favoriten", "Orte"). */
+
+body:not(.is-mobile) .mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+  height: 36px;
+  padding-top: 4px;
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header-container-inner {
+  height: var(--lg-tab-height);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header {
+  width: 30px;
+  height: calc(var(--lg-tab-height) - 4px);
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+}
+
+/* One view: a section title instead of a capsule */
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container-inner {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header,
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header.is-active {
+  width: auto;
+  background: transparent;
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header .workspace-tab-header-inner {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 var(--size-4-2);
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  --icon-size: var(--icon-xs);
+  --icon-stroke: var(--icon-xs-stroke-width);
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-inner-title {
+  display: block;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: inherit;
+}
+
+/* The pane's own buttons stay no larger than its tab capsule */
+body:not(.is-mobile) .mod-sidedock .workspace-tabs:not(.mod-top) .nav-header .nav-buttons-container {
+  height: var(--lg-tab-height);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tabs:not(.mod-top) .nav-header .nav-buttons-container .clickable-icon {
+  width: 30px;
+  height: calc(var(--lg-tab-height) - 4px);
+}
+
+/* Divider between stacked panes: a hairline inset from the edges, like a list separator */
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tabs > .workspace-leaf-resize-handle {
+  inset-inline-start: 12px;
+  width: calc(100% - 24px);
+  border-bottom-color: var(--lg-separator);
+}
+
+/* ---- Sidebar toggles ---- */
+
+body:not(.is-mobile) .sidebar-toggle-button {
+  height: auto;
+  padding: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) .mod-root .sidebar-toggle-button {
+  padding-inline-end: 0;
+}
+
+/* macOS pins the right toggle to the window's top-right corner */
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.is-mobile) .sidebar-toggle-button.mod-secondary,
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.is-mobile) .mod-sidedock .sidebar-toggle-button.mod-secondary {
+  height: var(--lg-toolbar-height);
+  padding-inline-end: 0;
+  inset-inline-end: calc(var(--frame-right-space) + var(--lg-control-gap));
+  background-color: transparent;
+}
+
+/* ---- View toolbar row: New note, New folder, Sort, Collapse ---- */
+
+/* Buttons centered on top, a filter field (when shown) full width below */
+body:not(.is-mobile) .mod-sidedock .nav-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: 0 var(--lg-control-gap) var(--size-4-2);
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header > .search-input-container {
+  align-self: stretch;
+}
+
+body:not(.is-mobile) .mod-sidedock .nav-header .nav-buttons-container {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* ---- Vault switcher at the bottom of the left sidebar ---- */
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: transparent;
+  border-top: none;
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  min-height: var(--lg-row-height);
+  border-radius: var(--lg-row-radius);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .clickable-icon {
+  width: 28px;
+  height: 24px;
+  justify-content: center;
+  color: var(--lg-label-secondary);
+}
+
+
+/* ---- Style Settings: a light wash of the accent color over the sidebar material ---- */
+
+body.lg-tinted-sidebar:not(.is-mobile) {
+  --lg-sidebar-fill: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}
+
+/* ---- 22-right-toolbar.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Right sidebar: the open view's buttons (Search, Collapse, Sort, …) move up into the
+ * toolbar row beside the tab capsule, so the sidebar has one row of controls instead of
+ * two. When tabs and buttons don't fit next to each other at the sidebar's current
+ * width, the buttons stay in a second row as before.
+ *
+ * Fit check: padding 8 + tab capsule (36 per tab + 4) + gap 8 + button capsule
+ * (34 per button + 4) + gap 8 + toggle 36 + padding 8 = 76 + 36 × tabs + 34 × buttons.
+ * CSS can't add up widths of different elements, so the rules below spell that sum out
+ * for up to 8 tabs and 6 buttons, each as a container query on the sidebar's width.
+ * A matching rule sets --lg-nav-in-toolbar, and a style query moves the buttons.
+ *
+ * The buttons can't leave their view by layout alone, so the view loses its
+ * `contain: strict` and the button capsule is fixed-positioned next to the tab capsule
+ * with CSS anchor positioning; the sidebar is the containing block. A view with its
+ * filter field open keeps its buttons in the second row, above the field.
+ */
+
+body:not(.is-mobile) .workspace-split.mod-right-split {
+  container: lg-right-sidebar / inline-size;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  anchor-name: --lg-right-tabs;
+}
+
+@container style(--lg-nav-in-toolbar: 1) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split .workspace-tab-container > .workspace-leaf {
+    contain: none !important;
+    isolation: auto;
+  }
+
+  /* (:has can't nest, so the open-filter exception lives here rather than in the fit rules) */
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header:not(:has(> .search-input-container:not([style*="display: none"]))) {
+    height: 0;
+    padding: 0;
+  }
+
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header:not(:has(> .search-input-container:not([style*="display: none"]))) > .nav-buttons-container {
+    position: fixed;
+    z-index: var(--layer-cover);
+    position-anchor: --lg-right-tabs;
+    top: anchor(top);
+    left: calc(anchor(right) + var(--lg-control-gap));
+    height: var(--lg-control-size);
+    -webkit-app-region: no-drag;
+  }
+
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header:not(:has(> .search-input-container:not([style*="display: none"]))) > .nav-buttons-container .clickable-icon {
+    --icon-size: var(--icon-m);
+    --icon-stroke: var(--icon-m-stroke-width);
+    width: calc(var(--lg-control-size) - 2px);
+    height: calc(var(--lg-control-size) - 4px);
+  }
+}
+
+@container lg-right-sidebar (min-width: 146px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 180px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 214px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 248px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 282px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 316px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 182px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 216px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 250px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 284px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 318px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 352px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 218px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 252px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 286px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 320px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 354px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 388px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 254px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 288px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 322px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 356px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 390px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 424px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(4):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 290px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 324px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 358px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 392px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 426px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 460px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(5):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 326px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 360px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 394px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 428px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 462px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 496px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(6):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 362px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 396px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 430px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 464px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 498px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 532px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(7):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 398px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(1):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 432px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(2):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 466px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(3):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 500px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(4):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 534px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(5):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+@container lg-right-sidebar (min-width: 568px) {
+  body:not(.lg-right-buttons-below):not(.is-mobile) .workspace-split.mod-right-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(8):last-child):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .nav-header > .nav-buttons-container > :nth-child(6):last-child) {
+    --lg-nav-in-toolbar: 1;
+  }
+}
+
+/* ---- 25-editor.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Editor, laid out like a macOS 27 Finder window.
+ *
+ *   Row 1, 52 pt   toolbar: Back | Forward, title, file actions, view actions
+ *   Row 2, 36 pt   tab bar: one 28 pt track across the full width, + beside it
+ *   Content        scrolls beneath both rows
+ *
+ * Both rows sit on the Liquid Glass layer; a scroll edge effect blurs and fades the
+ * note where it meets them (layout.md › Visual hierarchy, liquid-glass.md › Review
+ * checklist item 6). The note itself stays opaque: glass never goes into content.
+ *
+ * In Obsidian the tab bar comes first in the DOM and the pane toolbar (.view-header)
+ * second; both are positioned so the order on screen matches Finder.
+ *
+ * Only Markdown scrolls beneath the rows. Other views (PDF, canvas, graph) often bring
+ * their own toolbar at the top edge, so their content starts below the tab bar.
+ */
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --lg-scroll-edge: var(--size-4-6); /* fade below the rows */
+  --lg-content-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height) + var(--lg-scroll-edge));
+  /* Room kept free at the ends of row 1 for controls that live elsewhere in the DOM */
+  --lg-row-start: 0px;
+  --lg-row-end: 0px;
+}
+
+/* Traffic lights and the left sidebar toggle, while the left sidebar is closed */
+.is-hidden-frameless:not(.is-fullscreen):not(.is-mobile) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) {
+  --lg-row-start: calc(var(--frame-left-space) + var(--lg-control-gap) + var(--lg-control-size));
+}
+
+/* The right toggle that macOS pins to the top-right corner, while the right sidebar is closed */
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.is-mobile) .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) {
+  --lg-row-end: calc(var(--frame-right-space) + var(--lg-control-gap) + var(--lg-control-size));
+}
+
+/* ---- Row 1: toolbar ---- */
+
+body:not(.is-mobile) .mod-root .view-header {
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+  height: var(--lg-toolbar-height);
+  padding: 0 var(--lg-control-gap);
+  gap: var(--lg-control-gap);
+  align-items: center;
+  border-bottom: none;
+  background-color: transparent;
+}
+
+/* The row stops short of the sidebar toggles instead of padding past them, so its
+   box never covers them */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content > .view-header {
+  position: absolute;
+  top: 0;
+  inset-inline-start: var(--lg-row-start);
+  inset-inline-end: var(--lg-row-end);
+  z-index: 2;
+}
+
+/* Window dragging. macOS resolves drag regions in DOM order, so a draggable toolbar
+   row would swallow clicks on the sidebar toggles and the file actions, which come
+   earlier in the DOM even though they sit on top. Only the empty space around the
+   title drags the window. */
+body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless:not(.is-mobile) .mod-root .workspace-tabs.mod-top .view-header-title-container {
+  -webkit-app-region: drag;
+}
+
+body.is-hidden-frameless:not(.is-mobile) .mod-root .view-header :is(.view-header-left, .view-actions, .view-header-title-parent, .view-header-title) {
+  -webkit-app-region: no-drag;
+}
+
+body:not(.is-mobile) .mod-root .view-header-left {
+  height: 100%;
+  align-items: center;
+}
+
+body:not(.is-mobile) .mod-root .view-header-title-container {
+  height: 100%;
+  align-items: center;
+  padding-inline: var(--size-4-1);
+}
+
+body:not(.is-mobile) .mod-root .view-header-title-parent,
+body:not(.is-mobile) .mod-root .view-header-breadcrumb-separator {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label-secondary);
+}
+
+/* Window title: same size as the path, set apart by weight */
+body:not(.is-mobile) .mod-root .view-header-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+/* ---- Row 2: tab bar ---- */
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  position: absolute;
+  inset: var(--lg-toolbar-height) 0 auto 0;
+  z-index: 3;
+  height: var(--lg-tab-height);
+  padding-inline: var(--lg-control-gap);
+  gap: 4px;
+  align-items: center;
+  background-color: transparent;
+  border-bottom: none;
+}
+
+/* Obsidian pads the tab bar for the traffic lights and the right toggle; both now live
+   in row 1, so the tab bar runs the full width */
+.is-hidden-frameless:not(.is-fullscreen):not(.is-mobile) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) > .workspace-tab-header-container,
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.mod-rtl):not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) > .workspace-tab-header-container {
+  padding-inline: var(--lg-control-gap);
+}
+
+/* Left sidebar toggle, while the sidebar is closed: up into row 1, after the traffic lights */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  position: absolute;
+  top: calc(var(--lg-control-gap) - var(--lg-toolbar-height));
+  inset-inline-start: calc(var(--frame-left-space) + var(--lg-control-gap));
+}
+
+.is-fullscreen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  inset-inline-start: var(--lg-control-gap);
+}
+
+/* The track */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--lg-tab-height);
+  margin: 0;
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--lg-track-fill);
+  box-shadow: var(--lg-track-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer {
+  display: none;
+}
+
+/* Tabs share the track equally, titles centered, inset 2 pt like a segmented control */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  flex: 1 1 0;
+  max-width: none;
+  height: calc(var(--lg-tab-height) - 4px);
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lg-label-secondary);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  position: relative;
+  justify-content: center;
+  padding: 0 28px;
+  gap: 6px;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
+  flex: 0 1 auto;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active,
+body.is-focused:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  background-color: var(--lg-tab-selected);
+  box-shadow: var(--lg-tab-selected-shadow);
+  color: var(--lg-control-label);
+}
+
+body.is-focused:not(.is-mobile) .mod-root .mod-active .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body.is-focused:not(.is-mobile) .mod-root .mod-active .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--lg-control-label);
+}
+
+/* Close button: at the leading edge, shown on hover, as in Finder. Specific enough to
+   beat Obsidian's rule that keeps it visible on the open tab. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--lg-label-secondary);
+  opacity: 0;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-close-button:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+/* Pinned and status icons stay at the trailing edge */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-status-container {
+  position: absolute;
+  inset-inline-end: 8px;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab,
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-tab-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Content ---- */
+
+/* Other views keep their content below both rows */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content:not([data-type="markdown"]) > .view-content {
+  margin-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height));
+  height: calc(100% - var(--lg-toolbar-height) - var(--lg-tabbar-height));
+}
+
+/* Markdown runs under both rows and starts where the scroll edge ends */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] > .view-content {
+  height: 100%;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+  padding-top: var(--lg-content-top);
+  scroll-padding-top: var(--lg-content-top);
+}
+
+/* Find and replace opens below the rows instead of under them */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .document-search-container {
+  margin-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height));
+}
+
+/* ---- Scroll edge effect ----
+   Behind the rows the note is blurred and mostly covered, so title and tabs stay
+   legible; below them it fades out. At rest nothing is covered. */
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  /* Full pane width, even where row 1 stops short of the toggles */
+  inset-inline-start: calc(-1 * var(--lg-row-start));
+  inset-inline-end: calc(-1 * var(--lg-row-end));
+  top: 0;
+  height: var(--lg-content-top);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background-primary) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
+}
+
+/* ---- 27-file-actions.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * File explorer actions in the window toolbar.
+ *
+ * New note, New folder, Sort, Reveal active file and Collapse all leave the sidebar
+ * and join the toolbar, beside the view actions of the top-right editor pane, the
+ * way Finder puts New Folder and Share next to its search field.
+ *
+ * How: the explorer's leaf normally has `contain: strict`, which traps fixed-position
+ * children. Lifting that lets the button capsule become `position: fixed`, and CSS
+ * anchor positioning places it next to the view actions of the top-right pane. That
+ * pane reserves room for it. The capsule only exists while the explorer is the open
+ * view in the left sidebar; it disappears with the sidebar.
+ */
+
+/* Top-right pane of the editor area, for the layouts Obsidian builds by splitting
+   right and down once or twice */
+body:not(.is-mobile) :is(
+  .mod-root.mod-vertical > .workspace-tabs:last-child,
+  .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
+  .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
+  .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
+  .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
+):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
+  anchor-name: --lg-view-actions;
+}
+
+body:not(.lg-file-actions-in-sidebar):has(.workspace.is-left-sidedock-open .mod-left-split .workspace-tab-header.is-active[data-type="file-explorer"]):not(.is-mobile)
+  :is(
+    .mod-root.mod-vertical > .workspace-tabs:last-child,
+    .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
+    .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
+    .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
+    .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
+  ):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
+  margin-inline-start: calc(var(--lg-file-actions-width) + var(--lg-control-gap));
+}
+
+/* Let the buttons out of the explorer's leaf */
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .workspace-split.mod-left-split .workspace-leaf:has(> .workspace-leaf-content[data-type="file-explorer"]) {
+  contain: none !important;
+  isolation: auto;
+}
+
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header {
+  height: 0;
+  padding: 0;
+}
+
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container {
+  position: fixed;
+  z-index: var(--layer-status-bar);
+  position-anchor: --lg-view-actions;
+  top: anchor(top, var(--lg-control-gap));
+  right: calc(anchor(left, var(--lg-control-size)) + var(--lg-control-gap));
+  width: var(--lg-file-actions-width);
+  -webkit-app-region: no-drag;
+}
+
+/* The file list now starts right below the toolbar row */
+body:not(.lg-file-actions-in-sidebar):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-files-container {
+  padding-top: 0;
+}
+
+/* ---- 30-file-tree.css ---- */
+/*
+ * File tree and other tree lists in the sidebars (files, bookmarks, outline, search).
+ *
+ * Rows follow the macOS sidebar: 13 pt labels in the primary label color, 28 pt rows,
+ * no indentation guides. The open file gets a neutral selection; while the tree itself
+ * has focus it turns accent-filled with white text, the way macOS distinguishes
+ * selectedContentBackgroundColor from its unemphasized variant (color.md › Desktop).
+ *
+ * Icons follow the Finder file list: filled folders in the accent color (sidebars.md:
+ * "By default, sidebar icons use your app's accent color") and notes as a small white
+ * page with text lines. The folder is the silhouette as a mask over three accent tints,
+ * so it follows the accent color; the page is a fixed image, like a document icon.
+ */
+
+:is(.workspace-split.mod-sidedock, .workspace-drawer) {
+  --lg-row-height: var(--lg-tree-row-height, 30px); /* a little roomier than the 28 pt default */
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-color: var(--lg-label);
+  --nav-item-color-hover: var(--lg-label);
+  --nav-item-color-active: var(--lg-label);
+  --nav-item-color-selected: var(--lg-label);
+  --nav-item-background-hover: var(--lg-fill-hover);
+  --nav-item-background-active: var(--lg-fill-selected);
+  --nav-item-background-selected: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --nav-item-radius: var(--lg-row-radius);
+  /* (row height − one line of 13 px × 1.3) / 2 above and below the label */
+  --nav-item-padding: calc((var(--lg-row-height) - var(--font-ui-small) * 1.3) / 2) var(--size-4-2) calc((var(--lg-row-height) - var(--font-ui-small) * 1.3) / 2) var(--size-4-6);
+  --nav-item-parent-padding: var(--nav-item-padding);
+  --nav-item-margin-bottom: 0;
+  --nav-indentation-guide-width: 0;
+  --nav-collapse-icon-color: var(--lg-label-tertiary);
+  --nav-collapse-icon-color-collapsed: var(--lg-label-tertiary);
+  --collapse-icon-color: var(--lg-label-tertiary);
+  --collapse-icon-color-collapsed: var(--lg-label-tertiary);
+
+  /* Folder: back panel with tab, light rim, front panel */
+  --lg-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M1 2.2C1 1.54 1.54 1 2.2 1h3.9c.4 0 .78.18 1.03.49l.92 1.11h7.75c.66 0 1.2.54 1.2 1.2v8c0 .66-.54 1.2-1.2 1.2H2.2c-.66 0-1.2-.54-1.2-1.2z'/%3E%3C/svg%3E");
+  --lg-folder-back: color-mix(in oklab, var(--color-accent) 82%, white);
+  --lg-folder-rim: color-mix(in oklab, var(--color-accent) 28%, white);
+  --lg-folder-front: color-mix(in oklab, var(--color-accent) 50%, white);
+  --lg-folder-front-bottom: color-mix(in oklab, var(--color-accent) 64%, white);
+
+  /* Note: white page, folded corner, three text lines */
+  --lg-icon-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M2.5.5H9l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H2.5A1.5 1.5 0 0 1 1 16V2A1.5 1.5 0 0 1 2.5.5z' fill='white' stroke='rgba(0,0,0,0.3)'/%3E%3Cpath d='M9 .5V4a1 1 0 0 0 1 1h3.5' fill='rgb(228,228,232)' stroke='rgba(0,0,0,0.3)'/%3E%3Cpath d='M3.75 8.5h6.5M3.75 11h6.5M3.75 13.5h4.5' stroke='rgb(160,160,166)'/%3E%3C/svg%3E");
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-files-container {
+  padding-inline: 12px;
+  padding-top: var(--size-4-1);
+}
+
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self {
+  transition: background-color 100ms ease;
+}
+
+/* Disclosure chevron */
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self .tree-item-icon.collapse-icon {
+  color: var(--lg-label-tertiary);
+}
+
+@media (hover: hover) {
+  :is(.mod-sidedock, .workspace-drawer) .tree-item-self:hover .tree-item-icon.collapse-icon {
+    color: var(--lg-label-secondary);
+  }
+}
+
+/* Icons */
+:is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before,
+:is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  content: '';
+  display: inline-block;
+  margin-inline-end: 7px;
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before {
+  width: 18px;
+  height: 14px;
+  vertical-align: -2px;
+  -webkit-mask: var(--lg-icon-folder) center / contain no-repeat;
+  mask: var(--lg-icon-folder) center / contain no-repeat;
+  /* The front panel starts 30 % down; a light rim marks its top edge */
+  background: linear-gradient(to bottom,
+    var(--lg-folder-back) 0 31%,
+    var(--lg-folder-rim) 31% 37%,
+    var(--lg-folder-front) 37%,
+    var(--lg-folder-front-bottom) 100%);
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  width: 18px;
+  height: 17px;
+  vertical-align: -4px;
+  background: var(--lg-icon-note) center / contain no-repeat;
+}
+
+/* Paper softened slightly so it doesn't glow in Dark Mode (dark-mode.md › Dark Mode colors) */
+.theme-dark :is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  filter: brightness(0.92);
+}
+
+/* Emphasized selection while the tree has focus */
+body.is-focused :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.is-active {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+/* Icons are images and keep their colors; only the chevron turns white */
+body.is-focused :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.is-active .tree-item-icon {
+  color: var(--text-on-accent);
+}
+
+/* Keyboard focus ring, drawn inside the row so it never touches the panel edge */
+body:not(.is-phone) :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.has-focus {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Match previews in search and backlinks: a quiet inset well instead of an opaque card */
+:is(.mod-sidedock, .workspace-drawer) .search-result-file-matches {
+  background-color: var(--lg-fill-hover);
+  border: none;
+  border-radius: var(--radius-m);
+  corner-shape: var(--corner-shape);
+  box-shadow: none;
+}
+
+:is(.mod-sidedock, .workspace-drawer) .search-result-file-match {
+  color: var(--lg-label-secondary);
+}
+
+/* Drag target */
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self.is-being-dragged-over {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--lg-label);
+}
+
+/* ---- Style Settings ---- */
+
+body.lg-hide-tree-icons :is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before,
+body.lg-hide-tree-icons :is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  display: none;
+}
+
+body.lg-gray-folders :is(.workspace-split.mod-sidedock, .workspace-drawer) {
+  --lg-folder-back: #8e8e93;
+  --lg-folder-rim: #d1d1d6;
+  --lg-folder-front: #aeaeb2;
+  --lg-folder-front-bottom: #a1a1a6;
+}
+
+/* ---- 40-menus.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Menus and suggestion lists.
+ *
+ * On macOS Obsidian uses native menus by default (Settings › Appearance › Native
+ * menus), so context menus already come from macOS with real Liquid Glass. These
+ * rules cover the menus Obsidian draws itself when native menus are off, and the
+ * suggestion lists it always draws: links ([[), tags, properties, slash commands.
+ *
+ * Both follow a macOS 27 menu: a regular glass panel, 13 pt rows, the hovered row
+ * filled with the accent color and white text (selectedMenuItemTextColor),
+ * concentric corners (panel radius − padding).
+ */
+
+body:not(.is-mobile) {
+  --menu-background: var(--lg-panel-fill);
+  --menu-backdrop-filter: var(--lg-panel-blur);
+  --menu-border-width: 0px;
+  --menu-radius: var(--lg-panel-radius);
+  --menu-shadow: var(--lg-panel-shadow);
+  --menu-padding: var(--lg-panel-padding);
+  --suggestion-background: var(--lg-panel-fill);
+  --suggestion-backdrop-filter: var(--lg-panel-blur);
+}
+
+/* ---- Menus ---- */
+
+body:not(.is-mobile) .menu {
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .menu-item {
+  min-height: 24px;
+  padding: 3px 10px;
+  gap: 8px;
+  border-radius: var(--lg-menu-row-radius);
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .menu-item-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .menu-item-icon .mod-submenu {
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .menu-item:not(.is-label):not(.is-disabled).selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .menu-item:not(.is-label):not(.is-disabled).selected .menu-item-icon,
+body:not(.is-mobile) .menu-item:not(.is-label):not(.is-disabled).selected .menu-item-icon .mod-submenu {
+  color: var(--text-on-accent);
+}
+
+/* Destructive items: red text, red fill while hovered */
+body:not(.is-mobile) .menu-item.is-warning:not(.is-disabled),
+body:not(.is-mobile) .menu-item.is-warning:not(.is-disabled) .menu-item-icon {
+  color: var(--color-red);
+}
+
+body:not(.is-mobile) .menu-item.is-warning:not(.is-disabled).selected {
+  background-color: var(--color-red);
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .menu-item.is-warning:not(.is-disabled).selected .menu-item-icon {
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .menu-item.is-disabled,
+body:not(.is-mobile) .menu-item.is-disabled .menu-item-icon {
+  color: var(--lg-label-tertiary);
+}
+
+/* Section titles */
+body:not(.is-mobile) .menu-item.is-label {
+  min-height: 0;
+  padding: 4px 10px 2px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .menu-separator {
+  margin: var(--lg-panel-padding) 10px;
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+body:not(.is-mobile) .menu-item-desc {
+  color: var(--lg-label-secondary);
+}
+
+/* ---- Suggestion lists ---- */
+
+body:not(.is-mobile) .suggestion-container,
+body:not(.is-mobile) .cm-tooltip.cm-tooltip-autocomplete {
+  border: none;
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-panel-shadow);
+  background-color: var(--lg-panel-fill);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion {
+  padding: var(--lg-panel-padding);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion-item,
+body:not(.is-mobile) .suggestion-container .suggestion-empty {
+  font-size: var(--font-ui-small);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion-item {
+  margin-bottom: 0;
+  padding: 4px 10px;
+  border-radius: var(--lg-menu-row-radius);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion-item.mod-complex .suggestion-note,
+body:not(.is-mobile) .suggestion-container .suggestion-item.mod-complex .suggestion-flair {
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion-item.is-selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .suggestion-container .suggestion-item.is-selected :is(.suggestion-note, .suggestion-flair, .suggestion-aux, .suggestion-action) {
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ---- 45-command-palette.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Command palette, quick switcher and every other prompt (move file, insert template, …).
+ *
+ * Modeled on Spotlight in macOS 27: a large glass panel with a big search field and a
+ * magnifying glass, results below with the selected row filled in the accent color,
+ * shortcuts as plain secondary text the way menus show them. The window behind is not
+ * dimmed; the panel's shadow sets it apart.
+ */
+
+body:not(.is-mobile) {
+  --prompt-background: var(--lg-panel-fill);
+  --prompt-backdrop-filter: var(--lg-panel-blur);
+  --prompt-border-width: 0px;
+  --prompt-width: 640px;
+  --prompt-input-height: 56px;
+  --lg-prompt-radius: 22px;
+  --lg-prompt-padding: 6px;
+}
+
+body:not(.is-mobile) .modal-container:has(> .prompt) > .modal-bg {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .prompt {
+  border-radius: var(--lg-prompt-radius);
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+/* ---- Search field ---- */
+
+body:not(.is-mobile) .prompt-input-container {
+  align-items: center;
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+body:not(.is-mobile) .prompt-input-container::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 20px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background-color: var(--lg-label-secondary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body:not(.is-mobile) input.prompt-input,
+body:not(.is-mobile) input.prompt-input:hover,
+body:not(.is-mobile) input.prompt-input:focus,
+body:not(.is-mobile) input.prompt-input:focus-visible {
+  height: var(--prompt-input-height);
+  padding: 0 48px 0 52px;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  font-size: 20px;
+  font-weight: var(--font-normal);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) input.prompt-input::placeholder {
+  color: var(--lg-label-tertiary);
+}
+
+/* ---- Results ---- */
+
+body:not(.is-mobile) .prompt-results {
+  padding: var(--lg-prompt-padding);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item {
+  min-height: 34px;
+  margin-bottom: 0;
+  padding: 7px 12px;
+  align-items: center;
+  border-radius: 10px;
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-prefix,
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-note,
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-flair {
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-note {
+  margin-top: 1px;
+  font-size: var(--font-ui-smaller);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-highlight {
+  color: var(--lg-label);
+}
+
+/* Shortcuts read like the ones in a macOS menu: plain, right-aligned, secondary */
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-hotkey {
+  padding: 0;
+  background: none;
+  font-size: var(--font-ui-small);
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item.mod-complex .suggestion-hotkey:not(:last-child) {
+  margin-inline-start: 0;
+  margin-inline-end: 10px;
+}
+
+/* Selected row */
+body:not(.is-mobile) .prompt-results .suggestion-item.is-selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item.is-selected :is(.suggestion-prefix, .suggestion-note, .suggestion-flair, .suggestion-hotkey, .suggestion-highlight, .suggestion-action) {
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-item.is-selected :is(.suggestion-prefix, .suggestion-note, .suggestion-hotkey) {
+  opacity: 0.8;
+}
+
+body:not(.is-mobile) .prompt-results .suggestion-empty {
+  padding: 16px;
+  color: var(--lg-label-secondary);
+}
+
+/* ---- Keyboard hints ---- */
+
+body:not(.is-mobile) .prompt-instructions {
+  padding: 8px 12px;
+  gap: 16px;
+  border-top: 1px solid var(--lg-separator);
+  font-size: var(--font-ui-smaller);
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .prompt-instruction-command {
+  font-weight: var(--font-semibold);
+  color: var(--lg-label);
+}
+
+/* ---- 50-popovers.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Link previews, tooltips and notices.
+ *
+ * Link previews are popovers: a glass edge and shadow around a note that stays opaque
+ * enough to read (popovers.md, liquid-glass.md › Which variant: regular for text).
+ * Tooltips lose their arrow and become the small rounded labels macOS uses.
+ * Notices read like macOS notification banners at the top-right of the window.
+ */
+
+body:not(.is-mobile) {
+  --popover-radius: var(--lg-panel-radius);
+
+  --tooltip-background: var(--lg-panel-fill);
+  --tooltip-color: var(--lg-label);
+  --tooltip-radius: 8px;
+  --tooltip-padding: 4px 8px;
+  --tooltip-font-size: var(--font-ui-smaller);
+  --tooltip-shadow: var(--lg-panel-shadow);
+
+  --notice-background: var(--lg-panel-fill);
+  --notice-color: var(--lg-label);
+  --notice-radius: 16px;
+  --notice-padding: 11px 14px;
+  --notice-shadow: var(--lg-panel-shadow);
+  --notice-border: none;
+}
+
+/* ---- Link previews ---- */
+
+body:not(.is-mobile) .popover.hover-popover {
+  border: none;
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-panel-shadow);
+  background-color: color-mix(in srgb, var(--background-primary) 94%, transparent);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+body:not(.is-mobile) .popover.hover-popover.is-editing {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline-offset: 0;
+}
+
+/* ---- Tooltips ---- */
+
+body:not(.is-mobile) .tooltip {
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+body:not(.is-mobile) .tooltip .tooltip-arrow {
+  display: none;
+}
+
+body:not(.is-mobile) .tooltip.mod-error {
+  background-color: var(--color-red);
+  color: var(--text-on-accent);
+}
+
+/* ---- Notices ---- */
+
+body:not(.is-mobile) .notice-container {
+  top: var(--lg-toolbar-height);
+  padding: var(--lg-control-gap);
+}
+
+body:not(.is-mobile) .notice {
+  box-shadow: var(--notice-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  margin-bottom: var(--lg-control-gap);
+}
+
+/* ---- 55-status-bar.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Status bar: a small glass capsule floating in the bottom-right corner of the editor.
+ *
+ * Pages shows its word count the same way. The capsule is anchored to the editor area,
+ * not to the window, via CSS anchor positioning, so it never lands on a sidebar. It
+ * floats on the Liquid Glass
+ * layer and the note scrolls beneath it; nothing critical lives there
+ * (layout.md › Desktop: avoid critical information at the bottom of a window).
+ */
+
+body:not(.is-mobile) .workspace-split.mod-root {
+  anchor-name: --lg-editor;
+}
+
+body:not(.is-mobile) {
+  --status-bar-background: var(--lg-panel-fill);
+  --status-bar-border-width: 0px;
+  --status-bar-radius: 999px;
+  --status-bar-text-color: var(--lg-label-secondary);
+  --status-bar-font-size: var(--font-ui-smaller);
+  --lg-status-bar-height: 28px;
+  --lg-status-bar-offset: 12px; /* gap to the window's bottom edge */
+}
+
+body:not(.is-mobile) .status-bar {
+  position-anchor: --lg-editor;
+  right: calc(anchor(right, 0px) + var(--lg-status-bar-offset));
+  bottom: calc(anchor(bottom, 0px) + var(--lg-status-bar-offset));
+  max-width: calc(anchor-size(width, 100vw) - 32px);
+  height: var(--lg-status-bar-height);
+  min-height: var(--lg-status-bar-height);
+  padding: 0 4px;
+  gap: 0;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+body:not(.is-fullscreen):not(.is-mobile) .status-bar {
+  padding-inline-end: 4px;
+}
+
+/* Editing mode and the property count say nothing a glance at the note doesn't */
+body:not(.lg-show-all-status-items):not(.is-mobile) .status-bar-item.plugin-editor-status,
+body:not(.lg-show-all-status-items):not(.is-mobile) .status-bar-item.plugin-properties {
+  display: none;
+}
+
+/* Nothing to show: no empty capsule */
+body:not(.lg-show-all-status-items):not(.is-mobile) .status-bar:not(:has(> .status-bar-item:not(:empty, .plugin-editor-status, .plugin-properties))),
+body.lg-show-all-status-items:not(.is-mobile) .status-bar:not(:has(> .status-bar-item:not(:empty))) {
+  display: none;
+}
+
+body:not(.is-mobile) .status-bar-item,
+body:not(.is-mobile) .status-bar-item.plugin-editor-status,
+body:not(.is-mobile) .status-bar-item.plugin-sync {
+  height: calc(var(--lg-status-bar-height) - 6px);
+  padding: 0 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .status-bar-item.mod-clickable:hover,
+body:not(.is-mobile) .status-bar-item.plugin-editor-status:hover,
+body:not(.is-mobile) .status-bar-item.plugin-sync:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-label);
+  }
+}
+
+body:not(.is-mobile) .status-bar-item-segment {
+  margin-inline-end: 6px;
+}
+
+/* The last lines of a note can scroll up past the capsule */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+  padding-bottom: calc(var(--file-margins-y) + var(--lg-status-bar-height) + var(--lg-status-bar-offset));
+}
+
+/* ---- Style Settings ---- */
+
+body.lg-status-center:not(.is-mobile) .status-bar {
+  right: auto;
+  left: anchor(center, 50%);
+  translate: -50% 0;
+}
+
+body.lg-hide-status-bar:not(.is-mobile) .status-bar {
+  display: none;
+}
+
+/* ---- 60-settings.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Settings window, modeled on System Settings in macOS 27.
+ *
+ * Obsidian 1.14 opens Settings in a window of its own (body.is-popout-modal). There the
+ * strip with the window title goes away: the sidebar runs to the top edge with the
+ * traffic lights inside it and the search field below them, and the name of the open
+ * pane sits at the top of the content, level with the traffic lights. Settings rows
+ * sit in rounded groups, 13 pt names over 11 pt descriptions.
+ *
+ * settings.md › Desktop: the window always shows the active pane. sidebars.md: icons
+ * in the accent color, the selected item filled.
+ */
+
+body:not(.is-mobile) {
+  --settings-background: var(--background-primary);
+  --setting-items-background: var(--lg-group-fill);
+  --setting-items-radius: 12px;
+  --setting-items-padding-x: 14px;
+  --setting-items-padding-y: 10px;
+  --setting-items-divider-color: var(--lg-separator);
+  --setting-items-border-width: 0px;
+  --setting-group-heading-size: var(--font-ui-small);
+  --setting-group-heading-weight: var(--font-bold);
+  --setting-group-heading-color: var(--lg-label);
+
+  --lg-settings-sidebar-width: 220px;
+  --lg-settings-top: var(--lg-toolbar-height); /* title row, as tall as the main window's toolbar */
+  --lg-settings-title-height: var(--lg-toolbar-height);
+}
+
+/* Obsidian pins the traffic lights of this window to a 32 px corner; give them the
+   main window's 52 pt toolbar line instead, so title and traffic lights share y 26 */
+body.is-popout-modal:has(.modal.mod-settings):not(.is-mobile) {
+  --traffic-lights-offset-x: 52px;
+  --traffic-lights-offset-y: 54px;
+}
+
+/* ---- Window chrome ---- */
+
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen):has(.modal.mod-settings):not(.is-mobile) {
+  padding-top: 0;
+}
+
+body.is-popout-modal:has(.modal.mod-settings):not(.is-mobile) > .titlebar {
+  display: none;
+}
+
+/* The empty top of the sidebar and the pane title drag the window instead */
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .vertical-tab-header,
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings > .modal-header {
+  -webkit-app-region: drag;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .vertical-tab-header > *,
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings > .modal-header .modal-setting-back-button {
+  -webkit-app-region: no-drag;
+}
+
+/* ---- Sidebar ---- */
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-header {
+  flex: 0 0 var(--lg-settings-sidebar-width);
+  min-width: var(--lg-settings-sidebar-width);
+  max-width: var(--lg-settings-sidebar-width);
+  border-inline-end: 1px solid var(--lg-sidebar-edge);
+  background-color: var(--lg-sidebar-fill);
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .vertical-tab-header {
+  padding-top: var(--lg-settings-top);
+}
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-header .setting-search-container {
+  padding: var(--size-4-2) 10px var(--size-4-1);
+}
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-header .vertical-tab-header-group-container,
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-header .setting-search-results {
+  padding-inline: 10px;
+}
+
+body:not(.is-mobile) .vertical-tab-header-group-title {
+  padding: 14px 8px 4px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-bold);
+  color: var(--lg-label-tertiary);
+}
+
+body:not(.is-mobile) .vertical-tab-nav-item {
+  min-height: var(--lg-row-height);
+  align-items: center;
+  padding: 0 8px;
+  border-radius: var(--lg-row-radius);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .vertical-tab-nav-item-icon {
+  margin-inline-end: 8px;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  body:not(.is-phone):not(.is-mobile) .vertical-tab-nav-item:not(.is-active):hover {
+    background-color: var(--lg-fill-hover);
+  }
+}
+
+body:not(.is-mobile) .vertical-tab-nav-item.is-active {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+body:not(.is-mobile) .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: var(--text-on-accent);
+}
+
+/* ---- Pane title, level with the traffic lights ---- */
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings.mod-sidebar-layout > .modal-header {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  inset-inline-start: var(--lg-settings-sidebar-width);
+  inset-inline-end: 0;
+  height: var(--lg-settings-title-height);
+  margin: 0;
+  padding: 0 24px;
+  align-items: center;
+}
+
+/* Back exists for the phone layout; on the desktop the sidebar is always there */
+body:not(.is-phone):not(.is-mobile) .modal.mod-settings.mod-sidebar-layout > .modal-header .modal-setting-back-button {
+  display: none;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings.mod-sidebar-layout > .modal-header .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .vertical-tab-content-container {
+  padding-top: var(--lg-settings-top);
+}
+
+/* Sub-pages (CSS snippets, a plugin's options) bring their own title with a back button.
+   That title moves up into the title row and replaces the pane name, as in System
+   Settings, instead of repeating it below. */
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings:has(.setting-page) > .modal-header {
+  display: none;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings:has(.setting-page) .vertical-tab-content-container {
+  padding-top: 0;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .setting-page-titlebar {
+  height: var(--lg-settings-title-height);
+  padding-block: 0;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: drag;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .setting-page-titlebar .setting-page-back-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 999px;
+  -webkit-app-region: no-drag;
+}
+
+body.is-popout-modal:not(.is-mobile) .modal.mod-settings .setting-page-titlebar .setting-page-title {
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+/* ---- Content ---- */
+
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-content:not(.setting-page) {
+  padding-top: var(--size-4-3);
+}
+
+body:not(.is-mobile) .modal.mod-settings .setting-item-name {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .modal.mod-settings .setting-item-description {
+  padding-top: 2px;
+  font-size: var(--font-ui-smaller);
+  color: var(--lg-label-secondary);
+}
+
+body:not(.is-mobile) .modal.mod-settings .setting-group + .setting-group {
+  margin-top: 22px;
+}
+
+body:not(.is-mobile) .modal.mod-settings .setting-group .setting-item-heading {
+  padding: 0 var(--setting-items-padding-x);
+  margin-bottom: var(--size-4-2);
+}
+
+/* ---- 65-forms.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Buttons and text fields, everywhere outside the toolbars.
+ *
+ * Push buttons are capsules in macOS 27. The default action of a view is filled with
+ * the accent color, a destructive one with red (buttons.md, alerts.md › Buttons); every
+ * other button uses the glass control fill, without blur, because it sits in content.
+ * Switches, pop-up buttons and sliders keep Obsidian's macOS styles, which already
+ * follow the system's.
+ */
+
+body:not(.is-mobile) {
+  --button-radius: 999px;
+  --input-radius: 7px;
+}
+
+body:not(.is-mobile) button:not(.clickable-icon) {
+  min-height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
+}
+
+body:not(.is-mobile) button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive) {
+  background-color: var(--lg-control-fill);
+  background-image: var(--lg-control-sheen);
+  box-shadow: var(--lg-control-shadow);
+  color: var(--lg-control-label);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive):hover {
+    background-color: var(--lg-control-fill-hover);
+    box-shadow: var(--lg-control-shadow);
+    color: var(--lg-control-label);
+  }
+}
+
+body:not(.is-mobile) button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive):active {
+  background-image: linear-gradient(var(--lg-control-selected), var(--lg-control-selected));
+}
+
+body:not(.is-mobile) button.mod-cta {
+  background-color: var(--color-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 3px rgb(0 0 0 / 0.15);
+  color: var(--text-on-accent);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) button.mod-cta:hover {
+    background-color: var(--color-accent-1);
+    color: var(--text-on-accent);
+  }
+}
+
+body:not(.is-mobile) button:is(.mod-warning, .mod-destructive) {
+  background-color: var(--color-red);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 3px rgb(0 0 0 / 0.15);
+  color: var(--text-on-accent);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) button:is(.mod-warning, .mod-destructive):hover {
+    background-color: color-mix(in srgb, var(--color-red) 88%, white);
+    color: var(--text-on-accent);
+  }
+}
+
+body:not(.is-mobile) button:not(.clickable-icon):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+body:not(.is-mobile) button:not(.clickable-icon):disabled,
+body:not(.is-mobile) button:not(.clickable-icon)[aria-disabled="true"] {
+  opacity: 0.45;
+}
+
+/* Text fields: the keyboard focus ring is the accent color at half strength,
+   drawn outside the field the way macOS does */
+body:not(.is-mobile) input[type="text"]:focus-visible,
+body:not(.is-mobile) input[type="search"]:focus-visible,
+body:not(.is-mobile) input[type="email"]:focus-visible,
+body:not(.is-mobile) input[type="password"]:focus-visible,
+body:not(.is-mobile) input[type="number"]:focus-visible,
+body:not(.is-mobile) textarea:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+/* ---- 70-dialogs.css ---- */
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Dialogs: confirmations, plugin windows and every other modal except Settings and
+ * the command palette.
+ *
+ * Shaped like a macOS 27 alert: a large-radius glass panel, bold title, capsule buttons
+ * with the default action on the trailing side (alerts.md › Buttons). The panel stays
+ * mostly opaque because dialogs often hold a lot of text, and the window behind dims
+ * only lightly, as a sheet does.
+ */
+
+body:not(.is-mobile) {
+  --modal-radius: 22px;
+  --modal-border-width: 0px;
+  --modal-background: color-mix(in srgb, var(--background-primary) 90%, transparent);
+}
+
+body:not(.is-mobile) .modal-container.mod-dim > .modal-bg {
+  background-color: var(--lg-dim);
+}
+
+body:not(.is-mobile) .modal:not(.mod-settings) {
+  padding: 20px;
+  border: none;
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .modal:not(.mod-settings) .modal-title {
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .modal:not(.mod-settings) .modal-content {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+body:not(.is-mobile) .modal-button-container {
+  gap: var(--lg-control-gap);
+  margin-top: 20px;
+}
+
+body:not(.is-mobile) .modal-button-container button {
+  min-width: 80px;
+}
+
+/* macOS order: Cancel and other secondary buttons first, the default or destructive
+   action last on the trailing side, whatever order the dialog was built in */
+body:not(.is-mobile) .modal-button-container button:not(.mod-cta, .mod-warning, .mod-destructive) {
+  order: -1;
+}
+
+/* Close button: a small circle in the corner */
+body:not(.is-mobile) .modal-close-button {
+  width: 24px;
+  height: 24px;
+  top: 14px;
+  inset-inline-end: 14px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--lg-label-secondary);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .modal-close-button:hover {
+    background-color: var(--lg-fill-hover);
+    color: var(--lg-label);
+  }
+}
+
+/* ---- 80-content.css ---- */
+/*
+ * Note content.
+ *
+ * Content stays opaque; nothing here is glass (materials.md › Liquid Glass). The aim is
+ * the calm of Notes and Pages: Apple's system colors for every hue, a type scale that
+ * follows Notes (Title, Heading, Subheading), round checklist circles, callouts and code
+ * as rounded tinted wells instead of bordered boxes, tables with three rules as in a
+ * textbook.
+ */
+
+/* ---- System colors (color.md › System colors) ---- */
+
+.theme-light {
+  --color-red: #ff3b30;
+  --color-orange: #ff9500;
+  --color-yellow: #ffcc00;
+  --color-green: #34c759;
+  --color-cyan: #32ade6;
+  --color-blue: #007aff;
+  --color-purple: #af52de;
+  --color-pink: #ff2d55;
+  --color-red-rgb: 255, 59, 48;
+  --color-orange-rgb: 255, 149, 0;
+  --color-yellow-rgb: 255, 204, 0;
+  --color-green-rgb: 52, 199, 89;
+  --color-cyan-rgb: 50, 173, 230;
+  --color-blue-rgb: 0, 122, 255;
+  --color-purple-rgb: 175, 82, 222;
+  --color-pink-rgb: 255, 45, 85;
+
+  --text-highlight-bg: rgb(255 204 0 / 0.35);
+}
+
+.theme-dark {
+  --color-red: #ff453a;
+  --color-orange: #ff9f0a;
+  --color-yellow: #ffd60a;
+  --color-green: #30d158;
+  --color-cyan: #64d2ff;
+  --color-blue: #0a84ff;
+  --color-purple: #bf5af2;
+  --color-pink: #ff375f;
+  --color-red-rgb: 255, 69, 58;
+  --color-orange-rgb: 255, 159, 10;
+  --color-yellow-rgb: 255, 214, 10;
+  --color-green-rgb: 48, 209, 88;
+  --color-cyan-rgb: 100, 210, 255;
+  --color-blue-rgb: 10, 132, 255;
+  --color-purple-rgb: 191, 90, 242;
+  --color-pink-rgb: 255, 55, 95;
+
+  --text-highlight-bg: rgb(255 214 10 / 0.28);
+}
+
+body {
+  /* ---- Type: Notes' Title 28, Heading 22, Subheading 17 at a 16 px body ---- */
+  --font-monospace-theme: "SF Mono", ui-monospace, Menlo, monospace;
+  --inline-title-size: var(--lg-inline-title-size, 2.125em); /* the file name, a step above H1 */
+  --inline-title-weight: var(--font-bold);
+  --h1-size: 1.75em;
+  --h2-size: 1.375em;
+  --h3-size: 1.125em;
+  --h4-size: 1em;
+  --h5-size: 0.9375em;
+  --h6-size: 0.875em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.3;
+  --h6-color: var(--lg-label-secondary);
+  /* Base rhythm a touch looser than Obsidian's 1.5, so lists and text space out evenly */
+  --line-height-normal: var(--lg-line-height, 1.65);
+  /* More room before a new section (Obsidian: 2.5 × paragraph spacing) */
+  --heading-spacing: calc(var(--p-spacing) * 3.25);
+
+  --text-selection: color-mix(in srgb, var(--color-accent) 28%, transparent);
+
+  /* ---- Links and tags ---- */
+  --link-color: var(--color-accent);
+  --link-external-color: var(--color-accent);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-decoration-style: dashed;
+  --tag-background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --tag-color: var(--color-accent);
+  --tag-radius: 999px;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0.55em;
+  --tag-padding-y: 0.12em;
+  --tag-size: 0.85em;
+  --tag-weight: var(--font-medium);
+
+  /* ---- Code ---- */
+  --code-background: var(--lg-code-fill);
+  --code-radius: 8px;
+  --code-size: 0.875em;
+  --code-border-width: 0px;
+
+  /* ---- Quotes, rules, checklists ---- */
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--lg-label-tertiary);
+  --blockquote-color: var(--lg-label-secondary);
+  --hr-color: var(--lg-separator);
+  --hr-thickness: 1px;
+  --checkbox-radius: 50%;
+  --checkbox-color: var(--color-accent);
+  --checkbox-color-hover: var(--color-accent-1);
+  --checkbox-border-color: var(--lg-label-tertiary);
+  --checkbox-border-color-hover: var(--lg-label-secondary);
+  --checkbox-marker-color: var(--text-on-accent);
+  --checklist-done-color: var(--lg-label-secondary);
+
+  /* ---- Callouts: tinted rounded wells ---- */
+  --callout-radius: var(--lg-callout-radius, 8px);
+  --callout-padding: 12px 16px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.25; /* a fine rim in the callout's own color */
+  --callout-title-weight: var(--font-semibold);
+  /* Obsidian 1.16 indents the content to where the title starts after the icon; it
+     stays at the callout's edge, in line with a title that has no icon */
+  --callout-content-indent: 0px;
+
+  /* ---- Tables: three rules, as in a textbook ---- */
+  --lg-table-rule: var(--text-normal);
+  --table-border-color: var(--lg-separator);
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-header-color: var(--text-normal);
+  --table-header-weight: var(--font-semibold);
+  --table-row-background-hover: var(--lg-fill-hover);
+
+  /* ---- Properties: a list with hairlines between rows ---- */
+  --metadata-background: transparent;
+  --metadata-border-radius: 0px;
+  --metadata-border-width: 0px;
+  --metadata-padding: 0px;
+  --metadata-label-text-color: var(--lg-label-secondary);
+  /* square rows, so the hairlines run straight to the ends */
+  --metadata-property-radius: 0px;
+  --metadata-property-radius-hover: 0px;
+  --metadata-property-radius-focus: 0px;
+  --metadata-property-background-hover: transparent; /* a list, not buttons */
+  --metadata-property-box-shadow-hover: none;
+  --metadata-divider-color: var(--lg-separator);
+
+  /* ---- Embeds: a card with a hairline edge ---- */
+  --embed-background: transparent;
+  --embed-border-start: 0px;
+  --embed-padding: 12px 16px;
+
+  /* No outline around callouts, code and embeds when the pointer passes over them */
+  --embed-block-shadow-hover: none;
+}
+
+/* Large titles tighten slightly, as SF Pro Display does */
+.inline-title,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.HyperMD-header-1,
+.HyperMD-header-2 {
+  letter-spacing: -0.01em;
+}
+
+/* Callout titles: the full system color in dark appearance; in light appearance a
+   darker shade, so orange and yellow stay readable on their own tint
+   (accessibility.md › Color: 3:1 for bold text) */
+.theme-light .callout {
+  --callout-title-color: color-mix(in srgb, var(--callout-color) 78%, black);
+}
+
+.theme-dark .callout {
+  --callout-title-color: var(--callout-color);
+}
+
+/* Quotes: a rounded gray bar */
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote::before {
+  border-radius: 2px;
+}
+
+/* Tables: a rule above, one below the header and one at the end (LaTeX's booktabs), and
+   air instead of lines between the rows. The same in 87-bases.css. */
+:is(.markdown-rendered, .cm-html-embed) table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-block: 1.5px solid var(--lg-table-rule);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table thead,
+.markdown-source-view.mod-cm6 .cm-table-widget thead {
+  border-block-end: 1px solid var(--lg-table-rule);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table :is(thead, tbody) tr > :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(thead, tbody) tr > :is(th, td) {
+  border: none;
+}
+
+:is(.markdown-rendered, .cm-html-embed) table th,
+.markdown-source-view.mod-cm6 .cm-table-widget th {
+  font-size: var(--font-ui-small);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 7px var(--size-4-2);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  padding: 0; /* the wrapper inside has it */
+}
+
+/* Tables sit in the middle of the text column (Style Settings can move them back) */
+body:not(.lg-tables-left) :is(.markdown-rendered, .cm-html-embed) table,
+body:not(.lg-tables-left) .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  margin-inline: auto;
+}
+
+/* Code blocks: copy button as a small capsule */
+.markdown-rendered pre {
+  padding: 12px 16px;
+}
+
+.copy-code-button {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: var(--font-ui-smaller);
+  box-shadow: none;
+}
+
+/* ---- Callouts: the same space above and below the content ---- */
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child,
+.callout-content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-title + .callout-content {
+  margin-top: 6px;
+}
+
+/* Obsidian also squares off a callout's or embed's corners on hover (radius 4 px with
+   overflow hidden); keep the shape the block has at rest. A callout's wrapper doesn't
+   clip at all, so a callout with corners of its own (a snippet, a bar on one side)
+   looks the same with the pointer over it. */
+@media (hover: hover) {
+  .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base, .cm-callout):hover {
+    border-radius: 12px;
+  }
+}
+
+/* ---- Code blocks: a faint fill inside a hairline edge ---- */
+
+.markdown-rendered pre {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 -1px var(--lg-separator);
+}
+
+/* ---- Embedded notes: a card with a hairline edge ---- */
+
+.markdown-embed,
+.internal-embed.markdown-embed {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+/* ---- Properties: one hairline per row, labels in secondary gray ---- */
+
+.metadata-container {
+  --metadata-label-width: 9em;
+}
+
+.metadata-properties-heading,
+.metadata-properties-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--lg-label-secondary);
+}
+
+.metadata-content .metadata-property {
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+.metadata-content .metadata-property-key,
+.metadata-content .metadata-property-value {
+  min-height: 30px;
+}
+
+.metadata-content .metadata-add-button {
+  margin-top: 4px;
+}
+
+/* File properties in a sidebar: same list, inset to the sidebar's rows */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="file-properties"] .metadata-container {
+  --metadata-label-width: 7.5em;
+  padding-inline: var(--size-4-2);
+}
+
+/* ---- Checkmark centered in the round checkbox ----
+   Obsidian sizes the mark to the content box and shifts it by the 1 px border, which
+   leaves it a pixel up and left; in a circle that shows. Cover the whole border box
+   and center the mark instead. */
+
+input[type=checkbox]:checked::after {
+  inset: -1px;
+  width: auto;
+  height: auto;
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: 60%;
+  mask-size: 60%;
+}
+
+/* ---- Callouts don't scroll vertically ----
+   Obsidian lets callout content scroll sideways (wide tables, formulas). That makes it a
+   scroll container in both directions, and a formula's few pixels of overhang turned
+   into a vertical scroll. Only the horizontal scroll stays. */
+
+.callout-content,
+.math-block > mjx-container,
+.markdown-source-view.mod-cm6 .math-block > mjx-container {
+  overflow-y: hidden;
+}
+
+/* Live preview has no heading-spacing of its own; give headings the same extra room */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+  padding-top: 1.25rem;
+}
+
+/* ---- Images centered in the column, in reading view and while editing ---- */
+
+.markdown-rendered .internal-embed.image-embed {
+  display: block;
+  text-align: center;
+}
+
+.markdown-rendered p > img:only-child {
+  display: block;
+  margin-inline: auto;
+}
+
+/* In live preview the image sits in its own line, sized to the image */
+.markdown-source-view.mod-cm6 .cm-line:has(> .image-embed, > img:not(.cm-widgetBuffer)) {
+  text-align: center;
+}
+
+/* ---- A callout while it is being edited ----
+   Live preview turns a callout back into its source as soon as the cursor enters it:
+   quote lines with a gray bar. Instead they keep the callout's shape, a rounded well
+   with a hairline rim, and the [!type] marker becomes a small label in the accent
+   color. Only the first line is marked (.HyperMD-callout); the lines after it count as
+   part of the callout until the first line that is not a quote. Obsidian doesn't say
+   which type the callout has, so the well stays neutral. */
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *) {
+  background-color: var(--lg-fill-hover);
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator);
+  /* Obsidian hangs the "> " into the left margin with an inline text-indent it
+     measures from where the text starts. Both are fixed here, so the "> " of the
+     line being edited sits inside the well and the measuring can't feed back */
+  padding-inline: calc(0.8em + var(--size-4-3)) var(--size-4-4) !important;
+  text-indent: -0.8em !important;
+  color: var(--text-normal);
+}
+
+/* first line: rounded top, the title in the callout's weight */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout {
+  padding-top: 10px;
+  border-top-left-radius: var(--callout-radius);
+  border-top-right-radius: var(--callout-radius);
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 1px var(--lg-separator);
+  font-weight: var(--callout-title-weight);
+}
+
+/* last line: rounded bottom */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout:not(:has(+ .HyperMD-quote:not(.HyperMD-callout))),
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *):not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  padding-bottom: 10px;
+  border-bottom-left-radius: var(--callout-radius);
+  border-bottom-right-radius: var(--callout-radius);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *):not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 -1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout:not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+/* no quote bar, and the text in its normal color instead of the quote's gray */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout::before,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *)::before {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout .cm-quote,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *) .cm-quote {
+  color: var(--text-normal);
+}
+
+/* the [!type] marker: a small label in the accent color */
+.markdown-source-view.mod-cm6 .HyperMD-callout .cm-hmd-callout {
+  color: var(--color-accent);
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  font-weight: var(--font-medium);
+}
+
+/* ---- 85-canvas.css ---- */
+/*
+ * Canvas cards.
+ *
+ * A card holds one thought, not a page, so its text and images sit in the middle of the
+ * card, across and down. Lists and tables move to the middle as a block and keep their
+ * left edge: centered list items lose the line their markers run along.
+ *
+ * A card that embeds a whole note stays left-aligned, because a long text reads badly
+ * centered. Those are the cards with a link to the note (.markdown-embed-link).
+ */
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .markdown-preview-view {
+  text-align: center;
+}
+
+/* Obsidian frames the text with two flexible spacers of at most 16 px and lets the text
+   take the rest. The text takes its own height instead and the spacers share what is
+   left; they keep their minimum, so a card that overflows still scrolls from the top. */
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view::before,
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view::after {
+  max-height: none;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .markdown-preview-sizer > div > :is(ul, ol) {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) table {
+  margin-inline: auto;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) pre {
+  text-align: start;
+}
+
+.canvas-node-content.markdown-embed:not(:has(> .markdown-embed-link)) .callout-title {
+  justify-content: center;
+}
+
+/* An image file as a card */
+.canvas-node-content.image-embed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* While a card is being edited it runs in an iframe of its own, which doesn't say what
+   kind of card it belongs to. The text stays where it was, so it doesn't jump on a
+   double click. */
+.markdown-source-view.mod-inside-iframe .cm-line {
+  text-align: center;
+}
+
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::before,
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::after {
+  max-height: none;
+}
+
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller > .cm-sizer {
+  flex: 0 0 auto;
+}
+
+.markdown-source-view.mod-inside-iframe .cm-line:first-child.HyperMD-header {
+  padding-top: 0;
+}
+
+/* ---- 87-bases.css ---- */
+/*
+ * Bases: tables, cards, lists and boards from Obsidian's core plugin.
+ *
+ * Tables have the same three rules as Markdown tables (80-content.css) and 36 px rows
+ * instead of a grid; cards and board cards get more room between and inside them.
+ * Obsidian positions rows and cards in script but takes every measure from these
+ * properties: --bases-table-row-height and the gap and padding of its containers.
+ */
+
+/* ---- Tables ---- */
+
+body {
+  --bases-table-row-height: 36px;
+  --bases-table-column-border-width: 0px;
+  --bases-table-row-border-width: 0px;
+  --bases-table-container-border-width: 0px;
+  --bases-table-container-border-radius: 0px;
+  --bases-table-header-color: var(--text-normal);
+}
+
+.bases-thead {
+  box-shadow:
+    inset 0 1.5px 0 var(--lg-table-rule),
+    inset 0 -1px 0 var(--lg-table-rule);
+}
+
+/* A grouped table has one .bases-table per group; only the last one closes the table.
+   The rule lies inside the last row: an embedded base ends exactly there and scrolls, so
+   anything below it (a shadow, for one) is cut off. */
+.bases-table:last-child::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 1.5px;
+  background-color: var(--lg-table-rule);
+  pointer-events: none;
+}
+
+/* With a row of summaries at the end, the closing rule moves below that row */
+.bases-view:has(> .bases-table-footer) .bases-table::after {
+  display: none;
+}
+
+.bases-table-footer.bases-tr {
+  box-shadow:
+    inset 0 1px 0 var(--lg-table-rule),
+    inset 0 -1.5px 0 var(--lg-table-rule);
+}
+
+.bases-view[data-view-type='table'] {
+  --bases-embed-border-width: 0px;
+}
+
+/* The header labels line up with the cells */
+.bases-table-container {
+  --metadata-input-padding: var(--size-4-1) 12px;
+}
+
+.bases-table-header-label {
+  padding-inline: 12px;
+}
+
+.bases-table .bases-group-heading {
+  padding-inline-start: 12px;
+}
+
+.bases-table-summary-cell {
+  padding-inline-end: 12px;
+}
+
+/* The top rule replaces the line below the toolbar */
+.bases-header:has(~ .bases-view[data-view-type='table']) {
+  border-block-end: none;
+}
+
+/* ---- Cards ---- */
+
+.bases-cards-container {
+  gap: 12px; /* between groups */
+}
+
+.bases-cards-group {
+  gap: 16px;
+}
+
+.bases-cards-item {
+  --metadata-input-padding: var(--size-4-1) 12px;
+  padding: 12px 0 8px;
+}
+
+.bases-cards-label {
+  padding-inline: 12px;
+}
+
+/* ---- List ---- */
+
+.bases-list-item {
+  padding-block: 5px;
+}
+
+/* ---- Board ---- */
+
+.bases-kanban-container,
+.bases-kanban-column-inner {
+  gap: 12px;
+}
+
+.bases-kanban-card {
+  --metadata-input-padding: var(--size-4-1) 12px;
+  padding: 12px 0;
+}
+
+.bases-kanban-card-label {
+  padding-inline: 12px;
+}
+
+/* ---- 90-accessibility.css ---- */
+/*
+ * Accessibility settings (liquid-glass.md › Review checklist, item 5).
+ *
+ * Reduce Transparency: opaque controls and sidebars, no blur.
+ * Increase Contrast: opaque controls, visible borders, darker secondary labels.
+ * Reduce Motion: no transitions.
+ */
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-light {
+    --lg-sidebar-fill: rgb(242 242 242);
+    --lg-control-fill: rgb(255 255 255);
+    --lg-control-fill-hover: rgb(248 248 248);
+    --lg-control-sheen: none;
+    --lg-control-blur: none;
+  }
+
+  .theme-dark {
+    --lg-sidebar-fill: rgb(38 38 38);
+    --lg-control-fill: rgb(58 58 60);
+    --lg-control-fill-hover: rgb(68 68 70);
+    --lg-control-sheen: none;
+    --lg-control-blur: none;
+  }
+
+  body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: var(--background-primary);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .theme-light {
+    --lg-label: rgb(0 0 0);
+    --lg-label-secondary: rgb(0 0 0 / 0.75);
+    --lg-label-tertiary: rgb(0 0 0 / 0.6);
+    --lg-fill-selected: rgb(0 0 0 / 0.15);
+    --lg-sidebar-edge: rgb(0 0 0 / 0.45);
+    --lg-control-fill: rgb(255 255 255);
+    --lg-control-sheen: none;
+    --lg-control-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+    --lg-control-label: rgb(0 0 0);
+    --lg-control-selected: rgb(0 0 0 / 0.16);
+  }
+
+  .theme-dark {
+    --lg-label: rgb(255 255 255);
+    --lg-label-secondary: rgb(255 255 255 / 0.78);
+    --lg-label-tertiary: rgb(255 255 255 / 0.6);
+    --lg-fill-selected: rgb(255 255 255 / 0.2);
+    --lg-sidebar-edge: rgb(255 255 255 / 0.4);
+    --lg-control-fill: rgb(44 44 46);
+    --lg-control-sheen: none;
+    --lg-control-shadow: 0 0 0 1px rgb(255 255 255 / 0.55);
+    --lg-control-label: rgb(255 255 255);
+    --lg-control-selected: rgb(255 255 255 / 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .mod-sidedock .workspace-tab-header,
+  body:not(.is-mobile) .mod-root .workspace-tab-header,
+  body:not(.is-mobile) .sidebar-toggle-button .clickable-icon,
+  body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+  body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon,
+  body:not(.is-mobile) .mod-sidedock .tree-item-self {
+    transition: none;
+  }
+}
+
+/* Style Settings › Deckendes Glas: the same as Reduce Transparency, on demand */
+.theme-light.lg-solid-glass {
+  --lg-sidebar-fill: rgb(242 242 242);
+  --lg-control-fill: rgb(255 255 255);
+  --lg-control-fill-hover: rgb(248 248 248);
+  --lg-control-sheen: none;
+  --lg-control-blur: none;
+  --lg-panel-fill: rgb(246 246 248);
+  --lg-panel-blur: none;
+}
+
+.theme-dark.lg-solid-glass {
+  --lg-sidebar-fill: rgb(38 38 38);
+  --lg-control-fill: rgb(58 58 60);
+  --lg-control-fill-hover: rgb(68 68 70);
+  --lg-control-sheen: none;
+  --lg-control-blur: none;
+  --lg-panel-fill: rgb(40 40 42);
+  --lg-panel-blur: none;
+}
+
+body.lg-solid-glass .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: var(--background-primary);
+}
+
+/* ---- 95-mobile.css ---- */
+/*
+ * Obsidian for iPhone, iPad and Android (body.is-mobile, .is-phone, .is-tablet).
+ *
+ * The mobile app keeps its own layout: a navigation bar at the bottom, sidebars as
+ * drawers that slide over the note, a view header with the title and a toolbar above
+ * the keyboard. The desktop layout files are marked desktop-only and stay out of its way. What
+ * this file adds:
+ *
+ * - Glass: Obsidian marks every floating control on the phone with .mod-raised (the
+ *   navigation bar, the header buttons, the editing toolbar, sheet buttons) and paints
+ *   it from --raised-*. Those take the same recipe as the desktop controls, so the
+ *   floating layer is one material on every device (liquid-glass.md › Functional layer).
+ * - Touch: list rows at 44 pt, the iOS default for a tappable row (layout.md, Mobile:
+ *   "a hit region of at least 44x44 pt").
+ * - Reading: a text column with 20 pt margins and a type scale stepped down for the
+ *   narrow screen, so a heading never wraps into three lines. Text size follows the
+ *   system's Dynamic Type through Obsidian's --preferred-text-scale
+ *   (typography.md › Mobile: support Dynamic Type).
+ *
+ * Every size here has a Style Settings slider under «Mobil».
+ */
+
+/* ---- Glass for the floating layer ---- */
+
+body.is-mobile {
+  --raised-background: var(--lg-control-sheen), var(--lg-control-fill);
+  --raised-blur: var(--lg-control-blur);
+  --raised-shadow: var(--lg-control-shadow);
+  /* Obsidian's own gradient rim; the control shadow already draws one */
+  --raised-mask-display: none;
+  --raised-mask-border-width: 0;
+  --button-radius: 999px;
+  --lg-mobile-row: var(--lg-mobile-row-height, 44px);
+}
+
+/* Scroll edge: with the floating bar the note scrolls under the header buttons, so the
+   text fades out behind them instead of colliding with them (liquid-glass.md ›
+   Scroll edge effects) */
+body.is-phone.is-floating-nav {
+  --view-top-fade-mask: linear-gradient(to bottom,
+    transparent calc(var(--view-header-top-offset) + 4px),
+    #000 calc(var(--view-header-top-offset) + var(--view-header-height) + 16px));
+}
+
+/* Obsidian turns the glass off for the header and drawers while the bar is docked;
+   keep that, and give the docked bar a hairline instead of nothing */
+body.is-phone:not(.is-floating-nav) .mobile-navbar {
+  box-shadow: inset 0 0.5px 0 var(--lg-separator);
+}
+
+/* The editing toolbar above the keyboard: one glass capsule, like the navigation bar */
+body.is-mobile .mobile-toolbar-options-list,
+body.is-mobile .mobile-toolbar-floating-options {
+  background: var(--lg-control-sheen), var(--lg-control-fill);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+}
+
+body.is-mobile .mobile-toolbar-option {
+  color: var(--lg-control-label);
+}
+
+/* ---- iPad: tab bar and header as on the Mac ----
+   The iPad keeps a tab bar. It becomes the same track with pill tabs as on the
+   desktop, flanked by glass circles; the header's actions become capsules. */
+
+body.is-tablet .mod-root .workspace-tab-header-container {
+  align-items: center;
+  gap: var(--lg-control-gap);
+  padding-inline: var(--size-4-3);
+  border-bottom: none;
+  background-color: var(--background-primary);
+}
+
+body.is-tablet .mod-root .workspace-tab-header-container-inner {
+  flex: 1 1 auto;
+  height: 36px;
+  margin: 0;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 999px;
+  background-color: var(--lg-track-fill);
+  box-shadow: var(--lg-track-shadow);
+}
+
+body.is-tablet .mod-root .workspace-tab-header-spacer {
+  display: none;
+}
+
+body.is-tablet .mod-root .workspace-tab-header {
+  flex: 1 1 0;
+  max-width: none;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.is-tablet .mod-root .workspace-tab-header::before,
+body.is-tablet .mod-root .workspace-tab-header::after {
+  display: none;
+}
+
+body.is-tablet .mod-root .workspace-tab-header.is-active {
+  background-color: var(--lg-tab-selected);
+  box-shadow: var(--lg-tab-selected-shadow);
+}
+
+body.is-tablet .mod-root .workspace-tab-header-inner {
+  justify-content: center;
+  padding-inline: var(--size-4-3);
+  border-radius: 999px;
+  background-color: transparent;
+}
+
+body.is-tablet .mod-root .workspace-tab-header-inner-title {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-medium);
+  color: var(--lg-label);
+}
+
+body.is-tablet .mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title {
+  color: var(--lg-label-secondary);
+}
+
+body.is-tablet .workspace-tab-header-container .sidebar-toggle-button,
+body.is-tablet .mod-root .workspace-tab-header-new-tab,
+body.is-tablet .mod-root .workspace-tab-header-tab-list {
+  width: auto;
+  padding: 0;
+}
+
+body.is-tablet .workspace-tab-header-container .sidebar-toggle-button .clickable-icon,
+body.is-tablet .mod-root .workspace-tab-header-new-tab .clickable-icon,
+body.is-tablet .mod-root .workspace-tab-header-tab-list .clickable-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--lg-control-sheen), var(--lg-control-fill);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+  color: var(--lg-control-label);
+}
+
+body.is-tablet .mod-root .view-header-nav-buttons,
+body.is-tablet .mod-root .view-header .view-actions {
+  height: 36px;
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--lg-control-sheen), var(--lg-control-fill);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+}
+
+body.is-tablet .mod-root .view-header-nav-buttons {
+  margin-inline-start: var(--size-4-3);
+}
+
+body.is-tablet .mod-root .view-header .view-actions {
+  margin-inline-end: var(--size-4-3);
+}
+
+body.is-tablet .mod-root .view-header-nav-buttons .clickable-icon,
+body.is-tablet .mod-root .view-header .view-actions .clickable-icon {
+  width: 36px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--lg-control-label);
+}
+
+body.is-tablet .mod-root .view-header {
+  border-bottom: none;
+}
+
+body.is-tablet .mod-root .view-header-title {
+  font-weight: var(--font-bold);
+}
+
+/* ---- Drawers (the sidebars) ---- */
+
+.theme-light.is-mobile {
+  --mobile-sidebar-background: rgb(242 242 247); /* systemGroupedBackground */
+}
+
+/* Obsidian's mobile app turns the dark note background pure black (#000); keep the
+   Mac's grays, so a note looks the same on every device. The drawer sits a step
+   lighter, so it still reads as a layer above the note. */
+.theme-dark.is-mobile {
+  --color-base-00: #1c1c1c;
+  --color-base-10: #232323;
+  --color-base-20: #282828;
+  --mobile-sidebar-background: rgb(38 38 40);
+}
+
+/* On the iPad the drawer floats beside the content, so it gets the panel shadow */
+body.is-tablet .workspace-drawer:not(.is-pinned) {
+  box-shadow: var(--lg-panel-shadow);
+}
+
+/* Tab picker at the top of a drawer: a quiet filled capsule */
+body.is-mobile .workspace-drawer-tab-select .workspace-tab-header-inner {
+  background-color: var(--lg-fill-selected);
+  color: var(--lg-label);
+  border-radius: 999px;
+}
+
+/* File actions at the bottom of the phone's drawer: one glass capsule */
+body.is-mobile .workspace-drawer .nav-buttons-container {
+  width: fit-content;
+  margin-inline: auto;
+  margin-bottom: var(--size-4-2);
+  padding: 2px 6px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--lg-control-sheen), var(--lg-control-fill);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+  --icon-color: var(--lg-control-label);
+}
+
+body.is-mobile .workspace-drawer .nav-buttons-container::after {
+  display: none;
+}
+
+body.is-mobile .workspace-drawer .nav-buttons-container .nav-action-button.is-active {
+  background-color: var(--lg-control-selected);
+  border-radius: 999px;
+}
+
+/* ---- File tree at touch size ---- */
+
+body.is-mobile .workspace-drawer {
+  --lg-row-height: var(--lg-mobile-row);
+  --lg-row-radius: 10px;
+  --nav-item-size: var(--font-ui-medium);
+  --nav-item-padding: calc((var(--lg-row-height) - var(--font-ui-medium) * 1.3) / 2) var(--size-4-2) calc((var(--lg-row-height) - var(--font-ui-medium) * 1.3) / 2) var(--size-4-6);
+  --nav-item-parent-padding: var(--nav-item-padding);
+}
+
+body.is-mobile .workspace-drawer .nav-files-container {
+  padding-inline: var(--size-4-3);
+}
+
+/* Icons grow with the 17 pt labels */
+body.is-mobile .workspace-drawer .nav-folder-title-content::before {
+  width: 22px;
+  height: 17px;
+  vertical-align: -2px;
+  margin-inline-end: 10px;
+}
+
+body.is-mobile .workspace-drawer .nav-file-title-content::before {
+  width: 20px;
+  height: 21px;
+  vertical-align: -4px;
+  margin-inline-end: 10px;
+}
+
+/* The open note: accent-tinted row, as in the Files app */
+body.is-mobile .workspace-drawer .tree-item-self.is-active {
+  background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--lg-label);
+}
+
+/* Search results and backlinks in a drawer: the same quiet wells as on the desktop */
+body.is-mobile .workspace-drawer .search-result-file-matches {
+  background-color: var(--lg-fill-hover);
+  border: none;
+  border-radius: var(--radius-m);
+  box-shadow: none;
+}
+
+/* ---- Reading on the phone ---- */
+
+body.is-phone {
+  --file-margins-x: var(--lg-mobile-margin, 20px);
+  --inline-title-size: var(--lg-mobile-inline-title-size, 1.75em);
+  --h1-size: 1.5em;
+  --h2-size: 1.25em;
+  --h3-size: 1.125em;
+  --heading-spacing: calc(var(--p-spacing) * 2.5);
+}
+
+body.is-phone .metadata-container {
+  --metadata-label-width: 7.5em;
+}
+
+/* Properties stay the hairline list from the desktop; Obsidian's mobile layout would
+   put them on a card */
+body.is-mobile .metadata-content {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Callouts and code use a little less of the narrow column for padding */
+body.is-phone {
+  --callout-padding: 10px 14px;
+  --embed-padding: 10px 14px;
+}
+
+body.is-phone .markdown-rendered pre,
+body.is-phone .HyperMD-codeblock {
+  font-size: 0.875em;
+}
+
+/* Wide tables scroll sideways instead of squeezing their columns */
+body.is-phone .markdown-rendered .table-wrapper,
+body.is-phone .markdown-rendered table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Accessibility ---- */
+
+/* Deckendes Glas and Reduce Transparency: the floating layer turns opaque */
+body.is-mobile.lg-solid-glass {
+  --raised-blur: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.is-mobile {
+    --raised-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body.is-mobile .workspace-drawer .tree-item-self.is-active {
+    background-color: var(--color-accent);
+    color: var(--text-on-accent);
+  }
+}

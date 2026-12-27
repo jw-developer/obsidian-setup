@@ -1,0 +1,289 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Editor, laid out like a macOS 27 Finder window.
+ *
+ *   Row 1, 52 pt   toolbar: Back | Forward, title, file actions, view actions
+ *   Row 2, 36 pt   tab bar: one 28 pt track across the full width, + beside it
+ *   Content        scrolls beneath both rows
+ *
+ * Both rows sit on the Liquid Glass layer; a scroll edge effect blurs and fades the
+ * note where it meets them (layout.md › Visual hierarchy, liquid-glass.md › Review
+ * checklist item 6). The note itself stays opaque: glass never goes into content.
+ *
+ * In Obsidian the tab bar comes first in the DOM and the pane toolbar (.view-header)
+ * second; both are positioned so the order on screen matches Finder.
+ *
+ * Only Markdown scrolls beneath the rows. Other views (PDF, canvas, graph) often bring
+ * their own toolbar at the top edge, so their content starts below the tab bar.
+ */
+
+.mod-root .workspace-tabs:not(.mod-stacked) {
+  --lg-scroll-edge: var(--size-4-6); /* fade below the rows */
+  --lg-content-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height) + var(--lg-scroll-edge));
+  /* Room kept free at the ends of row 1 for controls that live elsewhere in the DOM */
+  --lg-row-start: 0px;
+  --lg-row-end: 0px;
+}
+
+/* Traffic lights and the left sidebar toggle, while the left sidebar is closed */
+.is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) {
+  --lg-row-start: calc(var(--frame-left-space) + var(--lg-control-gap) + var(--lg-control-size));
+}
+
+/* The right toggle that macOS pins to the top-right corner, while the right sidebar is closed */
+.mod-macos.is-hidden-frameless:not(.is-popout-window) .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) {
+  --lg-row-end: calc(var(--frame-right-space) + var(--lg-control-gap) + var(--lg-control-size));
+}
+
+/* ---- Row 1: toolbar ---- */
+
+.mod-root .view-header {
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+  height: var(--lg-toolbar-height);
+  padding: 0 var(--lg-control-gap);
+  gap: var(--lg-control-gap);
+  align-items: center;
+  border-bottom: none;
+  background-color: transparent;
+}
+
+/* The row stops short of the sidebar toggles instead of padding past them, so its
+   box never covers them */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content > .view-header {
+  position: absolute;
+  top: 0;
+  inset-inline-start: var(--lg-row-start);
+  inset-inline-end: var(--lg-row-end);
+  z-index: 2;
+}
+
+/* Window dragging. macOS resolves drag regions in DOM order, so a draggable toolbar
+   row would swallow clicks on the sidebar toggles and the file actions, which come
+   earlier in the DOM even though they sit on top. Only the empty space around the
+   title drags the window. */
+body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-root .workspace-tabs.mod-top .view-header-title-container {
+  -webkit-app-region: drag;
+}
+
+body.is-hidden-frameless .mod-root .view-header :is(.view-header-left, .view-actions, .view-header-title-parent, .view-header-title) {
+  -webkit-app-region: no-drag;
+}
+
+.mod-root .view-header-left {
+  height: 100%;
+  align-items: center;
+}
+
+.mod-root .view-header-title-container {
+  height: 100%;
+  align-items: center;
+  padding-inline: var(--size-4-1);
+}
+
+.mod-root .view-header-title-parent,
+.mod-root .view-header-breadcrumb-separator {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label-secondary);
+}
+
+/* Window title: same size as the path, set apart by weight */
+.mod-root .view-header-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+/* ---- Row 2: tab bar ---- */
+
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  position: absolute;
+  inset: var(--lg-toolbar-height) 0 auto 0;
+  z-index: 3;
+  height: var(--lg-tab-height);
+  padding-inline: var(--lg-control-gap);
+  gap: 4px;
+  align-items: center;
+  background-color: transparent;
+  border-bottom: none;
+}
+
+/* Obsidian pads the tab bar for the traffic lights and the right toggle; both now live
+   in row 1, so the tab bar runs the full width */
+.is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) > .workspace-tab-header-container,
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.mod-rtl) .workspace .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) > .workspace-tab-header-container {
+  padding-inline: var(--lg-control-gap);
+}
+
+/* Left sidebar toggle, while the sidebar is closed: up into row 1, after the traffic lights */
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  position: absolute;
+  top: calc(var(--lg-control-gap) - var(--lg-toolbar-height));
+  inset-inline-start: calc(var(--frame-left-space) + var(--lg-control-gap));
+}
+
+.is-fullscreen .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  inset-inline-start: var(--lg-control-gap);
+}
+
+/* The track */
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--lg-tab-height);
+  margin: 0;
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--lg-track-fill);
+  box-shadow: var(--lg-track-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer {
+  display: none;
+}
+
+/* Tabs share the track equally, titles centered, inset 2 pt like a segmented control */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  flex: 1 1 0;
+  max-width: none;
+  height: calc(var(--lg-tab-height) - 4px);
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lg-label-secondary);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  position: relative;
+  justify-content: center;
+  padding: 0 28px;
+  gap: 6px;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
+  flex: 0 1 auto;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+body .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active,
+body.is-focused .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  background-color: var(--lg-tab-selected);
+  box-shadow: var(--lg-tab-selected-shadow);
+  color: var(--lg-control-label);
+}
+
+body.is-focused .mod-root .mod-active .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body.is-focused .mod-root .mod-active .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--lg-control-label);
+}
+
+/* Close button: at the leading edge, shown on hover, as in Finder. Specific enough to
+   beat Obsidian's rule that keeps it visible on the open tab. */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--lg-label-secondary);
+  opacity: 0;
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-close-button:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+/* Pinned and status icons stay at the trailing edge */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-status-container {
+  position: absolute;
+  inset-inline-end: 8px;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab,
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-tab-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Content ---- */
+
+/* Other views keep their content below both rows */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content:not([data-type="markdown"]) > .view-content {
+  margin-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height));
+  height: calc(100% - var(--lg-toolbar-height) - var(--lg-tabbar-height));
+}
+
+/* Markdown runs under both rows and starts where the scroll edge ends */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] > .view-content {
+  height: 100%;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view {
+  padding-top: var(--lg-content-top);
+  scroll-padding-top: var(--lg-content-top);
+}
+
+/* Find and replace opens below the rows instead of under them */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] .document-search-container {
+  margin-top: calc(var(--lg-toolbar-height) + var(--lg-tabbar-height));
+}
+
+/* ---- Scroll edge effect ----
+   Behind the rows the note is blurred and mostly covered, so title and tabs stay
+   legible; below them it fades out. At rest nothing is covered. */
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  /* Full pane width, even where row 1 stops short of the toggles */
+  inset-inline-start: calc(-1 * var(--lg-row-start));
+  inset-inline-end: calc(-1 * var(--lg-row-end));
+  top: 0;
+  height: var(--lg-content-top);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background-primary) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
+}

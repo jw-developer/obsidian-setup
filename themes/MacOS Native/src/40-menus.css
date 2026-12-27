@@ -1,0 +1,141 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Menus and suggestion lists.
+ *
+ * On macOS Obsidian uses native menus by default (Settings › Appearance › Native
+ * menus), so context menus already come from macOS with real Liquid Glass. These
+ * rules cover the menus Obsidian draws itself when native menus are off, and the
+ * suggestion lists it always draws: links ([[), tags, properties, slash commands.
+ *
+ * Both follow a macOS 27 menu: a regular glass panel, 13 pt rows, the hovered row
+ * filled with the accent color and white text (selectedMenuItemTextColor),
+ * concentric corners (panel radius − padding).
+ */
+
+body {
+  --menu-background: var(--lg-panel-fill);
+  --menu-backdrop-filter: var(--lg-panel-blur);
+  --menu-border-width: 0px;
+  --menu-radius: var(--lg-panel-radius);
+  --menu-shadow: var(--lg-panel-shadow);
+  --menu-padding: var(--lg-panel-padding);
+  --suggestion-background: var(--lg-panel-fill);
+  --suggestion-backdrop-filter: var(--lg-panel-blur);
+}
+
+/* ---- Menus ---- */
+
+.menu {
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+.menu-item {
+  min-height: 24px;
+  padding: 3px 10px;
+  gap: 8px;
+  border-radius: var(--lg-menu-row-radius);
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+.menu-item-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  color: var(--lg-label);
+}
+
+.menu-item-icon .mod-submenu {
+  color: var(--lg-label-secondary);
+}
+
+.menu-item:not(.is-label):not(.is-disabled).selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+.menu-item:not(.is-label):not(.is-disabled).selected .menu-item-icon,
+.menu-item:not(.is-label):not(.is-disabled).selected .menu-item-icon .mod-submenu {
+  color: var(--text-on-accent);
+}
+
+/* Destructive items: red text, red fill while hovered */
+.menu-item.is-warning:not(.is-disabled),
+.menu-item.is-warning:not(.is-disabled) .menu-item-icon {
+  color: var(--color-red);
+}
+
+.menu-item.is-warning:not(.is-disabled).selected {
+  background-color: var(--color-red);
+  color: var(--text-on-accent);
+}
+
+.menu-item.is-warning:not(.is-disabled).selected .menu-item-icon {
+  color: var(--text-on-accent);
+}
+
+.menu-item.is-disabled,
+.menu-item.is-disabled .menu-item-icon {
+  color: var(--lg-label-tertiary);
+}
+
+/* Section titles */
+.menu-item.is-label {
+  min-height: 0;
+  padding: 4px 10px 2px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: var(--lg-label-secondary);
+}
+
+.menu-separator {
+  margin: var(--lg-panel-padding) 10px;
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+.menu-item-desc {
+  color: var(--lg-label-secondary);
+}
+
+/* ---- Suggestion lists ---- */
+
+.suggestion-container,
+.cm-tooltip.cm-tooltip-autocomplete {
+  border: none;
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-panel-shadow);
+  background-color: var(--lg-panel-fill);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+.suggestion-container .suggestion {
+  padding: var(--lg-panel-padding);
+}
+
+.suggestion-container .suggestion-item,
+.suggestion-container .suggestion-empty {
+  font-size: var(--font-ui-small);
+}
+
+.suggestion-container .suggestion-item {
+  margin-bottom: 0;
+  padding: 4px 10px;
+  border-radius: var(--lg-menu-row-radius);
+}
+
+.suggestion-container .suggestion-item.mod-complex .suggestion-note,
+.suggestion-container .suggestion-item.mod-complex .suggestion-flair {
+  color: var(--lg-label-secondary);
+}
+
+.suggestion-container .suggestion-item.is-selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+.suggestion-container .suggestion-item.is-selected :is(.suggestion-note, .suggestion-flair, .suggestion-aux, .suggestion-action) {
+  color: rgb(255 255 255 / 0.8);
+}

@@ -1,0 +1,74 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Link previews, tooltips and notices.
+ *
+ * Link previews are popovers: a glass edge and shadow around a note that stays opaque
+ * enough to read (popovers.md, liquid-glass.md › Which variant: regular for text).
+ * Tooltips lose their arrow and become the small rounded labels macOS uses.
+ * Notices read like macOS notification banners at the top-right of the window.
+ */
+
+body {
+  --popover-radius: var(--lg-panel-radius);
+
+  --tooltip-background: var(--lg-panel-fill);
+  --tooltip-color: var(--lg-label);
+  --tooltip-radius: 8px;
+  --tooltip-padding: 4px 8px;
+  --tooltip-font-size: var(--font-ui-smaller);
+  --tooltip-shadow: var(--lg-panel-shadow);
+
+  --notice-background: var(--lg-panel-fill);
+  --notice-color: var(--lg-label);
+  --notice-radius: 16px;
+  --notice-padding: 11px 14px;
+  --notice-shadow: var(--lg-panel-shadow);
+  --notice-border: none;
+}
+
+/* ---- Link previews ---- */
+
+.popover.hover-popover {
+  border: none;
+  border-radius: var(--lg-panel-radius);
+  box-shadow: var(--lg-panel-shadow);
+  background-color: color-mix(in srgb, var(--background-primary) 94%, transparent);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+.popover.hover-popover.is-editing {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline-offset: 0;
+}
+
+/* ---- Tooltips ---- */
+
+.tooltip {
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+}
+
+.tooltip .tooltip-arrow {
+  display: none;
+}
+
+.tooltip.mod-error {
+  background-color: var(--color-red);
+  color: var(--text-on-accent);
+}
+
+/* ---- Notices ---- */
+
+.notice-container {
+  top: var(--lg-toolbar-height);
+  padding: var(--lg-control-gap);
+}
+
+.notice {
+  box-shadow: var(--notice-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  margin-bottom: var(--lg-control-gap);
+}

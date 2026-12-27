@@ -1,0 +1,439 @@
+/*
+ * Note content.
+ *
+ * Content stays opaque; nothing here is glass (materials.md › Liquid Glass). The aim is
+ * the calm of Notes and Pages: Apple's system colors for every hue, a type scale that
+ * follows Notes (Title, Heading, Subheading), round checklist circles, callouts and code
+ * as rounded tinted wells instead of bordered boxes, tables with three rules as in a
+ * textbook.
+ */
+
+/* ---- System colors (color.md › System colors) ---- */
+
+.theme-light {
+  --color-red: #ff3b30;
+  --color-orange: #ff9500;
+  --color-yellow: #ffcc00;
+  --color-green: #34c759;
+  --color-cyan: #32ade6;
+  --color-blue: #007aff;
+  --color-purple: #af52de;
+  --color-pink: #ff2d55;
+  --color-red-rgb: 255, 59, 48;
+  --color-orange-rgb: 255, 149, 0;
+  --color-yellow-rgb: 255, 204, 0;
+  --color-green-rgb: 52, 199, 89;
+  --color-cyan-rgb: 50, 173, 230;
+  --color-blue-rgb: 0, 122, 255;
+  --color-purple-rgb: 175, 82, 222;
+  --color-pink-rgb: 255, 45, 85;
+
+  --text-highlight-bg: rgb(255 204 0 / 0.35);
+}
+
+.theme-dark {
+  --color-red: #ff453a;
+  --color-orange: #ff9f0a;
+  --color-yellow: #ffd60a;
+  --color-green: #30d158;
+  --color-cyan: #64d2ff;
+  --color-blue: #0a84ff;
+  --color-purple: #bf5af2;
+  --color-pink: #ff375f;
+  --color-red-rgb: 255, 69, 58;
+  --color-orange-rgb: 255, 159, 10;
+  --color-yellow-rgb: 255, 214, 10;
+  --color-green-rgb: 48, 209, 88;
+  --color-cyan-rgb: 100, 210, 255;
+  --color-blue-rgb: 10, 132, 255;
+  --color-purple-rgb: 191, 90, 242;
+  --color-pink-rgb: 255, 55, 95;
+
+  --text-highlight-bg: rgb(255 214 10 / 0.28);
+}
+
+body {
+  /* ---- Type: Notes' Title 28, Heading 22, Subheading 17 at a 16 px body ---- */
+  --font-monospace-theme: "SF Mono", ui-monospace, Menlo, monospace;
+  --inline-title-size: var(--lg-inline-title-size, 2.125em); /* the file name, a step above H1 */
+  --inline-title-weight: var(--font-bold);
+  --h1-size: 1.75em;
+  --h2-size: 1.375em;
+  --h3-size: 1.125em;
+  --h4-size: 1em;
+  --h5-size: 0.9375em;
+  --h6-size: 0.875em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.3;
+  --h6-color: var(--lg-label-secondary);
+  /* Base rhythm a touch looser than Obsidian's 1.5, so lists and text space out evenly */
+  --line-height-normal: var(--lg-line-height, 1.65);
+  /* More room before a new section (Obsidian: 2.5 × paragraph spacing) */
+  --heading-spacing: calc(var(--p-spacing) * 3.25);
+
+  --text-selection: color-mix(in srgb, var(--color-accent) 28%, transparent);
+
+  /* ---- Links and tags ---- */
+  --link-color: var(--color-accent);
+  --link-external-color: var(--color-accent);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-decoration-style: dashed;
+  --tag-background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --tag-color: var(--color-accent);
+  --tag-radius: 999px;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0.55em;
+  --tag-padding-y: 0.12em;
+  --tag-size: 0.85em;
+  --tag-weight: var(--font-medium);
+
+  /* ---- Code ---- */
+  --code-background: var(--lg-code-fill);
+  --code-radius: 8px;
+  --code-size: 0.875em;
+  --code-border-width: 0px;
+
+  /* ---- Quotes, rules, checklists ---- */
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--lg-label-tertiary);
+  --blockquote-color: var(--lg-label-secondary);
+  --hr-color: var(--lg-separator);
+  --hr-thickness: 1px;
+  --checkbox-radius: 50%;
+  --checkbox-color: var(--color-accent);
+  --checkbox-color-hover: var(--color-accent-1);
+  --checkbox-border-color: var(--lg-label-tertiary);
+  --checkbox-border-color-hover: var(--lg-label-secondary);
+  --checkbox-marker-color: var(--text-on-accent);
+  --checklist-done-color: var(--lg-label-secondary);
+
+  /* ---- Callouts: tinted rounded wells ---- */
+  --callout-radius: var(--lg-callout-radius, 8px);
+  --callout-padding: 12px 16px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.25; /* a fine rim in the callout's own color */
+  --callout-title-weight: var(--font-semibold);
+  /* Obsidian 1.16 indents the content to where the title starts after the icon; it
+     stays at the callout's edge, in line with a title that has no icon */
+  --callout-content-indent: 0px;
+
+  /* ---- Tables: three rules, as in a textbook ---- */
+  --lg-table-rule: var(--text-normal);
+  --table-border-color: var(--lg-separator);
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-header-color: var(--text-normal);
+  --table-header-weight: var(--font-semibold);
+  --table-row-background-hover: var(--lg-fill-hover);
+
+  /* ---- Properties: a list with hairlines between rows ---- */
+  --metadata-background: transparent;
+  --metadata-border-radius: 0px;
+  --metadata-border-width: 0px;
+  --metadata-padding: 0px;
+  --metadata-label-text-color: var(--lg-label-secondary);
+  /* square rows, so the hairlines run straight to the ends */
+  --metadata-property-radius: 0px;
+  --metadata-property-radius-hover: 0px;
+  --metadata-property-radius-focus: 0px;
+  --metadata-property-background-hover: transparent; /* a list, not buttons */
+  --metadata-property-box-shadow-hover: none;
+  --metadata-divider-color: var(--lg-separator);
+
+  /* ---- Embeds: a card with a hairline edge ---- */
+  --embed-background: transparent;
+  --embed-border-start: 0px;
+  --embed-padding: 12px 16px;
+
+  /* No outline around callouts, code and embeds when the pointer passes over them */
+  --embed-block-shadow-hover: none;
+}
+
+/* Large titles tighten slightly, as SF Pro Display does */
+.inline-title,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.HyperMD-header-1,
+.HyperMD-header-2 {
+  letter-spacing: -0.01em;
+}
+
+/* Callout titles: the full system color in dark appearance; in light appearance a
+   darker shade, so orange and yellow stay readable on their own tint
+   (accessibility.md › Color: 3:1 for bold text) */
+.theme-light .callout {
+  --callout-title-color: color-mix(in srgb, var(--callout-color) 78%, black);
+}
+
+.theme-dark .callout {
+  --callout-title-color: var(--callout-color);
+}
+
+/* Quotes: a rounded gray bar */
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote::before {
+  border-radius: 2px;
+}
+
+/* Tables: a rule above, one below the header and one at the end (LaTeX's booktabs), and
+   air instead of lines between the rows. The same in 87-bases.css. */
+:is(.markdown-rendered, .cm-html-embed) table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-block: 1.5px solid var(--lg-table-rule);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table thead,
+.markdown-source-view.mod-cm6 .cm-table-widget thead {
+  border-block-end: 1px solid var(--lg-table-rule);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table :is(thead, tbody) tr > :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(thead, tbody) tr > :is(th, td) {
+  border: none;
+}
+
+:is(.markdown-rendered, .cm-html-embed) table th,
+.markdown-source-view.mod-cm6 .cm-table-widget th {
+  font-size: var(--font-ui-small);
+}
+
+:is(.markdown-rendered, .cm-html-embed) table :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 7px var(--size-4-2);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  padding: 0; /* the wrapper inside has it */
+}
+
+/* Tables sit in the middle of the text column (Style Settings can move them back) */
+body:not(.lg-tables-left) :is(.markdown-rendered, .cm-html-embed) table,
+body:not(.lg-tables-left) .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  margin-inline: auto;
+}
+
+/* Code blocks: copy button as a small capsule */
+.markdown-rendered pre {
+  padding: 12px 16px;
+}
+
+.copy-code-button {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: var(--font-ui-smaller);
+  box-shadow: none;
+}
+
+/* ---- Callouts: the same space above and below the content ---- */
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child,
+.callout-content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-title + .callout-content {
+  margin-top: 6px;
+}
+
+/* Obsidian also squares off a callout's or embed's corners on hover (radius 4 px with
+   overflow hidden); keep the shape the block has at rest. A callout's wrapper doesn't
+   clip at all, so a callout with corners of its own (a snippet, a bar on one side)
+   looks the same with the pointer over it. */
+@media (hover: hover) {
+  .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base, .cm-callout):hover {
+    border-radius: 12px;
+  }
+}
+
+/* ---- Code blocks: a faint fill inside a hairline edge ---- */
+
+.markdown-rendered pre {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 -1px var(--lg-separator);
+}
+
+/* ---- Embedded notes: a card with a hairline edge ---- */
+
+.markdown-embed,
+.internal-embed.markdown-embed {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+/* ---- Properties: one hairline per row, labels in secondary gray ---- */
+
+.metadata-container {
+  --metadata-label-width: 9em;
+}
+
+.metadata-properties-heading,
+.metadata-properties-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--lg-label-secondary);
+}
+
+.metadata-content .metadata-property {
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+.metadata-content .metadata-property-key,
+.metadata-content .metadata-property-value {
+  min-height: 30px;
+}
+
+.metadata-content .metadata-add-button {
+  margin-top: 4px;
+}
+
+/* File properties in a sidebar: same list, inset to the sidebar's rows */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="file-properties"] .metadata-container {
+  --metadata-label-width: 7.5em;
+  padding-inline: var(--size-4-2);
+}
+
+/* ---- Checkmark centered in the round checkbox ----
+   Obsidian sizes the mark to the content box and shifts it by the 1 px border, which
+   leaves it a pixel up and left; in a circle that shows. Cover the whole border box
+   and center the mark instead. */
+
+input[type=checkbox]:checked::after {
+  inset: -1px;
+  width: auto;
+  height: auto;
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: 60%;
+  mask-size: 60%;
+}
+
+/* ---- Callouts don't scroll vertically ----
+   Obsidian lets callout content scroll sideways (wide tables, formulas). That makes it a
+   scroll container in both directions, and a formula's few pixels of overhang turned
+   into a vertical scroll. Only the horizontal scroll stays. */
+
+.callout-content,
+.math-block > mjx-container,
+.markdown-source-view.mod-cm6 .math-block > mjx-container {
+  overflow-y: hidden;
+}
+
+/* Live preview has no heading-spacing of its own; give headings the same extra room */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+  padding-top: 1.25rem;
+}
+
+/* ---- Images centered in the column, in reading view and while editing ---- */
+
+.markdown-rendered .internal-embed.image-embed {
+  display: block;
+  text-align: center;
+}
+
+.markdown-rendered p > img:only-child {
+  display: block;
+  margin-inline: auto;
+}
+
+/* In live preview the image sits in its own line, sized to the image */
+.markdown-source-view.mod-cm6 .cm-line:has(> .image-embed, > img:not(.cm-widgetBuffer)) {
+  text-align: center;
+}
+
+/* ---- A callout while it is being edited ----
+   Live preview turns a callout back into its source as soon as the cursor enters it:
+   quote lines with a gray bar. Instead they keep the callout's shape, a rounded well
+   with a hairline rim, and the [!type] marker becomes a small label in the accent
+   color. Only the first line is marked (.HyperMD-callout); the lines after it count as
+   part of the callout until the first line that is not a quote. Obsidian doesn't say
+   which type the callout has, so the well stays neutral. */
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *) {
+  background-color: var(--lg-fill-hover);
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator);
+  /* Obsidian hangs the "> " into the left margin with an inline text-indent it
+     measures from where the text starts. Both are fixed here, so the "> " of the
+     line being edited sits inside the well and the measuring can't feed back */
+  padding-inline: calc(0.8em + var(--size-4-3)) var(--size-4-4) !important;
+  text-indent: -0.8em !important;
+  color: var(--text-normal);
+}
+
+/* first line: rounded top, the title in the callout's weight */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout {
+  padding-top: 10px;
+  border-top-left-radius: var(--callout-radius);
+  border-top-right-radius: var(--callout-radius);
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 1px var(--lg-separator);
+  font-weight: var(--callout-title-weight);
+}
+
+/* last line: rounded bottom */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout:not(:has(+ .HyperMD-quote:not(.HyperMD-callout))),
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *):not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  padding-bottom: 10px;
+  border-bottom-left-radius: var(--callout-radius);
+  border-bottom-right-radius: var(--callout-radius);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *):not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  box-shadow: inset 1px 0 var(--lg-separator), inset -1px 0 var(--lg-separator), inset 0 -1px var(--lg-separator);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout:not(:has(+ .HyperMD-quote:not(.HyperMD-callout))) {
+  box-shadow: inset 0 0 0 1px var(--lg-separator);
+}
+
+/* no quote bar, and the text in its normal color instead of the quote's gray */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-callout::before,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *)::before {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout .cm-quote,
+.markdown-source-view.mod-cm6 .HyperMD-callout ~ .cm-line.HyperMD-quote:not(.HyperMD-callout ~ :not(.HyperMD-quote) ~ *) .cm-quote {
+  color: var(--text-normal);
+}
+
+/* the [!type] marker: a small label in the accent color */
+.markdown-source-view.mod-cm6 .HyperMD-callout .cm-hmd-callout {
+  color: var(--color-accent);
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  font-weight: var(--font-medium);
+}

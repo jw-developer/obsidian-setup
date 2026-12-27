@@ -1,0 +1,164 @@
+/* Ordner-Symbole. Die Regeln für den Dateibaum und die Farben schreibt main.js. */
+
+body {
+  --os-size: 16px;
+}
+
+body.is-mobile {
+  --os-size: 20px;
+}
+
+/* Die offene Notiz bei fokussiertem Baum: Manche Themes füllen die Zeile mit der
+   Akzentfarbe. Das Symbol nimmt dann die Schriftfarbe an und bleibt sichtbar. */
+body.is-focused .workspace-leaf.mod-active .nav-file-title.is-active {
+  --os-active: currentColor;
+}
+
+/* ---- Auswahl ---- */
+
+.os-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 8px;
+  vertical-align: -4px;
+  color: var(--os-color);
+  --icon-size: 16px;
+}
+
+.os-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.os-dot-small {
+  width: 5px;
+  height: 5px;
+}
+
+.os-preview {
+  margin-block-end: var(--size-4-4);
+  padding: var(--size-4-3);
+  border-radius: var(--radius-m);
+  background-color: var(--background-secondary);
+}
+
+.os-preview-row {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding-inline: 10px;
+  border-radius: var(--radius-m);
+  font-size: var(--font-ui-small);
+}
+
+.os-preview-row[data-style='text'] {
+  color: color-mix(in oklab, var(--os-color) 88%, var(--text-normal));
+  font-weight: var(--font-medium);
+}
+
+.os-preview-row[data-style='fill'] {
+  background-color: color-mix(in srgb, var(--os-color) 15%, transparent);
+}
+
+.os-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: var(--size-4-4);
+}
+
+.os-modal button.os-color,
+.os-modal input.os-color-custom {
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  corner-shape: round;
+  cursor: var(--cursor);
+}
+
+body.is-mobile .os-modal :is(button.os-color, input.os-color-custom) {
+  width: 34px;
+  height: 34px;
+}
+
+.os-modal button.os-color,
+.os-modal button.os-color:hover {
+  background-color: var(--os-color);
+}
+
+.os-modal button.os-color[aria-pressed='true'],
+.os-modal input.os-color-custom.is-selected {
+  outline: 2px solid var(--os-color);
+  outline-offset: 2px;
+}
+
+/* Ein Farbrad, bis eine eigene Farbe gewählt ist */
+.os-modal input.os-color-custom {
+  appearance: none;
+  background: conic-gradient(#d9695f, #d99a4e, #b9b35a, #6fae7a, #5aa3b8, #7a86cf, #b978b8, #d9695f);
+}
+
+.os-modal input.os-color-custom::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.os-modal input.os-color-custom::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.os-modal input.os-color-custom:not(.is-selected)::-webkit-color-swatch {
+  opacity: 0;
+}
+
+.os-modal input.os-search {
+  width: 100%;
+  margin-block: var(--size-4-2) var(--size-4-3);
+}
+
+.os-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+  height: 236px;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.os-modal button.os-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-m);
+  --icon-size: 18px;
+}
+
+.os-modal button.os-icon[aria-pressed='true'] {
+  background-color: color-mix(in srgb, var(--os-color) 20%, transparent);
+  color: var(--os-color);
+}
+
+.os-empty,
+.os-grid-end {
+  grid-column: 1 / -1;
+  min-height: 1px;
+  color: var(--text-muted);
+}
+
+.os-modal .os-buttons {
+  padding-block-end: 0;
+  border: none;
+}

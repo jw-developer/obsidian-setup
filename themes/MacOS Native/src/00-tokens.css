@@ -1,0 +1,140 @@
+/*
+ * Design tokens.
+ *
+ * Colors approximate the macOS 27 semantic colors (labelColor, secondaryLabelColor, …).
+ * Apple publishes no numbers for Liquid Glass itself. The control recipe is measured from
+ * a macOS 27 Finder toolbar in dark appearance: 36 pt controls, 8 pt apart, a fill of
+ * about 12 % white, a light rim at top and bottom and a dark hairline at the sides.
+ * Secondary labels are slightly darker than Apple's 50 % to reach 4.5:1.
+ */
+
+body {
+  /* Toolbar row. Obsidian reads --traffic-lights-offset-* and places the traffic
+     lights at (offset / 2 − 8) from the corner: x 20, y 19. The 14 pt buttons then
+     share the center line y 26 with the 36 pt controls. */
+  --header-height: 52px;
+  --lg-toolbar-height: 52px;
+  --traffic-lights-offset-x: 52px;
+  --traffic-lights-offset-y: 54px;
+
+  /* Controls: large in the window toolbar, regular in sidebar toolbars */
+  --lg-control-size: 36px;
+  --lg-control-size-regular: 32px;
+  --lg-control-gap: 8px;
+
+  /* Tab bar below the toolbar, as in the macOS 27 Finder: a 28 pt track across the
+     full width, the new-tab circle 4 pt beside it, 8 pt of air underneath */
+  --lg-tab-height: 28px;
+  --lg-tabbar-height: calc(var(--lg-tab-height) + var(--lg-control-gap));
+
+  /* File explorer actions moved into the toolbar: 5 buttons × 34 pt + 2 × 2 pt padding */
+  --lg-file-actions-width: 174px;
+
+  /* Lists */
+  --lg-row-height: 28px; /* macOS sidebar row, medium size */
+  --lg-row-radius: 8px;
+
+  /* Menus and popovers */
+  --lg-panel-radius: 12px;
+  --lg-panel-padding: 5px;
+  --lg-menu-row-radius: 7px; /* concentric: panel radius − padding */
+
+  /* macOS system blue as the default accent; an accent chosen in Obsidian's settings still wins */
+  --accent-h: 211;
+  --accent-s: 100%;
+  --accent-l: 50%;
+}
+
+.theme-light {
+  --lg-label: rgb(0 0 0 / 0.85);
+  --lg-label-secondary: rgb(0 0 0 / 0.56); /* 4.9:1 on the sidebar */
+  --lg-label-tertiary: rgb(0 0 0 / 0.42); /* 3:1, for non-text indicators such as chevrons */
+  --lg-fill-hover: rgb(0 0 0 / 0.045);
+  --lg-fill-pressed: rgb(0 0 0 / 0.09);
+  --lg-fill-selected: rgb(0 0 0 / 0.08);
+  --lg-separator: rgb(0 0 0 / 0.1);
+
+  /* Sidebar material, attached to the window edge */
+  --lg-sidebar-fill: rgb(0 0 0 / 0.05);
+  --lg-sidebar-edge: rgb(0 0 0 / 0.1);
+
+  /* Liquid Glass controls */
+  --lg-control-fill: rgb(255 255 255 / 0.78);
+  --lg-control-fill-hover: rgb(255 255 255 / 0.95);
+  --lg-control-sheen: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 10px);
+  --lg-control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 3px 12px rgb(0 0 0 / 0.07);
+  --lg-control-blur: blur(12px) saturate(1.6);
+  --lg-control-label: rgb(0 0 0 / 0.85);
+  --lg-control-hover: rgb(0 0 0 / 0.05);
+  --lg-control-selected: rgb(0 0 0 / 0.08);
+
+  /* Tab bar track: quieter than a control, the open tab is a raised white pill */
+  --lg-track-fill: rgb(0 0 0 / 0.06);
+  --lg-track-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  --lg-tab-selected: rgb(255 255 255);
+  --lg-tab-selected-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.12);
+
+  /* Grouped settings rows and the dimming behind dialogs */
+  --lg-group-fill: rgb(0 0 0 / 0.035);
+  --lg-code-fill: rgb(0 0 0 / 0.02);
+  --lg-dim: rgb(0 0 0 / 0.12);
+
+  /* Floating panels: menus, suggestions, command palette, popovers */
+  --lg-panel-fill: rgb(246 246 248 / 0.8);
+  --lg-panel-blur: blur(30px) saturate(1.8);
+  --lg-panel-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 0.5px rgb(0 0 0 / 0.14),
+    0 2px 6px rgb(0 0 0 / 0.06),
+    0 14px 36px rgb(0 0 0 / 0.16);
+}
+
+.theme-dark {
+  --accent-l: 52%; /* systemBlue in dark appearance, #0A84FF */
+
+  --lg-label: rgb(255 255 255 / 0.86);
+  --lg-label-secondary: rgb(255 255 255 / 0.56); /* 5.8:1 on the sidebar */
+  --lg-label-tertiary: rgb(255 255 255 / 0.36); /* 3:1 */
+  --lg-fill-hover: rgb(255 255 255 / 0.05);
+  --lg-fill-pressed: rgb(255 255 255 / 0.1);
+  --lg-fill-selected: rgb(255 255 255 / 0.1);
+  --lg-separator: rgb(255 255 255 / 0.1);
+
+  --lg-sidebar-fill: rgb(255 255 255 / 0.045);
+  --lg-sidebar-edge: rgb(0 0 0 / 0.6);
+
+  --lg-control-fill: rgb(255 255 255 / 0.12);
+  --lg-control-fill-hover: rgb(255 255 255 / 0.17);
+  --lg-control-sheen: linear-gradient(rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 8px);
+  --lg-control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 8px rgb(0 0 0 / 0.25);
+  --lg-control-blur: blur(12px) saturate(1.6);
+  --lg-control-label: rgb(255 255 255 / 0.92);
+  --lg-control-hover: rgb(255 255 255 / 0.08);
+  --lg-control-selected: rgb(255 255 255 / 0.14);
+
+  /* Measured: track 8 % white with a 10 % rim, the open tab a touch lighter */
+  --lg-track-fill: rgb(255 255 255 / 0.08);
+  --lg-track-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  --lg-tab-selected: rgb(255 255 255 / 0.07);
+  --lg-tab-selected-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --lg-group-fill: rgb(255 255 255 / 0.045);
+  --lg-code-fill: rgb(255 255 255 / 0.025);
+  --lg-dim: rgb(0 0 0 / 0.3);
+
+  --lg-panel-fill: rgb(40 40 42 / 0.78);
+  --lg-panel-blur: blur(30px) saturate(1.8);
+  --lg-panel-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.6),
+    0 14px 36px rgb(0 0 0 / 0.45);
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tikz-export",
+  "name": "TikZ-Export",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Zeichnet TikZ-Blöcke von TikZJax auch im PDF-Export.",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": false
+}

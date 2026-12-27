@@ -1,0 +1,4 @@
+/* TikZ-Bilder im dunklen Modus umkehren, damit schwarze Linien weiss werden */
+.theme-dark img[alt*="tikz"] {
+  filter: invert(1) hue-rotate(180deg);
+}

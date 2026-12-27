@@ -1,0 +1,29 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Window.
+ *
+ * The window behind the floating panels uses the content background, so the editor
+ * reads as one surface that continues beneath the sidebars instead of a separate
+ * titlebar strip (layout.md › Visual hierarchy: "Differentiate controls from content").
+ * The full toolbar and tab treatment for the editor area follows in a later phase.
+ */
+
+body {
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+}
+
+.workspace {
+  background-color: var(--background-primary);
+}
+
+/* Ribbon is meant to stay hidden (Settings › Appearance › Show ribbon). If it is
+   turned on, let it sit directly on the window instead of drawing its own strip. */
+.workspace-ribbon.mod-primary,
+.workspace-ribbon.mod-primary.is-collapsed,
+.workspace-ribbon.mod-primary::before {
+  background-color: transparent;
+  border-color: transparent;
+}

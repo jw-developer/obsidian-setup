@@ -1,0 +1,18 @@
+.DS_Store
+
+# Only on my Mac: helper scripts and quick screenshots
+/scripts/
+/.screenshots/
+
+# .obsidian/ holds settings only: no plugin code, no themes, no open tabs
+/.obsidian/workspace*.json
+/.obsidian/themes/
+/.obsidian/plugins/*/*
+
+# Plugin settings (data.json) stay private, except those listed here.
+# Ordner-Symbole and Folder notes store folder names of the vault.
+data.json
+!/.obsidian/plugins/callout-stile/data.json
+!/.obsidian/plugins/math-in-callout/data.json
+!/.obsidian/plugins/obsidian-latex-suite/data.json
+!/.obsidian/plugins/obsidian-style-settings/data.json

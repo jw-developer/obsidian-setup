@@ -1,0 +1,162 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Liquid Glass controls, shared by every toolbar.
+ *
+ * Single actions are circles, related actions share one capsule (toolbars.md: group
+ * related items), like the Finder toolbar in macOS 27. Items inside a capsule have no
+ * fill of their own; hover and selection draw an inner pill.
+ *
+ * liquid-glass.md › Color on glass: labels stay monochrome, no tinted controls.
+ */
+
+/* ---- Glass surface ---- */
+
+.sidebar-toggle-button .clickable-icon,
+.mod-root .workspace-tab-header-new-tab .clickable-icon,
+.mod-root .workspace-tab-header-tab-list .clickable-icon,
+.mod-sidedock .workspace-tab-header-container-inner,
+.mod-sidedock .nav-buttons-container,
+.mod-root .view-header-nav-buttons,
+.mod-root .view-header .view-actions {
+  border-radius: 999px;
+  background-color: var(--lg-control-fill);
+  background-image: var(--lg-control-sheen);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+  color: var(--lg-control-label);
+}
+
+/* ---- Circles: one action ---- */
+
+.sidebar-toggle-button .clickable-icon,
+.mod-root .workspace-tab-header-new-tab .clickable-icon,
+.mod-root .workspace-tab-header-tab-list .clickable-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+  width: var(--lg-control-size);
+  height: var(--lg-control-size);
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 120ms ease;
+}
+
+/* The tab bar's circles match the 28 pt track */
+.mod-root .workspace-tab-header-new-tab .clickable-icon,
+.mod-root .workspace-tab-header-tab-list .clickable-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  width: var(--lg-tab-height);
+  height: var(--lg-tab-height);
+}
+
+@media (hover: hover) {
+  .sidebar-toggle-button .clickable-icon:hover,
+  .mod-root .workspace-tab-header-new-tab .clickable-icon:hover,
+  .mod-root .workspace-tab-header-tab-list .clickable-icon:hover {
+    background-color: var(--lg-control-fill-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+.sidebar-toggle-button .clickable-icon:active,
+.mod-root .workspace-tab-header-new-tab .clickable-icon:active,
+.mod-root .workspace-tab-header-tab-list .clickable-icon:active {
+  background-image: linear-gradient(var(--lg-control-selected), var(--lg-control-selected));
+}
+
+/* ---- Capsules: groups of related actions ---- */
+
+.mod-sidedock .nav-buttons-container,
+.mod-root .view-header-nav-buttons,
+.mod-root .view-header .view-actions {
+  height: var(--lg-control-size-regular);
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+}
+
+.mod-sidedock .nav-buttons-container .clickable-icon,
+.mod-root .view-header-nav-buttons .clickable-icon,
+.mod-root .view-header .view-actions .clickable-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+  width: calc(var(--lg-control-size-regular) + 2px);
+  height: calc(var(--lg-control-size-regular) - 4px);
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--lg-control-label);
+  opacity: 1;
+}
+
+/* Large capsules in the window toolbar: 36 pt, like Finder's */
+.mod-root .view-header-nav-buttons,
+.mod-root .view-header .view-actions,
+body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container {
+  height: var(--lg-control-size);
+}
+
+.mod-root .view-header-nav-buttons .clickable-icon,
+.mod-root .view-header .view-actions .clickable-icon,
+body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] .nav-buttons-container .clickable-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+  width: calc(var(--lg-control-size) - 2px);
+  height: calc(var(--lg-control-size) - 4px);
+}
+
+/* Back | Forward share a capsule with a hairline between them */
+.mod-root .view-header-nav-buttons .clickable-icon {
+  position: relative;
+  width: var(--lg-control-size);
+}
+
+.mod-root .view-header-nav-buttons .clickable-icon + .clickable-icon::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background-color: var(--lg-separator);
+}
+
+@media (hover: hover) {
+  .mod-sidedock .nav-buttons-container .clickable-icon:hover,
+  .mod-root .view-header-nav-buttons .clickable-icon:hover,
+  .mod-root .view-header .view-actions .clickable-icon:hover {
+    background-color: var(--lg-control-hover);
+    color: var(--lg-control-label);
+  }
+}
+
+.mod-sidedock .nav-buttons-container .clickable-icon:active,
+.mod-root .view-header-nav-buttons .clickable-icon:active,
+.mod-root .view-header .view-actions .clickable-icon:active,
+.mod-sidedock .nav-buttons-container .clickable-icon.is-active {
+  background-color: var(--lg-control-selected);
+  color: var(--lg-control-label);
+}
+
+/* Unavailable actions, such as Forward with no history */
+.mod-root .view-header-nav-buttons .clickable-icon[aria-disabled="true"],
+.mod-root .view-header-nav-buttons .clickable-icon.is-disabled,
+.mod-root .view-header-nav-buttons button:disabled {
+  background-color: transparent;
+  color: var(--lg-label-tertiary);
+}
+
+/* Keyboard focus on any glass control */
+.sidebar-toggle-button .clickable-icon:focus-visible,
+.mod-root .workspace-tab-header-new-tab .clickable-icon:focus-visible,
+.mod-root .workspace-tab-header-tab-list .clickable-icon:focus-visible,
+.mod-sidedock .nav-buttons-container .clickable-icon:focus-visible,
+.mod-root .view-header-nav-buttons .clickable-icon:focus-visible,
+.mod-root .view-header .view-actions .clickable-icon:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}

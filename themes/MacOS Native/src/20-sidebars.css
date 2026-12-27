@@ -1,0 +1,280 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Sidebars, attached to the window edge.
+ *
+ * The sidebar reaches the top, bottom and outer edge of the window and the traffic
+ * lights sit inside it, so it reads as part of one window instead of a panel of its
+ * own. A material fill and one hairline set it apart from the editor
+ * (split-views.md › Desktop: prefer the thin divider style).
+ */
+
+.workspace-split.mod-sidedock {
+  /* Everything inside the sidebar sits directly on its material */
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+  --background-secondary: transparent;
+  --divider-color: var(--lg-sidebar-edge);
+
+  /* Vibrant label colors on the material (materials.md › Standard materials) */
+  --text-normal: var(--lg-label);
+  --text-muted: var(--lg-label-secondary);
+  --text-faint: var(--lg-label-tertiary);
+  --icon-color: var(--lg-label-secondary);
+  --icon-color-hover: var(--lg-label);
+  --icon-color-focused: var(--lg-label);
+  --icon-color-active: var(--lg-label);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --background-modifier-hover: var(--lg-fill-hover);
+  --background-modifier-active-hover: var(--lg-fill-pressed);
+
+  background-color: var(--lg-sidebar-fill);
+}
+
+.mod-sidedock .workspace-tabs,
+.mod-sidedock .workspace-tab-container,
+.mod-sidedock .workspace-leaf,
+.mod-sidedock .workspace-leaf-content,
+.mod-sidedock .view-content,
+.mod-sidedock .nav-header,
+.mod-sidedock .view-header {
+  background-color: transparent;
+}
+
+/* ---- Toolbar row: tab switcher and sidebar toggle, centered on the traffic lights ---- */
+
+.mod-sidedock .workspace-tab-header-container {
+  height: var(--lg-toolbar-height);
+  padding-inline: var(--lg-control-gap);
+  gap: var(--lg-control-gap);
+  align-items: center;
+  border-bottom: none;
+}
+
+/* Right sidebar: keep clear of the toggle that macOS pins to the window corner */
+.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: calc(var(--frame-right-space) + var(--lg-control-size) + 2 * var(--lg-control-gap));
+}
+
+/* Tab switcher: one capsule, the selected view gets an inner pill. Specific enough
+   to beat Obsidian's sidebar margins (6 px above, 7 px below), which would push the
+   capsule off the toolbar's center line. */
+.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-container-inner {
+  flex: 0 1 auto;
+  height: var(--lg-control-size);
+  margin: 0;
+  padding: 2px;
+  gap: 0;
+  align-items: center;
+}
+
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+  width: var(--lg-control-size);
+  height: calc(var(--lg-control-size) - 4px);
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lg-control-label);
+  transition: background-color 120ms ease;
+}
+
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header::before,
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header::after,
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+}
+
+/* Specific enough to beat Obsidian's .is-active / .has-active-menu icon colors,
+   so the icon always follows the tab's own color */
+.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover,
+  .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover {
+    color: var(--lg-control-label);
+    background-color: var(--lg-control-hover);
+  }
+
+  .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
+    background: transparent;
+  }
+}
+
+body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  color: var(--lg-control-label);
+  background-color: var(--lg-control-selected);
+  box-shadow: none;
+}
+
+/* ---- Stacked panes ----
+   A pane below the first one (for example File properties under the outline) is a
+   section of the same sidebar, not a second toolbar: a compact header, and when the
+   pane holds a single view, just its name in the style of the Finder sidebar's
+   section titles ("Favoriten", "Orte"). */
+
+.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+  height: 36px;
+  padding-top: 4px;
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header-container-inner {
+  height: var(--lg-tab-height);
+}
+
+.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header {
+  width: 30px;
+  height: calc(var(--lg-tab-height) - 4px);
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+}
+
+/* One view: a section title instead of a capsule */
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container-inner {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header,
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header.is-active {
+  width: auto;
+  background: transparent;
+  color: var(--lg-label-secondary);
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header .workspace-tab-header-inner {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 var(--size-4-2);
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header .workspace-tab-header-inner .workspace-tab-header-inner-icon {
+  --icon-size: var(--icon-xs);
+  --icon-stroke: var(--icon-xs-stroke-width);
+}
+
+.workspace-split.mod-sidedock .workspace-tabs:not(.mod-top) > .workspace-tab-header-container:has(> .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-inner-title {
+  display: block;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: inherit;
+}
+
+/* The pane's own buttons stay no larger than its tab capsule */
+.mod-sidedock .workspace-tabs:not(.mod-top) .nav-header .nav-buttons-container {
+  height: var(--lg-tab-height);
+}
+
+.mod-sidedock .workspace-tabs:not(.mod-top) .nav-header .nav-buttons-container .clickable-icon {
+  width: 30px;
+  height: calc(var(--lg-tab-height) - 4px);
+}
+
+/* Divider between stacked panes: a hairline inset from the edges, like a list separator */
+.workspace-split.mod-sidedock .workspace-tabs > .workspace-leaf-resize-handle {
+  inset-inline-start: 12px;
+  width: calc(100% - 24px);
+  border-bottom-color: var(--lg-separator);
+}
+
+/* ---- Sidebar toggles ---- */
+
+.sidebar-toggle-button {
+  height: auto;
+  padding: 0;
+  align-items: center;
+}
+
+.mod-root .sidebar-toggle-button {
+  padding-inline-end: 0;
+}
+
+/* macOS pins the right toggle to the window's top-right corner */
+.mod-macos.is-hidden-frameless:not(.is-popout-window) .sidebar-toggle-button.mod-secondary,
+.mod-macos.is-hidden-frameless:not(.is-popout-window) .mod-sidedock .sidebar-toggle-button.mod-secondary {
+  height: var(--lg-toolbar-height);
+  padding-inline-end: 0;
+  inset-inline-end: calc(var(--frame-right-space) + var(--lg-control-gap));
+  background-color: transparent;
+}
+
+/* ---- View toolbar row: New note, New folder, Sort, Collapse ---- */
+
+/* Buttons centered on top, a filter field (when shown) full width below */
+.mod-sidedock .nav-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: 0 var(--lg-control-gap) var(--size-4-2);
+}
+
+.mod-sidedock .nav-header > .search-input-container {
+  align-self: stretch;
+}
+
+.mod-sidedock .nav-header .nav-buttons-container {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* ---- Vault switcher at the bottom of the left sidebar ---- */
+
+.workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: transparent;
+  border-top: none;
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+}
+
+.workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  min-height: var(--lg-row-height);
+  border-radius: var(--lg-row-radius);
+  color: var(--lg-label);
+}
+
+.workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.workspace-split.mod-primary-split .workspace-sidedock-vault-profile .clickable-icon {
+  width: 28px;
+  height: 24px;
+  justify-content: center;
+  color: var(--lg-label-secondary);
+}
+
+
+/* ---- Style Settings: a light wash of the accent color over the sidebar material ---- */
+
+body.lg-tinted-sidebar {
+  --lg-sidebar-fill: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}

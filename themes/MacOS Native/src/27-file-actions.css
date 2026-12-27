@@ -1,0 +1,64 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * File explorer actions in the window toolbar.
+ *
+ * New note, New folder, Sort, Reveal active file and Collapse all leave the sidebar
+ * and join the toolbar, beside the view actions of the top-right editor pane, the
+ * way Finder puts New Folder and Share next to its search field.
+ *
+ * How: the explorer's leaf normally has `contain: strict`, which traps fixed-position
+ * children. Lifting that lets the button capsule become `position: fixed`, and CSS
+ * anchor positioning places it next to the view actions of the top-right pane. That
+ * pane reserves room for it. The capsule only exists while the explorer is the open
+ * view in the left sidebar; it disappears with the sidebar.
+ */
+
+/* Top-right pane of the editor area, for the layouts Obsidian builds by splitting
+   right and down once or twice */
+:is(
+  .mod-root.mod-vertical > .workspace-tabs:last-child,
+  .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
+  .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
+  .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
+  .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
+):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
+  anchor-name: --lg-view-actions;
+}
+
+body:not(.lg-file-actions-in-sidebar):has(.workspace.is-left-sidedock-open .mod-left-split .workspace-tab-header.is-active[data-type="file-explorer"])
+  :is(
+    .mod-root.mod-vertical > .workspace-tabs:last-child,
+    .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
+    .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
+    .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
+    .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
+  ):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
+  margin-inline-start: calc(var(--lg-file-actions-width) + var(--lg-control-gap));
+}
+
+/* Let the buttons out of the explorer's leaf */
+body:not(.lg-file-actions-in-sidebar) .workspace-split.mod-left-split .workspace-leaf:has(> .workspace-leaf-content[data-type="file-explorer"]) {
+  contain: none !important;
+  isolation: auto;
+}
+
+body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header {
+  height: 0;
+  padding: 0;
+}
+
+body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container {
+  position: fixed;
+  z-index: var(--layer-status-bar);
+  position-anchor: --lg-view-actions;
+  top: anchor(top, var(--lg-control-gap));
+  right: calc(anchor(left, var(--lg-control-size)) + var(--lg-control-gap));
+  width: var(--lg-file-actions-width);
+  -webkit-app-region: no-drag;
+}
+
+/* The file list now starts right below the toolbar row */
+body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-files-container {
+  padding-top: 0;
+}

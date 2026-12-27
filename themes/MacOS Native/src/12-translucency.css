@@ -1,0 +1,41 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Settings › Appearance › Translucent window (body.is-translucent).
+ *
+ * Obsidian then turns every split transparent with !important and lays a 60 % black
+ * (or white) wash over the native macOS window material, which left the sidebars
+ * nearly black. With this theme the wash goes away, so the sidebars show the real
+ * system material with the desktop behind it, tinted lightly so their labels stay
+ * legible. The tint goes into background-image, which Obsidian's !important on
+ * background-color leaves alone. The editor stays opaque: content is not glass.
+ */
+
+.is-translucent:not(.is-fullscreen) {
+  --workspace-background-translucent: transparent;
+}
+
+.theme-light.is-translucent:not(.is-fullscreen) {
+  --lg-sidebar-tint: rgb(242 242 244 / 0.5);
+}
+
+.theme-dark.is-translucent:not(.is-fullscreen) {
+  --lg-sidebar-tint: rgb(36 36 38 / 0.55);
+}
+
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock {
+  background-image: linear-gradient(var(--lg-sidebar-tint), var(--lg-sidebar-tint));
+}
+
+/* Everything in the editor area keeps an opaque background */
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-root,
+.is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf-content {
+  background-image: linear-gradient(var(--background-primary), var(--background-primary));
+}
+
+/* Reduce Transparency: the system draws the material opaque; match it */
+@media (prefers-reduced-transparency: reduce) {
+  .is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock {
+    background-image: linear-gradient(var(--lg-sidebar-fill), var(--lg-sidebar-fill)), linear-gradient(var(--background-primary), var(--background-primary));
+  }
+}

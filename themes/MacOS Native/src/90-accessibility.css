@@ -1,0 +1,101 @@
+/*
+ * Accessibility settings (liquid-glass.md › Review checklist, item 5).
+ *
+ * Reduce Transparency: opaque controls and sidebars, no blur.
+ * Increase Contrast: opaque controls, visible borders, darker secondary labels.
+ * Reduce Motion: no transitions.
+ */
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-light {
+    --lg-sidebar-fill: rgb(242 242 242);
+    --lg-control-fill: rgb(255 255 255);
+    --lg-control-fill-hover: rgb(248 248 248);
+    --lg-control-sheen: none;
+    --lg-control-blur: none;
+  }
+
+  .theme-dark {
+    --lg-sidebar-fill: rgb(38 38 38);
+    --lg-control-fill: rgb(58 58 60);
+    --lg-control-fill-hover: rgb(68 68 70);
+    --lg-control-sheen: none;
+    --lg-control-blur: none;
+  }
+
+  body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: var(--background-primary);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .theme-light {
+    --lg-label: rgb(0 0 0);
+    --lg-label-secondary: rgb(0 0 0 / 0.75);
+    --lg-label-tertiary: rgb(0 0 0 / 0.6);
+    --lg-fill-selected: rgb(0 0 0 / 0.15);
+    --lg-sidebar-edge: rgb(0 0 0 / 0.45);
+    --lg-control-fill: rgb(255 255 255);
+    --lg-control-sheen: none;
+    --lg-control-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+    --lg-control-label: rgb(0 0 0);
+    --lg-control-selected: rgb(0 0 0 / 0.16);
+  }
+
+  .theme-dark {
+    --lg-label: rgb(255 255 255);
+    --lg-label-secondary: rgb(255 255 255 / 0.78);
+    --lg-label-tertiary: rgb(255 255 255 / 0.6);
+    --lg-fill-selected: rgb(255 255 255 / 0.2);
+    --lg-sidebar-edge: rgb(255 255 255 / 0.4);
+    --lg-control-fill: rgb(44 44 46);
+    --lg-control-sheen: none;
+    --lg-control-shadow: 0 0 0 1px rgb(255 255 255 / 0.55);
+    --lg-control-label: rgb(255 255 255);
+    --lg-control-selected: rgb(255 255 255 / 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .mod-sidedock .workspace-tab-header,
+  body:not(.is-mobile) .mod-root .workspace-tab-header,
+  body:not(.is-mobile) .sidebar-toggle-button .clickable-icon,
+  body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+  body:not(.is-mobile) .mod-root .workspace-tab-header-tab-list .clickable-icon,
+  body:not(.is-mobile) .mod-sidedock .tree-item-self {
+    transition: none;
+  }
+}
+
+/* Style Settings › Deckendes Glas: the same as Reduce Transparency, on demand */
+.theme-light.lg-solid-glass {
+  --lg-sidebar-fill: rgb(242 242 242);
+  --lg-control-fill: rgb(255 255 255);
+  --lg-control-fill-hover: rgb(248 248 248);
+  --lg-control-sheen: none;
+  --lg-control-blur: none;
+  --lg-panel-fill: rgb(246 246 248);
+  --lg-panel-blur: none;
+}
+
+.theme-dark.lg-solid-glass {
+  --lg-sidebar-fill: rgb(38 38 38);
+  --lg-control-fill: rgb(58 58 60);
+  --lg-control-fill-hover: rgb(68 68 70);
+  --lg-control-sheen: none;
+  --lg-control-blur: none;
+  --lg-panel-fill: rgb(40 40 42);
+  --lg-panel-blur: none;
+}
+
+body.lg-solid-glass .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: var(--background-primary);
+}

@@ -1,0 +1,76 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Dialogs: confirmations, plugin windows and every other modal except Settings and
+ * the command palette.
+ *
+ * Shaped like a macOS 27 alert: a large-radius glass panel, bold title, capsule buttons
+ * with the default action on the trailing side (alerts.md › Buttons). The panel stays
+ * mostly opaque because dialogs often hold a lot of text, and the window behind dims
+ * only lightly, as a sheet does.
+ */
+
+body {
+  --modal-radius: 22px;
+  --modal-border-width: 0px;
+  --modal-background: color-mix(in srgb, var(--background-primary) 90%, transparent);
+}
+
+.modal-container.mod-dim > .modal-bg {
+  background-color: var(--lg-dim);
+}
+
+.modal:not(.mod-settings) {
+  padding: 20px;
+  border: none;
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+.modal:not(.mod-settings) .modal-title {
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  color: var(--lg-label);
+}
+
+.modal:not(.mod-settings) .modal-content {
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+.modal-button-container {
+  gap: var(--lg-control-gap);
+  margin-top: 20px;
+}
+
+.modal-button-container button {
+  min-width: 80px;
+}
+
+/* macOS order: Cancel and other secondary buttons first, the default or destructive
+   action last on the trailing side, whatever order the dialog was built in */
+.modal-button-container button:not(.mod-cta, .mod-warning, .mod-destructive) {
+  order: -1;
+}
+
+/* Close button: a small circle in the corner */
+.modal-close-button {
+  width: 24px;
+  height: 24px;
+  top: 14px;
+  inset-inline-end: 14px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--lg-label-secondary);
+}
+
+@media (hover: hover) {
+  .modal-close-button:hover {
+    background-color: var(--lg-fill-hover);
+    color: var(--lg-label);
+  }
+}

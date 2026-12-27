@@ -1,0 +1,18 @@
+@media print {
+    .callout[data-callout="beispiel"],
+    .callout[data-callout="example"],
+    .callout[data-callout="aufgabe"],
+    .callout[data-callout="loesung"],
+    .callout[data-callout="solution"] {
+        --callout-color: rgb(0, 0, 0);
+    }
+
+    .callout, pre, img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .no-sol .callout[data-callout="loesung"] {
+        display: none;
+    }
+}

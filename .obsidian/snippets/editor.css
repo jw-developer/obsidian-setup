@@ -1,0 +1,10 @@
+/* hide blockID except on hover or active line */
+.cm-blockid {
+    display: none;
+}
+
+/* reduze margin top in preview for lists */
+.markdown-preview-view ul,
+.markdown-preview-view ol {
+    margin-top: -1.2em; 
+}

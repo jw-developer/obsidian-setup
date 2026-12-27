@@ -1,0 +1,148 @@
+/*
+ * File tree and other tree lists in the sidebars (files, bookmarks, outline, search).
+ *
+ * Rows follow the macOS sidebar: 13 pt labels in the primary label color, 28 pt rows,
+ * no indentation guides. The open file gets a neutral selection; while the tree itself
+ * has focus it turns accent-filled with white text, the way macOS distinguishes
+ * selectedContentBackgroundColor from its unemphasized variant (color.md › Desktop).
+ *
+ * Icons follow the Finder file list: filled folders in the accent color (sidebars.md:
+ * "By default, sidebar icons use your app's accent color") and notes as a small white
+ * page with text lines. The folder is the silhouette as a mask over three accent tints,
+ * so it follows the accent color; the page is a fixed image, like a document icon.
+ */
+
+:is(.workspace-split.mod-sidedock, .workspace-drawer) {
+  --lg-row-height: var(--lg-tree-row-height, 30px); /* a little roomier than the 28 pt default */
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-color: var(--lg-label);
+  --nav-item-color-hover: var(--lg-label);
+  --nav-item-color-active: var(--lg-label);
+  --nav-item-color-selected: var(--lg-label);
+  --nav-item-background-hover: var(--lg-fill-hover);
+  --nav-item-background-active: var(--lg-fill-selected);
+  --nav-item-background-selected: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --nav-item-radius: var(--lg-row-radius);
+  /* (row height − one line of 13 px × 1.3) / 2 above and below the label */
+  --nav-item-padding: calc((var(--lg-row-height) - var(--font-ui-small) * 1.3) / 2) var(--size-4-2) calc((var(--lg-row-height) - var(--font-ui-small) * 1.3) / 2) var(--size-4-6);
+  --nav-item-parent-padding: var(--nav-item-padding);
+  --nav-item-margin-bottom: 0;
+  --nav-indentation-guide-width: 0;
+  --nav-collapse-icon-color: var(--lg-label-tertiary);
+  --nav-collapse-icon-color-collapsed: var(--lg-label-tertiary);
+  --collapse-icon-color: var(--lg-label-tertiary);
+  --collapse-icon-color-collapsed: var(--lg-label-tertiary);
+
+  /* Folder: back panel with tab, light rim, front panel */
+  --lg-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M1 2.2C1 1.54 1.54 1 2.2 1h3.9c.4 0 .78.18 1.03.49l.92 1.11h7.75c.66 0 1.2.54 1.2 1.2v8c0 .66-.54 1.2-1.2 1.2H2.2c-.66 0-1.2-.54-1.2-1.2z'/%3E%3C/svg%3E");
+  --lg-folder-back: color-mix(in oklab, var(--color-accent) 82%, white);
+  --lg-folder-rim: color-mix(in oklab, var(--color-accent) 28%, white);
+  --lg-folder-front: color-mix(in oklab, var(--color-accent) 50%, white);
+  --lg-folder-front-bottom: color-mix(in oklab, var(--color-accent) 64%, white);
+
+  /* Note: white page, folded corner, three text lines */
+  --lg-icon-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M2.5.5H9l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H2.5A1.5 1.5 0 0 1 1 16V2A1.5 1.5 0 0 1 2.5.5z' fill='white' stroke='rgba(0,0,0,0.3)'/%3E%3Cpath d='M9 .5V4a1 1 0 0 0 1 1h3.5' fill='rgb(228,228,232)' stroke='rgba(0,0,0,0.3)'/%3E%3Cpath d='M3.75 8.5h6.5M3.75 11h6.5M3.75 13.5h4.5' stroke='rgb(160,160,166)'/%3E%3C/svg%3E");
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-files-container {
+  padding-inline: 12px;
+  padding-top: var(--size-4-1);
+}
+
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self {
+  transition: background-color 100ms ease;
+}
+
+/* Disclosure chevron */
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self .tree-item-icon.collapse-icon {
+  color: var(--lg-label-tertiary);
+}
+
+@media (hover: hover) {
+  :is(.mod-sidedock, .workspace-drawer) .tree-item-self:hover .tree-item-icon.collapse-icon {
+    color: var(--lg-label-secondary);
+  }
+}
+
+/* Icons */
+:is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before,
+:is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  content: '';
+  display: inline-block;
+  margin-inline-end: 7px;
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before {
+  width: 18px;
+  height: 14px;
+  vertical-align: -2px;
+  -webkit-mask: var(--lg-icon-folder) center / contain no-repeat;
+  mask: var(--lg-icon-folder) center / contain no-repeat;
+  /* The front panel starts 30 % down; a light rim marks its top edge */
+  background: linear-gradient(to bottom,
+    var(--lg-folder-back) 0 31%,
+    var(--lg-folder-rim) 31% 37%,
+    var(--lg-folder-front) 37%,
+    var(--lg-folder-front-bottom) 100%);
+}
+
+:is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  width: 18px;
+  height: 17px;
+  vertical-align: -4px;
+  background: var(--lg-icon-note) center / contain no-repeat;
+}
+
+/* Paper softened slightly so it doesn't glow in Dark Mode (dark-mode.md › Dark Mode colors) */
+.theme-dark :is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  filter: brightness(0.92);
+}
+
+/* Emphasized selection while the tree has focus */
+body.is-focused :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.is-active {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+/* Icons are images and keep their colors; only the chevron turns white */
+body.is-focused :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.is-active .tree-item-icon {
+  color: var(--text-on-accent);
+}
+
+/* Keyboard focus ring, drawn inside the row so it never touches the panel edge */
+body:not(.is-phone) :is(.mod-sidedock, .workspace-drawer) .workspace-leaf.mod-active .tree-item-self.has-focus {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Match previews in search and backlinks: a quiet inset well instead of an opaque card */
+:is(.mod-sidedock, .workspace-drawer) .search-result-file-matches {
+  background-color: var(--lg-fill-hover);
+  border: none;
+  border-radius: var(--radius-m);
+  corner-shape: var(--corner-shape);
+  box-shadow: none;
+}
+
+:is(.mod-sidedock, .workspace-drawer) .search-result-file-match {
+  color: var(--lg-label-secondary);
+}
+
+/* Drag target */
+:is(.mod-sidedock, .workspace-drawer) .tree-item-self.is-being-dragged-over {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--lg-label);
+}
+
+/* ---- Style Settings ---- */
+
+body.lg-hide-tree-icons :is(.mod-sidedock, .workspace-drawer) .nav-folder-title-content::before,
+body.lg-hide-tree-icons :is(.mod-sidedock, .workspace-drawer) .nav-file-title-content::before {
+  display: none;
+}
+
+body.lg-gray-folders :is(.workspace-split.mod-sidedock, .workspace-drawer) {
+  --lg-folder-back: #8e8e93;
+  --lg-folder-rim: #d1d1d6;
+  --lg-folder-front: #aeaeb2;
+  --lg-folder-front-bottom: #a1a1a6;
+}

@@ -1,0 +1,146 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Command palette, quick switcher and every other prompt (move file, insert template, …).
+ *
+ * Modeled on Spotlight in macOS 27: a large glass panel with a big search field and a
+ * magnifying glass, results below with the selected row filled in the accent color,
+ * shortcuts as plain secondary text the way menus show them. The window behind is not
+ * dimmed; the panel's shadow sets it apart.
+ */
+
+body {
+  --prompt-background: var(--lg-panel-fill);
+  --prompt-backdrop-filter: var(--lg-panel-blur);
+  --prompt-border-width: 0px;
+  --prompt-width: 640px;
+  --prompt-input-height: 56px;
+  --lg-prompt-radius: 22px;
+  --lg-prompt-padding: 6px;
+}
+
+.modal-container:has(> .prompt) > .modal-bg {
+  background-color: transparent;
+}
+
+.prompt {
+  border-radius: var(--lg-prompt-radius);
+  box-shadow: var(--lg-panel-shadow);
+  -webkit-backdrop-filter: var(--lg-panel-blur);
+  color: var(--lg-label);
+}
+
+/* ---- Search field ---- */
+
+.prompt-input-container {
+  align-items: center;
+  border-bottom: 1px solid var(--lg-separator);
+}
+
+.prompt-input-container::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 20px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background-color: var(--lg-label-secondary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+input.prompt-input,
+input.prompt-input:hover,
+input.prompt-input:focus,
+input.prompt-input:focus-visible {
+  height: var(--prompt-input-height);
+  padding: 0 48px 0 52px;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  font-size: 20px;
+  font-weight: var(--font-normal);
+  color: var(--lg-label);
+}
+
+input.prompt-input::placeholder {
+  color: var(--lg-label-tertiary);
+}
+
+/* ---- Results ---- */
+
+.prompt-results {
+  padding: var(--lg-prompt-padding);
+}
+
+.prompt-results .suggestion-item {
+  min-height: 34px;
+  margin-bottom: 0;
+  padding: 7px 12px;
+  align-items: center;
+  border-radius: 10px;
+  font-size: var(--font-ui-small);
+  color: var(--lg-label);
+}
+
+.prompt-results .suggestion-item.mod-complex .suggestion-prefix,
+.prompt-results .suggestion-item.mod-complex .suggestion-note,
+.prompt-results .suggestion-item.mod-complex .suggestion-flair {
+  color: var(--lg-label-secondary);
+}
+
+.prompt-results .suggestion-item.mod-complex .suggestion-note {
+  margin-top: 1px;
+  font-size: var(--font-ui-smaller);
+}
+
+.prompt-results .suggestion-highlight {
+  color: var(--lg-label);
+}
+
+/* Shortcuts read like the ones in a macOS menu: plain, right-aligned, secondary */
+.prompt-results .suggestion-item.mod-complex .suggestion-hotkey {
+  padding: 0;
+  background: none;
+  font-size: var(--font-ui-small);
+  color: var(--lg-label-secondary);
+}
+
+.prompt-results .suggestion-item.mod-complex .suggestion-hotkey:not(:last-child) {
+  margin-inline-start: 0;
+  margin-inline-end: 10px;
+}
+
+/* Selected row */
+.prompt-results .suggestion-item.is-selected {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+.prompt-results .suggestion-item.is-selected :is(.suggestion-prefix, .suggestion-note, .suggestion-flair, .suggestion-hotkey, .suggestion-highlight, .suggestion-action) {
+  color: var(--text-on-accent);
+}
+
+.prompt-results .suggestion-item.is-selected :is(.suggestion-prefix, .suggestion-note, .suggestion-hotkey) {
+  opacity: 0.8;
+}
+
+.prompt-results .suggestion-empty {
+  padding: 16px;
+  color: var(--lg-label-secondary);
+}
+
+/* ---- Keyboard hints ---- */
+
+.prompt-instructions {
+  padding: 8px 12px;
+  gap: 16px;
+  border-top: 1px solid var(--lg-separator);
+  font-size: var(--font-ui-smaller);
+  color: var(--lg-label-secondary);
+}
+
+.prompt-instruction-command {
+  font-weight: var(--font-semibold);
+  color: var(--lg-label);
+}

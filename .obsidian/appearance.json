@@ -1,0 +1,15 @@
+{
+  "cssTheme": "MacOS Native",
+  "translucency": false,
+  "interfaceFontFamily": "Helvetica Neue",
+  "textFontFamily": "Helvetica Neue",
+  "accentColor": "#3477d5",
+  "showViewHeader": true,
+  "showRibbon": false,
+  "enabledCssSnippets": [
+    "editor",
+    "images",
+    "export"
+  ],
+  "floatingNavigation": true
+}

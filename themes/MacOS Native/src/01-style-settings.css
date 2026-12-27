@@ -1,0 +1,159 @@
+/* @settings
+
+name: MacOS Native
+id: liquid-glass
+settings:
+    -
+        id: lg-heading-sidebars
+        title: Seitenleisten
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-tree-row-height
+        title: Zeilenhöhe im Dateibaum
+        description: Höhe der Zeilen in Dateibaum, Lesezeichen und Gliederung.
+        type: variable-number-slider
+        default: 30
+        min: 24
+        max: 40
+        step: 1
+        format: px
+    -
+        id: lg-hide-tree-icons
+        title: Icons im Dateibaum ausblenden
+        description: Ordner und Notizen ohne Symbole, nur mit Namen.
+        type: class-toggle
+    -
+        id: lg-gray-folders
+        title: Graue Ordner
+        description: Ordner in Grau statt in der Akzentfarbe.
+        type: class-toggle
+    -
+        id: lg-tinted-sidebar
+        title: Seitenleisten in der Akzentfarbe tönen
+        type: class-toggle
+    -
+        id: lg-file-actions-in-sidebar
+        title: Datei-Aktionen in der Seitenleiste lassen
+        description: Neue Notiz, Neuer Ordner, Sortieren usw. bleiben über dem Dateibaum statt in der Toolbar.
+        type: class-toggle
+    -
+        id: lg-right-buttons-below
+        title: Buttons der rechten Seitenleiste immer in zweiter Reihe
+        type: class-toggle
+    -
+        id: lg-heading-glass
+        title: Glas
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-solid-glass
+        title: Deckendes Glas
+        description: Toolbars, Menüs und Seitenleisten ohne Transparenz, wie mit «Transparenz reduzieren».
+        type: class-toggle
+    -
+        id: lg-heading-status
+        title: Statusleiste
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-status-position
+        title: Position
+        type: class-select
+        allowEmpty: false
+        default: lg-status-right
+        options:
+            -
+                label: Rechts im Editor
+                value: lg-status-right
+            -
+                label: Mitte unter dem Editor
+                value: lg-status-center
+    -
+        id: lg-show-all-status-items
+        title: Bearbeitungsmodus und Eigenschaften anzeigen
+        type: class-toggle
+    -
+        id: lg-hide-status-bar
+        title: Statusleiste ausblenden
+        type: class-toggle
+    -
+        id: lg-heading-content
+        title: Inhalte
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-callout-radius
+        title: Eckenradius der Callouts
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: lg-tables-left
+        title: Tabellen linksbündig
+        description: Sonst stehen Tabellen in der Mitte der Notiz.
+        type: class-toggle
+    -
+        id: lg-inline-title-size
+        title: Grösse des Dateinamens
+        description: Der Titel oben in der Notiz, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 2.125
+        min: 1.5
+        max: 3
+        step: 0.125
+        format: em
+    -
+        id: lg-line-height
+        title: Zeilenabstand
+        description: Abstand zwischen den Textzeilen, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 1.65
+        min: 1.3
+        max: 2
+        step: 0.05
+    -
+        id: lg-heading-mobile
+        title: Mobil
+        description: Gilt nur in der App für iPhone, iPad und Android. Die Textgrösse selbst stellst du unter Darstellung oder in den Systemeinstellungen (Textgrösse) ein.
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-mobile-row-height
+        title: Zeilenhöhe im Dateibaum
+        description: 44 px ist die Standardhöhe einer antippbaren Zeile auf dem iPhone.
+        type: variable-number-slider
+        default: 44
+        min: 32
+        max: 56
+        step: 1
+        format: px
+    -
+        id: lg-mobile-margin
+        title: Seitenrand der Notiz
+        description: Abstand des Textes zum Bildschirmrand auf dem iPhone.
+        type: variable-number-slider
+        default: 20
+        min: 8
+        max: 40
+        step: 2
+        format: px
+    -
+        id: lg-mobile-inline-title-size
+        title: Grösse des Dateinamens
+        description: Der Titel oben in der Notiz auf dem iPhone, relativ zur Textgrösse.
+        type: variable-number-slider
+        default: 1.75
+        min: 1.25
+        max: 2.5
+        step: 0.125
+        format: em
+*/

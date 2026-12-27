@@ -1,0 +1,9 @@
+{
+  "id": "callout-stile",
+  "name": "Callout-Stile",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.0",
+  "description": "Callouts verwalten: Stile einmal in CSS schreiben und mit eigenen Farben auf beliebig viele Callouts anwenden.",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": false
+}
