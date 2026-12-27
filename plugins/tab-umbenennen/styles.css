@@ -1,0 +1,7 @@
+.mod-root .workspace-tab-header-inner-title[contenteditable] {
+  cursor: text;
+  outline: none;
+  text-overflow: clip;
+  user-select: text;
+  -webkit-user-select: text;
+}

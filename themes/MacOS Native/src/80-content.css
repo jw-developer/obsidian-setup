@@ -228,6 +228,7 @@ body:not(.lg-tables-left) .markdown-source-view.mod-cm6 .cm-table-widget .table-
 
 .copy-code-button {
   border-radius: 999px;
+  corner-shape: round;
   padding: 2px 10px;
   font-size: var(--font-ui-smaller);
   box-shadow: none;
@@ -320,16 +321,14 @@ body:not(.lg-tables-left) .markdown-source-view.mod-cm6 .cm-table-widget .table-
   margin-top: 4px;
 }
 
-/* File properties in a sidebar: same list, inset to the sidebar's rows */
-body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="file-properties"] .metadata-container {
-  --metadata-label-width: 7.5em;
-  padding-inline: var(--size-4-2);
-}
-
 /* ---- Checkmark centered in the round checkbox ----
    Obsidian sizes the mark to the content box and shifts it by the 1 px border, which
    leaves it a pixel up and left; in a circle that shows. Cover the whole border box
    and center the mark instead. */
+
+input[type=checkbox] {
+  corner-shape: round;
+}
 
 input[type=checkbox]:checked::after {
   inset: -1px;

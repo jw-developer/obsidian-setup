@@ -1,64 +1,110 @@
 /*
  * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
  *
- * File explorer actions in the window toolbar.
+ * File explorer actions in the sidebar's toolbar row.
  *
- * New note, New folder, Sort, Reveal active file and Collapse all leave the sidebar
- * and join the toolbar, beside the view actions of the top-right editor pane, the
- * way Finder puts New Folder and Share next to its search field.
+ * New note, New folder and Sort take the place of the explorer's own tab icon, right
+ * after the traffic lights. While the explorer is open that icon says nothing the file
+ * list doesn't; as soon as another view (Search) is open it comes back as the way home.
+ * Reveal active file and Collapse all stay reachable through the command palette.
  *
  * How: the explorer's leaf normally has `contain: strict`, which traps fixed-position
- * children. Lifting that lets the button capsule become `position: fixed`, and CSS
- * anchor positioning places it next to the view actions of the top-right pane. That
- * pane reserves room for it. The capsule only exists while the explorer is the open
- * view in the left sidebar; it disappears with the sidebar.
+ * children. Lifting that lets the button capsule become `position: fixed`; CSS anchor
+ * positioning places it left of the tab capsule, which makes room with a margin. The
+ * sidebar is the containing block, as on the right side (22-right-toolbar.css).
+ *
+ * Fit check: traffic lights 80 + gap 8 + three buttons 106 + gap 8 + gap 8 + toggle 36 +
+ * padding 8 = 254, and 36 for every further tab. In a narrower sidebar the buttons sit
+ * in a row of their own above the file list.
  */
 
-/* Top-right pane of the editor area, for the layouts Obsidian builds by splitting
-   right and down once or twice */
-:is(
-  .mod-root.mod-vertical > .workspace-tabs:last-child,
-  .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
-  .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
-  .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
-  .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
-):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
-  anchor-name: --lg-view-actions;
+.mod-left-split .workspace-leaf-content[data-type="file-explorer"] .nav-action-button:has(> .lucide-gallery-vertical, > .lucide-chevrons-down-up, > .lucide-chevrons-up-down) {
+  display: none;
 }
 
-body:not(.lg-file-actions-in-sidebar):has(.workspace.is-left-sidedock-open .mod-left-split .workspace-tab-header.is-active[data-type="file-explorer"])
-  :is(
-    .mod-root.mod-vertical > .workspace-tabs:last-child,
-    .mod-root.mod-vertical > .workspace-split.mod-horizontal:last-child > .workspace-tabs:first-of-type,
-    .mod-root.mod-vertical > .workspace-split.mod-vertical:last-child > .workspace-tabs:last-child,
-    .mod-root.mod-horizontal > .workspace-tabs:first-of-type,
-    .mod-root.mod-horizontal > .workspace-split.mod-vertical:first-of-type > .workspace-tabs:last-child
-  ):not(.mod-stacked) > .workspace-tab-container > .workspace-leaf > .workspace-leaf-content > .view-header > .view-actions {
-  margin-inline-start: calc(var(--lg-file-actions-width) + var(--lg-control-gap));
+.workspace-split.mod-left-split {
+  container: lg-left-sidebar / inline-size;
 }
 
-/* Let the buttons out of the explorer's leaf */
-body:not(.lg-file-actions-in-sidebar) .workspace-split.mod-left-split .workspace-leaf:has(> .workspace-leaf-content[data-type="file-explorer"]) {
-  contain: none !important;
-  isolation: auto;
+.workspace-split.mod-left-split > .workspace-tabs.mod-top > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  anchor-name: --lg-left-tabs;
 }
 
-body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header {
-  height: 0;
-  padding: 0;
+@container lg-left-sidebar (min-width: 254px) {
+  body:not(.lg-file-actions-in-sidebar) .workspace-split.mod-left-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header.is-active[data-type="file-explorer"]:only-child) {
+    --lg-files-in-toolbar: 1;
+  }
 }
 
-body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container {
-  position: fixed;
-  z-index: var(--layer-status-bar);
-  position-anchor: --lg-view-actions;
-  top: anchor(top, var(--lg-control-gap));
-  right: calc(anchor(left, var(--lg-control-size)) + var(--lg-control-gap));
-  width: var(--lg-file-actions-width);
-  -webkit-app-region: no-drag;
+@container lg-left-sidebar (min-width: 290px) {
+  body:not(.lg-file-actions-in-sidebar) .workspace-split.mod-left-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header.is-active[data-type="file-explorer"]):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(2):last-child) {
+    --lg-files-in-toolbar: 1;
+  }
 }
 
-/* The file list now starts right below the toolbar row */
-body:not(.lg-file-actions-in-sidebar) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-files-container {
-  padding-top: 0;
+@container lg-left-sidebar (min-width: 330px) {
+  body:not(.lg-file-actions-in-sidebar) .workspace-split.mod-left-split > .workspace-tabs.mod-top:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header.is-active[data-type="file-explorer"]):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(3):last-child) {
+    --lg-files-in-toolbar: 1;
+  }
+}
+
+@container style(--lg-files-in-toolbar: 1) {
+  .workspace-split.mod-left-split > .workspace-tabs > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+    flex-shrink: 0;
+    margin-inline-start: calc(106px + var(--lg-control-gap));
+  }
+
+  .workspace-split.mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active[data-type="file-explorer"] {
+    display: none;
+  }
+
+  /* Explorer and one more view: that view's icon is a circle of its own */
+  .workspace-split.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(> .workspace-tab-header:nth-child(2):last-child) {
+    width: var(--lg-control-size);
+    padding: 0;
+  }
+
+  .workspace-split.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(-n + 2):nth-last-child(-n + 2) {
+    height: var(--lg-control-size);
+  }
+
+  /* Explorer alone: nothing left in the capsule, it only marks the spot. (visibility:
+     hidden would hide the buttons anchored to it as well.) */
+  .workspace-split.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(> .workspace-tab-header:only-child) {
+    width: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The empty spacer would cost a second gap before the sidebar toggle */
+  .workspace-split.mod-left-split > .workspace-tabs > .workspace-tab-header-container > .workspace-tab-header-spacer {
+    margin-inline-start: calc(-1 * var(--lg-control-gap));
+  }
+
+  .workspace-split.mod-left-split .workspace-tab-container > .workspace-leaf:has(> .workspace-leaf-content[data-type="file-explorer"]) {
+    contain: none !important;
+    isolation: auto;
+  }
+
+  .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header {
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container {
+    position: fixed;
+    z-index: var(--layer-cover);
+    position-anchor: --lg-left-tabs;
+    top: anchor(top);
+    right: calc(anchor(left) + var(--lg-control-gap));
+    -webkit-app-region: no-drag;
+  }
+
+  /* The file list starts right below the toolbar row */
+  .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-files-container {
+    padding-top: 0;
+  }
 }

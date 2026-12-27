@@ -35,12 +35,28 @@ settings:
         type: class-toggle
     -
         id: lg-file-actions-in-sidebar
-        title: Datei-Aktionen in der Seitenleiste lassen
-        description: Neue Notiz, Neuer Ordner, Sortieren usw. bleiben über dem Dateibaum statt in der Toolbar.
+        title: Datei-Aktionen in eigener Zeile
+        description: Neue Notiz, Neuer Ordner und Sortieren stehen über dem Dateibaum statt neben den Ampel-Buttons.
         type: class-toggle
     -
         id: lg-right-buttons-below
         title: Buttons der rechten Seitenleiste immer in zweiter Reihe
+        type: class-toggle
+    -
+        id: lg-show-vault-actions
+        title: Hilfe und Einstellungen neben dem Vault-Namen
+        description: Sonst öffnen sich die Einstellungen mit ⌘, und die Hilfe über die Menüleiste.
+        type: class-toggle
+    -
+        id: lg-heading-tabs
+        title: Tabs
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: lg-tabs-below
+        title: Tabs in eigener Zeile
+        description: Oben Pfad und Dateiname, die Tabs darunter. Sonst stehen die Tabs wie in Safari in einer Zeile mit Zurück und Vor.
         type: class-toggle
     -
         id: lg-heading-glass

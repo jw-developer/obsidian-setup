@@ -1,0 +1,9 @@
+{
+  "id": "vault-auswahl",
+  "name": "Vault-Auswahl",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.0",
+  "description": "Der Klick auf den Vault-Namen öffnet ein eigenes Menü mit allen Vaults statt das von macOS.",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": true
+}

@@ -1,6 +1,6 @@
 # Obsidian Setup
 
-Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, drei eigene Plugins und meine Einstellungen.
+Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, sechs eigene Plugins und meine Einstellungen.
 
 | Hell | Dunkel |
 | --- | --- |
@@ -9,25 +9,27 @@ Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eig
 **Inhalt**
 
 - [Theme «MacOS Native»](#theme-macos-native)
-- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export)
+- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen), [Vault-Auswahl](#vault-auswahl)
 - [Weitere Plugins, die ich verwende](#weitere-plugins-die-ich-verwende)
 - [Meine Einstellungen](#meine-einstellungen)
 - [Aufbau des Repos](#aufbau-des-repos)
 - [Lizenz](#lizenz)
 
-Die Screenshots stammen aus einem Vault mit Beispielnotizen in Obsidian 1.16.2 unter Linux. Auf dem Mac kommen die Systemschrift und die Ampel-Buttons dazu.
+Die Screenshots stammen aus einem Vault mit Beispielnotizen in Obsidian 1.16.2 unter Linux. Auf dem Mac kommen die Systemschrift und die Ampel-Buttons dazu. Die Scrollbalken sind für die Bilder ausgeblendet.
 
 ## Theme «MacOS Native»
 
 Ein Theme im Liquid-Glass-Design von macOS 27, nach Apples Human Interface Guidelines. Es braucht Obsidian 1.14 oder neuer.
 
-- **Sidebars und Toolbars** wie im Finder: Sidebars bis an den Fensterrand, runde Glas-Buttons, eine dünne Tab-Leiste. Die Notiz scrollt darunter durch.
-- **Befehlspalette, Menüs und Einstellungen** wie Spotlight, Kontextmenüs und Systemeinstellungen auf dem Mac.
+- **Sidebars und Toolbars** wie im Finder und in Safari: Sidebars bis an den Fensterrand, runde Glas-Buttons, Tabs in derselben Zeile wie Zurück und Vor. Die Notiz scrollt darunter durch.
+- **Befehlspalette, Menüs und Einstellungen** wie Spotlight, Kontextmenüs und Systemeinstellungen auf dem Mac. Mit dem Plugin [Glas-Linse](#glas-linse) bricht das Glas am Rand das Licht.
+- **Dateieigenschaften** in der Seitenleiste als Gruppe mit Schaltern, wie in den Systemeinstellungen.
 - **Notizen** mit Apples Systemfarben, ruhiger Typografie und Tabellen mit drei Linien wie im Lehrbuch.
 - **Hell und dunkel**, dazu reduzierte Transparenz, erhöhter Kontrast und reduzierte Bewegung.
 - **iPhone und iPad** mit demselben Glas und Zeilen in Touch-Grösse.
+- **Schnell:** Tippen kostet kaum mehr als mit dem Standard-Theme, und beim Scrollen rechnet kein Weichzeichner mit.
 
-Befehlspalette im Stil von Spotlight:
+Befehlspalette im Stil von Spotlight, mit Glas-Linse:
 
 ![Befehlspalette mit Suchfeld und blauer Auswahlzeile](screenshots/befehlspalette.png)
 
@@ -57,7 +59,7 @@ Alle Details, Optionen und die Entwicklung stehen im [README des Themes](themes/
 
 ## Eigene Plugins
 
-Drei kleine Plugins für das, was ein Theme allein nicht kann. Sie laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
+Sechs kleine Plugins für das, was ein Theme allein nicht kann. Glas-Linse braucht das Theme «MacOS Native», die anderen laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
 
 **Installieren:** Den Ordner des Plugins aus [`plugins/`](plugins) nach `.obsidian/plugins/` im Vault kopieren, Obsidian neu starten und das Plugin unter *Einstellungen › Externe Erweiterungen* einschalten.
 
@@ -118,6 +120,35 @@ Zeichnungen von [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) ersch
 
 - **Verwenden:** Es gibt nichts einzustellen. TikZJax muss eingeschaltet bleiben, dann wie gewohnt *Als PDF exportieren*.
 - Auf iPhone und iPad ist der Export nicht getestet.
+
+### Glas-Linse
+
+Echte Lichtbrechung für das Glas des Themes: Am Rand von Befehlspalette, Vorschlägen, Dialogen, Hinweisen und Link-Vorschauen verzerrt sich die Notiz dahinter wie unter einer gewölbten Scheibe. CSS allein kann den Hintergrund nur weichzeichnen.
+
+- **Verwenden:** Es gibt nichts einzustellen. Ohne das Plugin bleibt das Glas matt.
+- Die Leisten bekommen keine Linse, damit das Scrollen flüssig bleibt.
+- Mit *Transparenz reduzieren* oder *Kontrast erhöhen* schaltet sich der Effekt aus.
+- Kontextmenüs zeichnet macOS selbst, dort ändert das Plugin nichts.
+- Nur für den Desktop.
+
+### Tab umbenennen
+
+Ein Klick auf den schon aktiven Tab macht dessen Namen zum Textfeld.
+
+- **Enter** speichert, **Escape** bricht ab, ein Klick daneben speichert auch.
+- Links in anderen Notizen passen sich an. Ungültige Zeichen und vergebene Namen meldet Obsidian beim Tippen.
+- Zeigt der Tab den Ordnernamen, weil die Notiz zu Folder notes gehört, wird der Ordner umbenannt.
+- Nur für den Desktop.
+
+### Vault-Auswahl
+
+Der Klick auf den Vault-Namen unten links öffnet ein Menü im Glas des Themes statt das von macOS.
+
+![Menü mit drei Vaults, hell und dunkel](screenshots/vault-auswahl.png)
+
+- **Klick** wechselt den Vault: Der andere geht auf, dieses Fenster schliesst sich.
+- **⌘-Klick** öffnet den anderen Vault zusätzlich, dieses Fenster bleibt offen.
+- Nur für den Desktop.
 
 ## Weitere Plugins, die ich verwende
 

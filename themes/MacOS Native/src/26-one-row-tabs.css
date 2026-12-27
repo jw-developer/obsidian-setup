@@ -1,0 +1,153 @@
+/*
+ * @desktop-only: the mobile app has its own layout (see 95-mobile.css).
+ *
+ * Tabs and toolbar in one row, like Safari's compact tab bar.
+ *
+ *   Back | Forward   [ tab | tab | tab ]   + ⌄   view actions
+ *
+ * The tab bar and the pane toolbar are separate boxes in the DOM. Back | Forward and the
+ * view actions name an anchor each, and the tab bar stretches between them, so it follows
+ * whatever buttons a view has. Path and title are gone: the open tab names the note, and
+ * with the plugin Tab umbenennen a click on it renames the file.
+ *
+ * Style Settings › Tabs in eigener Zeile (lg-tabs-below) turns this file off.
+ */
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --lg-tab-height: var(--lg-control-size);
+  --lg-tabbar-height: 0px;
+  /* As high as the toolbar, so the strips above and below the tabs still drag the window */
+  --lg-tabbar-box-height: var(--lg-toolbar-height);
+  --lg-tabbar-inset:
+    0
+    calc(anchor(--lg-view-actions left, var(--lg-row-end)) + var(--lg-control-gap))
+    auto
+    calc(anchor(--lg-view-nav right, var(--lg-row-start)) + var(--lg-control-gap));
+  --lg-tabbar-padding: 0px;
+  anchor-scope: --lg-view-nav, --lg-view-actions;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .view-header-left {
+  anchor-name: --lg-view-nav;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .view-header > .view-actions {
+  anchor-name: --lg-view-actions;
+  margin-inline-start: auto;
+}
+
+/* Gone instead of invisible: as a drag region that comes later in the DOM it would
+   swallow every click on the tabs */
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .view-header-title-container {
+  display: none;
+}
+
+/* Left sidebar toggle, while the sidebar is closed: beside the traffic lights */
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .sidebar-toggle-button.mod-left {
+  position: fixed;
+  top: var(--lg-control-gap);
+}
+
+/* ---- Tabs ---- */
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  padding-inline: 14px;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
+  font-size: var(--font-ui-small);
+}
+
+/* Tabs keep a readable width; more of them than fit scroll sideways */
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  min-width: min(72px, 100%);
+}
+
+/* The open tab never scrolls away: it stops at the edge of the track, and is opaque so the
+   titles behind it don't show through */
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  position: sticky;
+  z-index: 1;
+  inset-inline: 2px;
+  min-width: min(120px, 100%);
+}
+
+body.theme-dark:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  --lg-tab-selected: color-mix(in srgb, white 15%, var(--background-primary));
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body:not(.lg-tabs-below) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
+  inset-inline-start: 6px;
+  top: 6px;
+}
+
+/* Room for the close button on both sides, so a centered title doesn't move */
+@media (hover: hover) {
+  body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner {
+    padding-inline: 28px;
+  }
+}
+
+/* ---- New tab and tab list share a capsule ---- */
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab {
+  position: relative;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--lg-control-size)) 0 0;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--lg-control-sheen), var(--lg-control-fill);
+  box-shadow: var(--lg-control-shadow);
+  -webkit-backdrop-filter: var(--lg-control-blur);
+  backdrop-filter: var(--lg-control-blur);
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab {
+  margin-inline-start: 4px;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-tab-list {
+  margin-inline-start: -4px;
+}
+
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) .clickable-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+  position: relative;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (hover: hover) {
+  body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) .clickable-icon:hover {
+    background: radial-gradient(circle closest-side, var(--lg-control-hover) calc(100% - 2.5px), transparent calc(100% - 2px));
+  }
+}
+
+/* Narrow panes: the list stays, a new tab is ⌘T */
+body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  container: lg-tab-bar / inline-size;
+}
+
+@container lg-tab-bar (width < 300px) {
+  body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab .clickable-icon {
+    display: none;
+  }
+
+  body:not(.lg-tabs-below) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-new-tab {
+    width: 0;
+    height: var(--lg-control-size);
+    margin-inline-start: 0;
+  }
+}

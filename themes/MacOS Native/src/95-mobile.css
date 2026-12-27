@@ -80,6 +80,7 @@ body.is-tablet .mod-root .workspace-tab-header-container-inner {
   padding: 2px;
   gap: 2px;
   border-radius: 999px;
+  corner-shape: round;
   background-color: var(--lg-track-fill);
   box-shadow: var(--lg-track-shadow);
 }
@@ -94,6 +95,7 @@ body.is-tablet .mod-root .workspace-tab-header {
   height: 32px;
   padding: 0;
   border-radius: 999px;
+  corner-shape: round;
   background-color: transparent;
   box-shadow: none;
 }
@@ -112,6 +114,7 @@ body.is-tablet .mod-root .workspace-tab-header-inner {
   justify-content: center;
   padding-inline: var(--size-4-3);
   border-radius: 999px;
+  corner-shape: round;
   background-color: transparent;
 }
 
@@ -143,6 +146,7 @@ body.is-tablet .mod-root .workspace-tab-header-tab-list .clickable-icon {
   justify-content: center;
   align-items: center;
   border-radius: 999px;
+  corner-shape: round;
   background: var(--lg-control-sheen), var(--lg-control-fill);
   box-shadow: var(--lg-control-shadow);
   -webkit-backdrop-filter: var(--lg-control-blur);
@@ -157,6 +161,7 @@ body.is-tablet .mod-root .view-header .view-actions {
   gap: 0;
   align-items: center;
   border-radius: 999px;
+  corner-shape: round;
   background: var(--lg-control-sheen), var(--lg-control-fill);
   box-shadow: var(--lg-control-shadow);
   -webkit-backdrop-filter: var(--lg-control-blur);
@@ -176,6 +181,7 @@ body.is-tablet .mod-root .view-header .view-actions .clickable-icon {
   width: 36px;
   height: 32px;
   border-radius: 999px;
+  corner-shape: round;
   color: var(--lg-control-label);
 }
 
@@ -213,6 +219,7 @@ body.is-mobile .workspace-drawer-tab-select .workspace-tab-header-inner {
   background-color: var(--lg-fill-selected);
   color: var(--lg-label);
   border-radius: 999px;
+  corner-shape: round;
 }
 
 /* File actions at the bottom of the phone's drawer: one glass capsule */
@@ -223,6 +230,7 @@ body.is-mobile .workspace-drawer .nav-buttons-container {
   padding: 2px 6px;
   gap: 2px;
   border-radius: 999px;
+  corner-shape: round;
   background: var(--lg-control-sheen), var(--lg-control-fill);
   box-shadow: var(--lg-control-shadow);
   -webkit-backdrop-filter: var(--lg-control-blur);
@@ -237,6 +245,7 @@ body.is-mobile .workspace-drawer .nav-buttons-container::after {
 body.is-mobile .workspace-drawer .nav-buttons-container .nav-action-button.is-active {
   background-color: var(--lg-control-selected);
   border-radius: 999px;
+  corner-shape: round;
 }
 
 /* ---- File tree at touch size ---- */

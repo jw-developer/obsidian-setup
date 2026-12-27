@@ -1,0 +1,9 @@
+{
+  "id": "glas-linse",
+  "name": "Glas-Linse",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.0",
+  "description": "Bricht das Licht am Rand schwebender Fenster wie Liquid Glass. Gehört zum Theme «MacOS Native».",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": true
+}

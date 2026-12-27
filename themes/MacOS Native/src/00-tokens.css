@@ -27,9 +27,6 @@ body {
   --lg-tab-height: 28px;
   --lg-tabbar-height: calc(var(--lg-tab-height) + var(--lg-control-gap));
 
-  /* File explorer actions moved into the toolbar: 5 buttons × 34 pt + 2 × 2 pt padding */
-  --lg-file-actions-width: 174px;
-
   /* Lists */
   --lg-row-height: 28px; /* macOS sidebar row, medium size */
   --lg-row-radius: 8px;

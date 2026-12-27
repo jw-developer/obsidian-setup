@@ -13,6 +13,8 @@
     --lg-control-fill-hover: rgb(248 248 248);
     --lg-control-sheen: none;
     --lg-control-blur: none;
+    --lg-panel-fill: rgb(246 246 248);
+    --lg-panel-blur: none;
   }
 
   .theme-dark {
@@ -21,13 +23,11 @@
     --lg-control-fill-hover: rgb(68 68 70);
     --lg-control-sheen: none;
     --lg-control-blur: none;
+    --lg-panel-fill: rgb(40 40 42);
+    --lg-panel-blur: none;
   }
 
   body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    -webkit-mask-image: none;
-    mask-image: none;
     background: var(--background-primary);
   }
 }
@@ -93,9 +93,5 @@
 }
 
 body.lg-solid-glass .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  -webkit-mask-image: none;
-  mask-image: none;
   background: var(--background-primary);
 }
