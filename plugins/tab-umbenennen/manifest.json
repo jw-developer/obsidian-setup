@@ -1,0 +1,9 @@
+{
+  "id": "tab-umbenennen",
+  "name": "Tab umbenennen",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.0",
+  "description": "Ein Klick auf den schon aktiven Tab ändert den Namen der Datei.",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": true
+}

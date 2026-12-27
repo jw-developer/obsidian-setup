@@ -18,6 +18,11 @@ body {
   --bases-table-header-color: var(--text-normal);
 }
 
+/* The rules run across the whole view, also with a few narrow columns */
+:is(.bases-thead, .bases-table-footer.bases-tr) {
+  min-width: 100%;
+}
+
 .bases-thead {
   box-shadow:
     inset 0 1.5px 0 var(--lg-table-rule),

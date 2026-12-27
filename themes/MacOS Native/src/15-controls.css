@@ -20,12 +20,22 @@
 .mod-root .view-header-nav-buttons,
 .mod-root .view-header .view-actions {
   border-radius: 999px;
+  corner-shape: round;
   background-color: var(--lg-control-fill);
   background-image: var(--lg-control-sheen);
   box-shadow: var(--lg-control-shadow);
   -webkit-backdrop-filter: var(--lg-control-blur);
   backdrop-filter: var(--lg-control-blur);
   color: var(--lg-control-label);
+}
+
+/* Nothing scrolls behind the sidebars' own toolbar, so a blur there would only cost GPU
+   time without being visible */
+.mod-sidedock .sidebar-toggle-button .clickable-icon,
+.mod-sidedock .workspace-tab-header-container-inner,
+.mod-sidedock .nav-buttons-container {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* ---- Circles: one action ---- */
@@ -89,6 +99,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 999px;
+  corner-shape: round;
   background-color: transparent;
   color: var(--lg-control-label);
   opacity: 1;

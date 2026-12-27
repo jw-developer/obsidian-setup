@@ -3,13 +3,16 @@
  *
  * Editor, laid out like a macOS 27 Finder window.
  *
- *   Row 1, 52 pt   toolbar: Back | Forward, title, file actions, view actions
+ *   Row 1, 52 pt   toolbar: Back | Forward, title, view actions
  *   Row 2, 36 pt   tab bar: one 28 pt track across the full width, + beside it
  *   Content        scrolls beneath both rows
  *
- * Both rows sit on the Liquid Glass layer; a scroll edge effect blurs and fades the
- * note where it meets them (layout.md › Visual hierarchy, liquid-glass.md › Review
- * checklist item 6). The note itself stays opaque: glass never goes into content.
+ * 26-one-row-tabs.css then moves the tab bar up into row 1, as in Safari's compact
+ * layout. Style Settings › Tabs in eigener Zeile keeps the two rows of this file.
+ *
+ * Both rows sit on the Liquid Glass layer; a scroll edge effect fades the note where it
+ * meets them (layout.md › Visual hierarchy, liquid-glass.md › Review checklist item 6).
+ * The note itself stays opaque: glass never goes into content.
  *
  * In Obsidian the tab bar comes first in the DOM and the pane toolbar (.view-header)
  * second; both are positioned so the order on screen matches Finder.
@@ -24,11 +27,20 @@
   /* Room kept free at the ends of row 1 for controls that live elsewhere in the DOM */
   --lg-row-start: 0px;
   --lg-row-end: 0px;
+  /* Where the tab bar sits: top, right, bottom, left */
+  --lg-tabbar-inset: var(--lg-toolbar-height) 0 auto 0;
+  --lg-tabbar-box-height: var(--lg-tab-height);
+  --lg-tabbar-padding: var(--lg-control-gap);
 }
 
 /* Traffic lights and the left sidebar toggle, while the left sidebar is closed */
 .is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) {
   --lg-row-start: calc(var(--frame-left-space) + var(--lg-control-gap) + var(--lg-control-size));
+}
+
+/* In full screen there are no traffic lights, the toggle moves to the corner */
+.is-hidden-frameless.is-fullscreen .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) {
+  --lg-row-start: calc(var(--lg-control-gap) + var(--lg-control-size));
 }
 
 /* The right toggle that macOS pins to the top-right corner, while the right sidebar is closed */
@@ -99,10 +111,10 @@ body.is-hidden-frameless .mod-root .view-header :is(.view-header-left, .view-act
 
 .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
   position: absolute;
-  inset: var(--lg-toolbar-height) 0 auto 0;
+  inset: var(--lg-tabbar-inset);
   z-index: 3;
-  height: var(--lg-tab-height);
-  padding-inline: var(--lg-control-gap);
+  height: var(--lg-tabbar-box-height);
+  padding-inline: var(--lg-tabbar-padding);
   gap: 4px;
   align-items: center;
   background-color: transparent;
@@ -110,10 +122,10 @@ body.is-hidden-frameless .mod-root .view-header :is(.view-header-left, .view-act
 }
 
 /* Obsidian pads the tab bar for the traffic lights and the right toggle; both now live
-   in row 1, so the tab bar runs the full width */
+   in row 1, so the tab bar needs no extra room */
 .is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) > .workspace-tab-header-container,
 .mod-macos.is-hidden-frameless:not(.is-popout-window):not(.mod-rtl) .workspace .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) > .workspace-tab-header-container {
-  padding-inline: var(--lg-control-gap);
+  padding-inline: var(--lg-tabbar-padding);
 }
 
 /* Left sidebar toggle, while the sidebar is closed: up into row 1, after the traffic lights */
@@ -138,6 +150,7 @@ body.is-hidden-frameless .mod-root .view-header :is(.view-header-left, .view-act
   align-items: center;
   overflow: hidden;
   border-radius: 999px;
+  corner-shape: round;
   background-color: var(--lg-track-fill);
   box-shadow: var(--lg-track-shadow);
   -webkit-backdrop-filter: var(--lg-control-blur);
@@ -155,6 +168,7 @@ body.is-hidden-frameless .mod-root .view-header :is(.view-header-left, .view-act
   height: calc(var(--lg-tab-height) - 4px);
   padding: 0;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
   box-shadow: none;
   color: var(--lg-label-secondary);
@@ -215,6 +229,7 @@ body.is-focused .mod-root .mod-active .workspace-tab-header-container .workspace
   justify-content: center;
   align-items: center;
   border-radius: 999px;
+  corner-shape: round;
   color: var(--lg-label-secondary);
   opacity: 0;
 }
@@ -268,8 +283,10 @@ body.is-focused .mod-root .mod-active .workspace-tab-header-container .workspace
 }
 
 /* ---- Scroll edge effect ----
-   Behind the rows the note is blurred and mostly covered, so title and tabs stay
-   legible; below them it fades out. At rest nothing is covered. */
+   Behind the rows the note is covered almost completely, so title and tabs stay legible;
+   below them it fades out. At rest nothing is covered. A plain gradient: a blur across the
+   whole pane has to be recomputed on every scrolled frame and cost more than everything
+   else in the window together. */
 
 .mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[data-type="markdown"] > .view-header::before {
   content: '';
@@ -281,9 +298,10 @@ body.is-focused .mod-root .mod-active .workspace-tab-header-container .workspace
   top: 0;
   height: var(--lg-content-top);
   pointer-events: none;
-  background: color-mix(in srgb, var(--background-primary) 86%, transparent);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--lg-scroll-edge)), transparent);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background-primary) 97%, transparent),
+    color-mix(in srgb, var(--background-primary) 88%, transparent) 62%,
+    transparent
+  );
 }

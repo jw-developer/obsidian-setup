@@ -15,16 +15,19 @@ Installieren: siehe [README des Repos](../../README.md#theme-installieren).
 - Sidebars reichen randlos bis an den Fensterrand, die Ampel-Buttons sitzen darin. Eine Haarlinie trennt sie vom Editor.
 - Eine 52-pt-Toolbar-Reihe wie in macOS 27: Obsidian positioniert die Ampel-Buttons über `--traffic-lights-offset-*`, das Theme zentriert sie auf die Toolbar.
 - Runde Liquid-Glass-Buttons wie im Finder: einzelne Aktionen als Kreis, zusammengehörige Aktionen in einer Kapsel, die Auswahl als inneres Pill.
-- Editor im Finder-Aufbau: oben die Toolbar mit Zurück | Vor, fettem Titel und Aktionen, darunter eine dünne Tab-Leiste über die ganze Breite mit «+» daneben; die Tabs sitzen darin wie in einem Segmented Control. Die Notiz scrollt unter beiden Reihen durch, ein Scroll-Edge-Effekt zeichnet sie weich und blendet sie aus.
-- Die Aktionen des Dateiexplorers (Neue Notiz, Neuer Ordner, Sortieren, Aktive Datei anzeigen, Alle einklappen) sitzen in der Toolbar neben den Ansichts-Aktionen, wie «Neuer Ordner» und «Teilen» im Finder.
-- Rechte Sidebar: Die Buttons der offenen Ansicht (Suchen, Einklappen, Sortieren …) stehen in der Toolbar-Reihe neben den Tabs. Passen Tabs und Buttons bei der aktuellen Breite nicht nebeneinander, rutschen die Buttons in eine zweite Reihe.
+- Editor wie Safari mit kompakten Tabs: eine einzige Zeile mit Zurück | Vor, den Tabs, «+» und den Aktionen der Ansicht. Viele Tabs scrollen seitlich, der offene bleibt immer sichtbar. Die Notiz scrollt unter der Zeile durch und läuft in einem Verlauf aus.
+- Wer Pfad und Dateinamen oben sehen will, schaltet in den Style Settings *Tabs in eigener Zeile* ein: oben die Toolbar mit fettem Titel wie im Finder, darunter die Tab-Leiste über die ganze Breite.
+- Neue Notiz, Neuer Ordner und Sortieren sitzen links neben den Ampel-Buttons und ersetzen das Icon des Dateiexplorers. Ist die Suche offen, kommt das Icon als Weg zurück wieder. *Aktive Datei anzeigen* und *Alle einklappen* bleiben über die Befehlspalette erreichbar.
+- Rechte Sidebar: Die Gliederung kommt ohne Buttons aus. Bei anderen Ansichten stehen die Buttons (Suchen, Einklappen, Sortieren …) in der Toolbar-Reihe neben den Tabs. Passen Tabs und Buttons bei der aktuellen Breite nicht nebeneinander, rutschen die Buttons in eine zweite Reihe.
 - Untereinander geteilte Bereiche in einer Sidebar (etwa Dateieigenschaften unter der Gliederung) sind Abschnitte wie in der Finder-Sidebar: eine feine eingerückte Trennlinie, bei einer einzelnen Ansicht nur deren Name klein und grau, bei mehreren eine kompakte Kapsel.
 - Dateibaum mit 28-pt-Zeilen und Icons wie in der Finder-Liste: gefüllte Ordner in der Akzentfarbe, Notizen als weisses Blatt mit Textzeilen. Neutrale Auswahl, blaue Auswahl mit weisser Schrift, solange der Baum den Fokus hat.
+- Unten links steht nur der Vault-Name. Hilfe und Einstellungen sind ausgeblendet, weil beide in der Menüleiste stehen (Einstellungen: ⌘,); eine Option holt sie zurück. Mit dem Plugin [Vault-Auswahl](../../README.md#vault-auswahl) öffnet der Name ein Menü im selben Glas.
 - Standard-Akzentfarbe ist Systemblau; eine in Obsidian gewählte Akzentfarbe hat Vorrang.
 - Reduzierte Transparenz, erhöhter Kontrast und reduzierte Bewegung werden berücksichtigt.
 
 ### Menüs und Popover
 
+- Mit dem Plugin [Glas-Linse](../../README.md#glas-linse) brechen alle schwebenden Flächen am Rand das Licht, mit hellerer Tönung und Lichtkante. Im dunklen Modus hat das Menü der Vault-Auswahl nur eine feine Linie. Ohne das Plugin bleiben sie mattes Glas.
 - Kontextmenüs zeichnet macOS selbst (Obsidians Standard *Native Menüs* auf dem Mac), also mit echtem Liquid Glass. Für alle, die native Menüs ausschalten, sehen die HTML-Menüs gleich aus: Glas-Panel, 13-pt-Zeilen, blaue Hervorhebung mit weisser Schrift, rote Hervorhebung für Löschen.
 - Vorschlagslisten (`[[`, Tags, Eigenschaften, Slash-Befehle) im selben Stil.
 - Befehlspalette, Schnellwechsler und alle anderen Eingabe-Dialoge wie Spotlight: grosses Suchfeld mit Lupe, blaue Auswahlzeile, Tastenkürzel als schlichter Text, ohne abgedunkelten Hintergrund.
@@ -46,7 +49,8 @@ Installieren: siehe [README des Repos](../../README.md#theme-installieren).
 - Apples Systemfarben (Rot, Orange, Gelb, Grün, Cyan, Blau, Lila, Pink) in hell und dunkel für alle Farben in Obsidian.
 - Typografie nach Notes: Titel 28 pt fett, Überschrift 22, Unterüberschrift 17; SF Mono für Code.
 - Callouts als getönte Flächen mit gleichem Abstand oben und unten, Titel in der Systemfarbe (hell etwas dunkler für den Kontrast), ohne Rahmen beim Überfahren.
-- Eigenschaften (in der Notiz und in der Sidebar) als Liste mit Haarlinien; Code-Blöcke und eingebettete Notizen mit feiner Kontur statt grauer Kästen.
+- Dateieigenschaften in der Sidebar als eingerückte Gruppe wie in den Systemeinstellungen: Name links, Wert rechts, Ja/Nein als Schalter, Listen und Tags als Kapseln. In der Notiz bleiben sie eine Liste mit Haarlinien.
+- Code-Blöcke und eingebettete Notizen mit feiner Kontur statt grauer Kästen.
 - Runde Checklisten-Kreise, Tags als Pillen, Links in der Akzentfarbe ohne Unterstrich, Tabellen mit drei Linien wie im Lehrbuch (oben, unter dem Kopf, unten) in der Mitte der Notiz, Markierungen in Systemgelb.
 - Bases: Tabellen mit denselben drei Linien und 36-px-Zeilen, mehr Luft in und zwischen den Karten, in Listen und im Kanban.
 
@@ -64,7 +68,8 @@ Installieren: siehe [README des Repos](../../README.md#theme-installieren).
 
 Mit dem Community-Plugin [Style Settings](https://github.com/community-archive/obsidian-style-settings) erscheinen unter *Einstellungen › Style Settings › MacOS Native*:
 
-- **Seitenleisten:** Zeilenhöhe im Dateibaum, Icons ausblenden, graue Ordner, Seitenleisten in der Akzentfarbe tönen, Datei-Aktionen in der Seitenleiste lassen, Buttons der rechten Seitenleiste immer in zweiter Reihe
+- **Seitenleisten:** Zeilenhöhe im Dateibaum, Icons ausblenden, graue Ordner, Seitenleisten in der Akzentfarbe tönen, Datei-Aktionen in eigener Zeile, Buttons der rechten Seitenleiste immer in zweiter Reihe, Hilfe und Einstellungen neben dem Vault-Namen
+- **Tabs:** Tabs in eigener Zeile statt neben Zurück und Vor
 - **Glas:** deckendes Glas (wie «Transparenz reduzieren»)
 - **Statusleiste:** rechts oder mittig, Bearbeitungsmodus und Eigenschaften wieder anzeigen, ganz ausblenden
 - **Inhalte:** Eckenradius der Callouts, Tabellen linksbündig, Grösse des Dateinamens, Zeilenabstand
@@ -98,11 +103,13 @@ Liegt im Ordner des Repos ein Vault namens `Test Obsidian` (Git ignoriert ihn), 
 | `src/10-window.css` | Fensterhintergrund, Werkzeugleiste (Ribbon) |
 | `src/12-translucency.css` | Sidebars bei eingeschaltetem Transparenzeffekt |
 | `src/15-controls.css` | Runde Glas-Buttons und Kapsel-Gruppen für alle Toolbars |
-| `src/20-sidebars.css` | Randlose Sidebars, Tab-Umschalter, Toggles, Vault-Umschalter |
+| `src/20-sidebars.css` | Randlose Sidebars, Tab-Umschalter, Toggles, Vault-Name |
 | `src/22-right-toolbar.css` | Buttons der rechten Sidebar in der Toolbar-Reihe, mit Umbruch |
-| `src/25-editor.css` | Toolbar-Reihe, dünne Tab-Leiste, Scroll-Edge-Effekt |
-| `src/27-file-actions.css` | Dateiexplorer-Aktionen per CSS-Anker in der Toolbar |
+| `src/25-editor.css` | Toolbar-Reihe, Tab-Leiste, Verlauf unter der Toolbar |
+| `src/26-one-row-tabs.css` | Tabs in der Toolbar-Reihe wie in Safari (Standard) |
+| `src/27-file-actions.css` | Neue Notiz, Neuer Ordner und Sortieren neben den Ampel-Buttons |
 | `src/30-file-tree.css` | Dateibaum, Gliederung, Lesezeichen, Suchergebnisse |
+| `src/35-properties-pane.css` | Dateieigenschaften in der Sidebar als Gruppe |
 | `src/40-menus.css` | HTML-Menüs und Vorschlagslisten |
 | `src/45-command-palette.css` | Befehlspalette, Schnellwechsler, Eingabe-Dialoge |
 | `src/50-popovers.css` | Link-Vorschauen, Tooltips, Hinweise |
@@ -110,6 +117,7 @@ Liegt im Ordner des Repos ein Vault namens `Test Obsidian` (Git ignoriert ihn), 
 | `src/60-settings.css` | Einstellungsfenster im Stil der Systemeinstellungen |
 | `src/65-forms.css` | Kapsel-Buttons, Fokusring der Textfelder |
 | `src/70-dialogs.css` | Dialoge und Bestätigungen |
+| `src/75-lens.css` | Tönung und Lichtkante für das Plugin Glas-Linse |
 | `src/80-content.css` | Systemfarben, Typografie, Callouts, Code, Tabellen, Checklisten |
 | `src/85-canvas.css` | Canvas: Text und Bilder in den Karten zentriert |
 | `src/87-bases.css` | Bases: Tabellen mit drei Linien, Abstände in Karten, Listen und Kanban |
@@ -123,8 +131,9 @@ Dateien mit `@desktop-only:` im Kopfkommentar enthalten das Mac-Layout; `build.m
 - **Glas nur auf der funktionalen Ebene.** Buttons und Toolbars sind Glas, der Notizinhalt bleibt opak (HIG › Materials: "Don't use Liquid Glass in the content layer").
 - **Gemessen statt geraten.** Die Glas-Buttons folgen einem Finder-Screenshot aus macOS 27: 36 pt hoch, 8 pt Abstand, rund 12 % Weiss als Füllung im Dark Mode, heller Rand oben und unten, dunkle Haarlinie seitlich.
 - **Lesbarer Ruhezustand.** Die Notiz beginnt dort, wo der Scroll-Edge-Effekt endet; verdeckt wird erst beim Scrollen (HIG › Color: "make sure its default or resting state … maintains clear legibility").
-- **Datei-Aktionen per CSS-Anker.** Obsidian sperrt Sidebar-Inhalte mit `contain: strict` ein. Das Theme hebt das nur für den Dateiexplorer auf und setzt dessen Buttons mit `position: fixed` und `anchor()` neben die Aktionen des Editors oben rechts. Abgedeckt sind die üblichen Aufteilungen (einfach, nebeneinander, untereinander).
-- **Ziehbereich nur um den Titel.** macOS wertet Ziehbereiche in DOM-Reihenfolge aus. Wäre die ganze Toolbar-Reihe ziehbar, würde sie Klicks auf die Sidebar-Schalter und Datei-Aktionen schlucken, die im DOM früher stehen. Darum zieht nur die freie Fläche um den Titel das Fenster.
+- **Toolbar per CSS-Anker.** Tabs, Datei-Aktionen und Ansichts-Aktionen liegen in Obsidian in verschiedenen Kästen. Mit `position: fixed` und `anchor()` stehen sie trotzdem in einer Zeile und folgen einander, egal wie viele Buttons eine Ansicht hat. Dafür hebt das Theme `contain: strict` bei den betroffenen Seitenleisten-Ansichten auf.
+- **Ziehbereich um die Buttons herum.** macOS wertet Ziehbereiche in DOM-Reihenfolge aus. Wäre die ganze Toolbar-Reihe ziehbar, würde sie Klicks auf Buttons schlucken, die im DOM früher stehen. Darum ziehen nur die freien Flächen das Fenster: mit Tabs in einer Zeile die Streifen über und unter den Tabs, sonst die Fläche um den Titel.
+- **Tempo zuerst.** Unter den Leisten liegt ein Verlauf statt eines Weichzeichners, weil der bei jedem Bild neu rechnet. `:has()`-Regeln gibt es nur wenige, weil Obsidian sie bei jedem Tastendruck neu prüft. Gemessen in Obsidian 1.16.2 unter Linux: Der Stil kostet pro Taste rund 0,5 ms, etwa gleich viel wie im Standard-Theme.
 - **Nur Markdown scrollt unter die Toolbars.** PDF, Canvas, Graph und andere Ansichten bringen oft eine eigene Leiste am oberen Rand mit und bleiben deshalb darunter.
 - **Kontrast.** Sekundäre Labels liegen mit 56 % Deckkraft leicht über Apples 50 %, damit sie auf dem Glas 4,5:1 erreichen (4,7:1 hell, 5,4:1 dunkel).
 - **Akzentfarbe sparsam.** Nur für den aktiven Sidebar-Tab, Ordner-Glyphen und die fokussierte Auswahl (HIG › Sidebars: "By default, sidebar icons use your app's accent color").

@@ -19,6 +19,7 @@ button:not(.clickable-icon) {
   min-height: 28px;
   padding: 0 14px;
   border-radius: 999px;
+  corner-shape: round;
   font-size: var(--font-ui-small);
   font-weight: var(--font-medium);
 }

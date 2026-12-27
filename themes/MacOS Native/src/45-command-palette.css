@@ -19,7 +19,7 @@ body {
   --lg-prompt-padding: 6px;
 }
 
-.modal-container:has(> .prompt) > .modal-bg {
+.modal-container.mod-dim:has(> .prompt) > .modal-bg {
   background-color: transparent;
 }
 
@@ -52,7 +52,7 @@ body {
 input.prompt-input,
 input.prompt-input:hover,
 input.prompt-input:focus,
-input.prompt-input:focus-visible {
+input.prompt-input[type="text"]:focus-visible {
   height: var(--prompt-input-height);
   padding: 0 48px 0 52px;
   border: none;

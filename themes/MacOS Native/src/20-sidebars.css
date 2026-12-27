@@ -76,6 +76,7 @@
   height: calc(var(--lg-control-size) - 4px);
   padding: 0;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
   box-shadow: none;
   color: var(--lg-control-label);
@@ -126,6 +127,15 @@ body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-hea
   color: var(--lg-control-label);
   background-color: var(--lg-control-selected);
   box-shadow: none;
+}
+
+/* A single view is a circle like any other single action, not a slightly wide capsule */
+.workspace-split.mod-sidedock .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header-container-inner:has(> .workspace-tab-header:only-child) {
+  padding: 0;
+}
+
+.mod-sidedock .workspace-tabs.mod-top > .workspace-tab-header-container .workspace-tab-header:only-child {
+  height: var(--lg-control-size);
 }
 
 /* ---- Stacked panes ----
@@ -225,7 +235,7 @@ body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-hea
   background-color: transparent;
 }
 
-/* ---- View toolbar row: New note, New folder, Sort, Collapse ---- */
+/* ---- View toolbar row: Sort, Collapse, … ---- */
 
 /* Buttons centered on top, a filter field (when shown) full width below */
 .mod-sidedock .nav-header {
@@ -246,6 +256,11 @@ body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-hea
   max-width: 100%;
 }
 
+/* The outline is short enough to read at a glance: no filter, follow or collapse buttons */
+.mod-sidedock .workspace-leaf-content[data-type="outline"] > .nav-header {
+  display: none;
+}
+
 /* ---- Vault switcher at the bottom of the left sidebar ---- */
 
 .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
@@ -263,6 +278,11 @@ body.is-focused .mod-sidedock .workspace-tab-header-container .workspace-tab-hea
 .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
   font-size: var(--font-ui-small);
   font-weight: var(--font-semibold);
+}
+
+/* Settings is ⌘, on every Mac, Help sits in the menu bar */
+body:not(.lg-show-vault-actions) .workspace-split.mod-primary-split .workspace-drawer-vault-actions {
+  display: none;
 }
 
 .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .clickable-icon {
