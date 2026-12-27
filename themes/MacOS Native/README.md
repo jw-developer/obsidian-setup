@@ -21,13 +21,13 @@ Installieren: siehe [README des Repos](../../README.md#theme-installieren).
 - Rechte Sidebar: Die Gliederung kommt ohne Buttons aus. Bei anderen Ansichten stehen die Buttons (Suchen, Einklappen, Sortieren …) in der Toolbar-Reihe neben den Tabs. Passen Tabs und Buttons bei der aktuellen Breite nicht nebeneinander, rutschen die Buttons in eine zweite Reihe.
 - Untereinander geteilte Bereiche in einer Sidebar (etwa Dateieigenschaften unter der Gliederung) sind Abschnitte wie in der Finder-Sidebar: eine feine eingerückte Trennlinie, bei einer einzelnen Ansicht nur deren Name klein und grau, bei mehreren eine kompakte Kapsel.
 - Dateibaum mit 28-pt-Zeilen und Icons wie in der Finder-Liste: gefüllte Ordner in der Akzentfarbe, Notizen als weisses Blatt mit Textzeilen. Neutrale Auswahl, blaue Auswahl mit weisser Schrift, solange der Baum den Fokus hat.
-- Unten links steht nur der Vault-Name. Hilfe und Einstellungen sind ausgeblendet, weil beide in der Menüleiste stehen (Einstellungen: ⌘,); eine Option holt sie zurück. Mit dem Plugin [Vault-Auswahl](../../README.md#vault-auswahl) öffnet der Name ein Menü im selben Glas.
+- Unten links steht nur der Vault-Name. Hilfe und Einstellungen sind ausgeblendet, weil beide in der Menüleiste stehen (Einstellungen: ⌘,); eine Option holt sie zurück.
 - Standard-Akzentfarbe ist Systemblau; eine in Obsidian gewählte Akzentfarbe hat Vorrang.
 - Reduzierte Transparenz, erhöhter Kontrast und reduzierte Bewegung werden berücksichtigt.
 
 ### Menüs und Popover
 
-- Mit dem Plugin [Glas-Linse](../../README.md#glas-linse) brechen alle schwebenden Flächen am Rand das Licht, mit hellerer Tönung und Lichtkante. Im dunklen Modus hat das Menü der Vault-Auswahl nur eine feine Linie. Ohne das Plugin bleiben sie mattes Glas.
+- Mit dem Plugin [Glas-Linse](../../README.md#glas-linse) brechen alle schwebenden Flächen am Rand das Licht, mit hellerer Tönung und Lichtkante. Im dunklen Modus ist die Kante rundum gleich fein, damit sie auch auf einem Monitor mit 1x rund wirkt. Ohne das Plugin bleiben sie mattes Glas.
 - Kontextmenüs zeichnet macOS selbst (Obsidians Standard *Native Menüs* auf dem Mac), also mit echtem Liquid Glass. Für alle, die native Menüs ausschalten, sehen die HTML-Menüs gleich aus: Glas-Panel, 13-pt-Zeilen, blaue Hervorhebung mit weisser Schrift, rote Hervorhebung für Löschen.
 - Vorschlagslisten (`[[`, Tags, Eigenschaften, Slash-Befehle) im selben Stil.
 - Befehlspalette, Schnellwechsler und alle anderen Eingabe-Dialoge wie Spotlight: grosses Suchfeld mit Lupe, blaue Auswahlzeile, Tastenkürzel als schlichter Text, ohne abgedunkelten Hintergrund.

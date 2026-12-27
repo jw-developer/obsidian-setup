@@ -1,6 +1,6 @@
 # Obsidian Setup
 
-Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, sechs eigene Plugins und meine Einstellungen.
+Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, fünf eigene Plugins und meine Einstellungen.
 
 | Hell | Dunkel |
 | --- | --- |
@@ -9,7 +9,7 @@ Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eig
 **Inhalt**
 
 - [Theme «MacOS Native»](#theme-macos-native)
-- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen), [Vault-Auswahl](#vault-auswahl)
+- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen)
 - [Weitere Plugins, die ich verwende](#weitere-plugins-die-ich-verwende)
 - [Meine Einstellungen](#meine-einstellungen)
 - [Aufbau des Repos](#aufbau-des-repos)
@@ -59,7 +59,7 @@ Alle Details, Optionen und die Entwicklung stehen im [README des Themes](themes/
 
 ## Eigene Plugins
 
-Sechs kleine Plugins für das, was ein Theme allein nicht kann. Glas-Linse braucht das Theme «MacOS Native», die anderen laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
+Fünf kleine Plugins für das, was ein Theme allein nicht kann. Glas-Linse braucht das Theme «MacOS Native», die anderen laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
 
 **Installieren:** Den Ordner des Plugins aus [`plugins/`](plugins) nach `.obsidian/plugins/` im Vault kopieren, Obsidian neu starten und das Plugin unter *Einstellungen › Externe Erweiterungen* einschalten.
 
@@ -138,16 +138,6 @@ Ein Klick auf den schon aktiven Tab macht dessen Namen zum Textfeld.
 - **Enter** speichert, **Escape** bricht ab, ein Klick daneben speichert auch.
 - Links in anderen Notizen passen sich an. Ungültige Zeichen und vergebene Namen meldet Obsidian beim Tippen.
 - Zeigt der Tab den Ordnernamen, weil die Notiz zu Folder notes gehört, wird der Ordner umbenannt.
-- Nur für den Desktop.
-
-### Vault-Auswahl
-
-Der Klick auf den Vault-Namen unten links öffnet ein Menü im Glas des Themes statt das von macOS.
-
-![Menü mit drei Vaults, hell und dunkel](screenshots/vault-auswahl.png)
-
-- **Klick** wechselt den Vault: Der andere geht auf, dieses Fenster schliesst sich.
-- **⌘-Klick** öffnet den anderen Vault zusätzlich, dieses Fenster bleibt offen.
 - Nur für den Desktop.
 
 ## Weitere Plugins, die ich verwende
