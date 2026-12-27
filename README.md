@@ -9,7 +9,7 @@ Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eig
 **Inhalt**
 
 - [Theme «MacOS Native»](#theme-macos-native)
-- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen), [Vault-Auswahl](#vault-auswahl)
+- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen), [Vault-Auswahl](#vault-auswahl), [Spotlight-Suche](#spotlight-suche)
 - [Weitere Plugins, die ich verwende](#weitere-plugins-die-ich-verwende)
 - [Meine Einstellungen](#meine-einstellungen)
 - [Aufbau des Repos](#aufbau-des-repos)
@@ -150,6 +150,15 @@ Der Klick auf den Vault-Namen unten links öffnet ein Menü im Glas des Themes s
 - **⌘-Klick** öffnet den anderen Vault zusätzlich, dieses Fenster bleibt offen.
 - Nur für den Desktop.
 
+### Spotlight-Suche
+
+Eine Suche über alle Notizen als schwebendes Fenster, wie Spotlight: links die Treffer, rechts die gewählte Notiz, fertig gerendert mit Formeln und Callouts. Im Hintergrund sucht [Omnisearch](https://github.com/scambier/obsidian-omnisearch), das dafür installiert und eingeschaltet sein muss.
+
+- **Verwenden:** ⌘⇧F oder *Notizen durchsuchen* in der Befehlspalette. Obsidians eigene Suche gibt das Kürzel ab, solange das Plugin läuft. Beide Kürzel lassen sich in den Einstellungen ändern.
+- **Tab** und **⇧Tab** springen in der Notiz von Fundstelle zu Fundstelle.
+- **Enter** öffnet die Notiz an der Fundstelle, **⌘Enter** in einem neuen Tab, **⌘⌥Enter** daneben.
+- Nur für den Desktop.
+
 ## Weitere Plugins, die ich verwende
 
 Diese Plugins stammen von anderen und liegen nicht in diesem Repo.
@@ -160,6 +169,7 @@ Diese Plugins stammen von anderen und liegen nicht in diesem Repo.
 | [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) | TikZ-Zeichnungen direkt in der Notiz | keine |
 | [Better Math in Callouts & Blockquotes](https://github.com/RyotaUshio/obsidian-math-in-callout) | Formeln in Callouts auch beim Bearbeiten anzeigen | [data.json](.obsidian/plugins/math-in-callout/data.json) |
 | [Folder notes](https://github.com/lostpaul/obsidian-folder-notes) | Ein Klick auf einen Ordner öffnet dessen Übersichtsnotiz | nicht im Repo |
+| [Omnisearch](https://github.com/scambier/obsidian-omnisearch) | sucht im Hintergrund für die [Spotlight-Suche](#spotlight-suche) | nicht im Repo |
 | [Style Settings](https://github.com/community-archive/obsidian-style-settings) | Optionen von Themes einstellen | [data.json](.obsidian/plugins/obsidian-style-settings/data.json) |
 
 **Installieren:** in Obsidian unter *Einstellungen › Externe Erweiterungen › Durchsuchen*. Better Math in Callouts & Blockquotes steht dort nicht zur Auswahl (Stand Dezember 2026): `main.js`, `manifest.json` und `styles.css` aus dem [neusten Release](https://github.com/RyotaUshio/obsidian-math-in-callout/releases) nach `.obsidian/plugins/math-in-callout/` kopieren.
