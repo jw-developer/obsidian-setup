@@ -1,6 +1,6 @@
 # Obsidian Setup
 
-Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, fünf eigene Plugins und meine Einstellungen.
+Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eigenes Theme, das aussieht wie eine native Mac-App, sechs eigene Plugins und meine Einstellungen.
 
 | Hell | Dunkel |
 | --- | --- |
@@ -9,7 +9,7 @@ Mein [Obsidian](https://obsidian.md) für Mathematik- und Physiknotizen: ein eig
 **Inhalt**
 
 - [Theme «MacOS Native»](#theme-macos-native)
-- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen)
+- [Eigene Plugins](#eigene-plugins): [Ordner-Symbole](#ordner-symbole), [Callout-Stile](#callout-stile), [TikZ-Export](#tikz-export), [Glas-Linse](#glas-linse), [Tab umbenennen](#tab-umbenennen), [Spotlight-Suche](#spotlight-suche)
 - [Weitere Plugins, die ich verwende](#weitere-plugins-die-ich-verwende)
 - [Meine Einstellungen](#meine-einstellungen)
 - [Aufbau des Repos](#aufbau-des-repos)
@@ -59,7 +59,7 @@ Alle Details, Optionen und die Entwicklung stehen im [README des Themes](themes/
 
 ## Eigene Plugins
 
-Fünf kleine Plugins für das, was ein Theme allein nicht kann. Glas-Linse braucht das Theme «MacOS Native», die anderen laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
+Sechs kleine Plugins für das, was ein Theme allein nicht kann. Glas-Linse braucht das Theme «MacOS Native», die anderen laufen auch mit anderen Themes. Ihre Oberfläche ist auf Deutsch.
 
 **Installieren:** Den Ordner des Plugins aus [`plugins/`](plugins) nach `.obsidian/plugins/` im Vault kopieren, Obsidian neu starten und das Plugin unter *Einstellungen › Externe Erweiterungen* einschalten.
 
@@ -140,6 +140,19 @@ Ein Klick auf den schon aktiven Tab macht dessen Namen zum Textfeld.
 - Zeigt der Tab den Ordnernamen, weil die Notiz zu Folder notes gehört, wird der Ordner umbenannt.
 - Nur für den Desktop.
 
+### Spotlight-Suche
+
+Eine Suche über alle Notizen als schwebendes Fenster, wie Spotlight: links die Treffer, rechts die gewählte Notiz, fertig gerendert mit Formeln und Callouts. Im Hintergrund sucht [Omnisearch](https://github.com/scambier/obsidian-omnisearch), das dafür installiert und eingeschaltet sein muss.
+
+| Hell | Dunkel |
+| --- | --- |
+| ![Suchfenster mit Trefferliste und gerenderter Notiz, hell](screenshots/spotlight-suche-hell.png) | ![Dasselbe Fenster, dunkel](screenshots/spotlight-suche-dunkel.png) |
+
+- **Verwenden:** ⌘⇧F oder *Notizen durchsuchen* in der Befehlspalette. Obsidians eigene Suche gibt das Kürzel ab, solange das Plugin läuft. Beide Kürzel lassen sich in den Einstellungen ändern.
+- **Tab** und **⇧Tab** springen in der Notiz von Fundstelle zu Fundstelle.
+- **Enter** öffnet die Notiz an der Fundstelle, **⌘Enter** in einem neuen Tab, **⌘⌥Enter** daneben.
+- Nur für den Desktop.
+
 ## Weitere Plugins, die ich verwende
 
 Diese Plugins stammen von anderen und liegen nicht in diesem Repo.
@@ -150,6 +163,7 @@ Diese Plugins stammen von anderen und liegen nicht in diesem Repo.
 | [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) | TikZ-Zeichnungen direkt in der Notiz | keine |
 | [Better Math in Callouts & Blockquotes](https://github.com/RyotaUshio/obsidian-math-in-callout) | Formeln in Callouts auch beim Bearbeiten anzeigen | [data.json](.obsidian/plugins/math-in-callout/data.json) |
 | [Folder notes](https://github.com/lostpaul/obsidian-folder-notes) | Ein Klick auf einen Ordner öffnet dessen Übersichtsnotiz | nicht im Repo |
+| [Omnisearch](https://github.com/scambier/obsidian-omnisearch) | sucht im Hintergrund für die [Spotlight-Suche](#spotlight-suche) | nicht im Repo |
 | [Style Settings](https://github.com/community-archive/obsidian-style-settings) | Optionen von Themes einstellen | [data.json](.obsidian/plugins/obsidian-style-settings/data.json) |
 
 **Installieren:** in Obsidian unter *Einstellungen › Externe Erweiterungen › Durchsuchen*. Better Math in Callouts & Blockquotes steht dort nicht zur Auswahl (Stand Dezember 2026): `main.js`, `manifest.json` und `styles.css` aus dem [neusten Release](https://github.com/RyotaUshio/obsidian-math-in-callout/releases) nach `.obsidian/plugins/math-in-callout/` kopieren.

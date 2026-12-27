@@ -1,0 +1,9 @@
+{
+  "id": "spotlight-suche",
+  "name": "Spotlight-Suche",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.0",
+  "description": "Durchsucht alle Notizen mit Omnisearch und zeigt die gewählte Notiz gleich gerendert daneben.",
+  "author": "Janis Wiederkehr",
+  "isDesktopOnly": true
+}
