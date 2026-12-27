@@ -1,2 +1,5 @@
 # Generated: collapsed in diffs and left out of the language statistics
 "themes/MacOS Native/theme.css" linguist-generated
+
+# LaTeX Suite keeps all snippets in one line; a local script defines a readable diff
+.obsidian/plugins/*/data.json diff=obsidian-settings

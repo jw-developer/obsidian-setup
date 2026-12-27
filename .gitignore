@@ -1,18 +1,32 @@
-.DS_Store
+# This folder also holds things that stay on my Mac: a test vault, helper scripts, old
+# copies. Git ignores everything in it except these entries.
+/*
+!/.gitattributes
+!/.gitignore
+!/.obsidian/
+!/LICENSE
+!/README.md
+!/plugins/
+!/screenshots/
+!/themes/
 
-# Only on my Mac: helper scripts and quick screenshots
-/scripts/
-/.screenshots/
-
-# .obsidian/ holds settings only: no plugin code, no themes, no open tabs
-/.obsidian/workspace*.json
-/.obsidian/themes/
+# From the .obsidian/ of my vault only these settings. The rest stays private: open tabs
+# and bookmarks name notes, Ordner-Symbole and Folder notes store folder names.
+/.obsidian/*
+!/.obsidian/app.json
+!/.obsidian/appearance.json
+!/.obsidian/community-plugins.json
+!/.obsidian/core-plugins.json
+!/.obsidian/graph.json
+!/.obsidian/hotkeys.json
+!/.obsidian/types.json
+!/.obsidian/snippets/
+!/.obsidian/plugins/
 /.obsidian/plugins/*/*
-
-# Plugin settings (data.json) stay private, except those listed here.
-# Ordner-Symbole and Folder notes store folder names of the vault.
-data.json
 !/.obsidian/plugins/callout-stile/data.json
 !/.obsidian/plugins/math-in-callout/data.json
 !/.obsidian/plugins/obsidian-latex-suite/data.json
 !/.obsidian/plugins/obsidian-style-settings/data.json
+
+/plugins/*/data.json
+.DS_Store

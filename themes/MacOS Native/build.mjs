@@ -1,6 +1,6 @@
-// Concatenates src/*.css (sorted by file name) into theme.css. If the vault "Test Obsidian"
-// lies next to this repo, the theme and the plugins in plugins/ go in there too; a plugin's
-// settings (data.json) stay as they are. Needs only Node, from any folder:
+// Concatenates src/*.css (sorted by file name) into theme.css. If the folder of this repo
+// holds a vault "Test Obsidian" (ignored by git), the theme and the plugins in plugins/ go in
+// there too; a plugin's settings (data.json) stay as they are. Needs only Node, from any folder:
 //
 //   node build.mjs            build once
 //   node build.mjs --watch    rebuild on every change in src/
@@ -12,7 +12,7 @@ const themeDir = dirname(fileURLToPath(import.meta.url));
 const root = join(themeDir, '..', '..');
 const srcDir = join(themeDir, 'src');
 const manifest = JSON.parse(readFileSync(join(themeDir, 'manifest.json'), 'utf8'));
-const testConfig = join(root, '..', 'Test Obsidian', '.obsidian');
+const testConfig = join(root, 'Test Obsidian', '.obsidian');
 
 // Files whose header comment contains `@desktop-only` hold the macOS window layout
 // (toolbar, tab bar, sidebars, settings window). The mobile app builds its own layout

@@ -87,7 +87,7 @@ node build.mjs           # einmalig bauen
 node build.mjs --watch   # bei jeder Änderung in src/ neu bauen
 ```
 
-Liegt neben dem Repo ein Vault namens `Test Obsidian`, kopiert der Build das Theme und die eigenen Plugins gleich dorthin. Ist er in Obsidian offen, lädt das Theme beim Speichern automatisch neu.
+Liegt im Ordner des Repos ein Vault namens `Test Obsidian` (Git ignoriert ihn), kopiert der Build das Theme und die eigenen Plugins gleich dorthin. Ist er in Obsidian offen, lädt das Theme beim Speichern automatisch neu.
 
 ### Aufbau
 
