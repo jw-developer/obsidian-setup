@@ -9,7 +9,8 @@
   "enabledCssSnippets": [
     "editor",
     "images",
-    "export"
+    "export",
+    "mathe-callouts"
   ],
   "floatingNavigation": true
 }
